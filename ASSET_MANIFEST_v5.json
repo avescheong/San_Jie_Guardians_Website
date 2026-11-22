@@ -1,0 +1,123 @@
+{
+  "project": "Hero Kai x San Jie Class (July 2026) \u2014 17 Guardians Website",
+  "version": "5.0",
+  "updated_at": "2026-11-22",
+  "workspace_drive_folder_id": "1OnmkeGYKRhHH3azdGUmzRESTKt26X29a",
+  "canon_lock": "Strictly 17 Students (#01 Ng Shuang to #17 Uvincc Long); #18 Ko Zi Xing & Tan Jie Khe Jacob permanently excluded.",
+  "wave_1_poster_cards_3x4": {
+    "status": "COMPLETE (17/17)",
+    "drive_folder_id": "1lgOYke0a0CdkreLc4ZNBFgw-EvVZ9FrS",
+    "cards": [
+      {
+        "seat": "01",
+        "student": "Ng Shuang",
+        "file": "CARD_01_NgShuang_3x4.jpg",
+        "drive_id": "1aJwvdwuFkziYrJclCMbB4LEVE99uMwd_"
+      },
+      {
+        "seat": "02",
+        "student": "Lim Dao Yang",
+        "file": "CARD_02_LimDaoYang_3x4.jpg",
+        "drive_id": "11gX_uVU7BTlDsoAJToGSONZ3thNjD23s"
+      },
+      {
+        "seat": "03",
+        "student": "Carlzen Lim Jia Tzen",
+        "file": "CARD_03_CarlzenLim_3x4.jpg",
+        "drive_id": "1GMDFZC01WehVF80GJqGOt4C50oN09eG8"
+      },
+      {
+        "seat": "04",
+        "student": "Ong Yu Chen",
+        "file": "CARD_04_OngYuChen_3x4.jpg",
+        "drive_id": "1M9KAH0veV_BDqZOQpOcExtmgdfzghagz"
+      },
+      {
+        "seat": "05",
+        "student": "Kua Jun Ming",
+        "file": "CARD_05_KuaJunMing_3x4.jpg",
+        "drive_id": "13nWy-cDnDRIfVhvgt7WbLU3P5LmePmfJ"
+      },
+      {
+        "seat": "06",
+        "student": "Ooi Yu Bhor",
+        "file": "CARD_06_OoiYuBhor_3x4.jpg",
+        "drive_id": "1LrfhXoGPEoZNdWrZuOitpKfzcwOJXIhB"
+      },
+      {
+        "seat": "07",
+        "student": "Boey Yi Ren",
+        "file": "CARD_07_BoeyYiRen_3x4.jpg",
+        "drive_id": "1aNToV39xYUsYgGIWcwX2mMEmyILHTAgt"
+      },
+      {
+        "seat": "08",
+        "student": "Lee Khang Kok",
+        "file": "CARD_08_LeeKhangKok_3x4.jpg",
+        "drive_id": "13T6bDmz-3Npt_zrLyjWKxque0fLIVaxj"
+      },
+      {
+        "seat": "09",
+        "student": "Gisele Khoo Kai Yin",
+        "file": "CARD_09_GiseleKhoo_3x4.jpg",
+        "drive_id": "1yd92lU_mdkXTyPNO81GJnLTu28eK5-VJ"
+      },
+      {
+        "seat": "10",
+        "student": "Tan Eg Siu",
+        "file": "CARD_10_TanEgSiu_3x4.jpg",
+        "drive_id": "1qfiFM4HpdVPPMQTb9U4E1WfAKOVgjGo8"
+      },
+      {
+        "seat": "11",
+        "student": "Ooi Kai Xiang",
+        "file": "CARD_11_OoiKaiXiang_3x4.jpg",
+        "drive_id": "14_El7hx1jTTd-LoVmnppBKRkQeXF1SyG"
+      },
+      {
+        "seat": "12",
+        "student": "Chong Jing Cheng",
+        "file": "CARD_12_ChongJingCheng_3x4.jpg",
+        "drive_id": "1xDCZYALnTobdWzTc84Acr7gVD6znHpjU"
+      },
+      {
+        "seat": "13",
+        "student": "Lee Ming Hui",
+        "file": "CARD_13_LeeMingHui_3x4.jpg",
+        "drive_id": "1Z_c_0jYk7XDbDzcvTeCYYkPJiGp_AKfO"
+      },
+      {
+        "seat": "14",
+        "student": "Lee Qiu Rong",
+        "file": "CARD_14_LeeQiuRong_3x4.jpg",
+        "drive_id": "1Ofh9vGGy-OQsw4MkYbfJxBobl2NYrzkj"
+      },
+      {
+        "seat": "15",
+        "student": "Cheah Hao Fung",
+        "file": "CARD_15_CheahHaoFung_3x4.jpg",
+        "drive_id": "1e-XrLGXw-nl8VwAenbqrzMOpBNnBIGTy"
+      },
+      {
+        "seat": "16",
+        "student": "Chan Shi Ye",
+        "file": "CARD_16_ChanShiYe_3x4.jpg",
+        "drive_id": "14noVRPGD_W3wD4lhG5g6PxI-PEeYdHNn"
+      },
+      {
+        "seat": "17",
+        "student": "Uvincc Long Chieh Eik",
+        "file": "CARD_17_UvinccLong_3x4.jpg",
+        "drive_id": "12DvTDHGKXHPuD_BX6XnfKXhFV85zKAPQ"
+      }
+    ]
+  },
+  "wave_2_habitat_banners_16x9": {
+    "status": "READY_FOR_BATCH_GEN (0/17)",
+    "drive_folder_id": "18us6ldMeVHN2oN8_Wt0Qc9TBMHmLdc-x"
+  },
+  "wave_3_relic_crests_1x1": {
+    "status": "READY_FOR_BATCH_GEN (0/17)",
+    "drive_folder_id": "1xvqQBYWPgW366RE01m9uEtwDIBj0r4-M"
+  }
+}

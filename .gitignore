@@ -1,0 +1,29 @@
+# Hero Kai x San Jie 17 Guardians Website — GitHub Safe .gitignore
+# Prevents >100 MB GitHub push blocks and keeps git history lean.
+
+# Superseded archives & binary release bundles
+99_Archive_Superseded/
+99_Archive*/
+*.zip
+*.zip.001
+*.zip.002
+*.zip.00*
+*.part_*
+
+# Heavy A4 print PDFs (archived in Google Drive SSOT, not needed in web runtime)
+*.pdf
+*.psd
+*.ai
+
+# OS, editor, and Node/Python scratch files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.pyc
+__pycache__/
+.venv/
+node_modules/
+.netlify/
+.vscode/
+*.log
+_verify/

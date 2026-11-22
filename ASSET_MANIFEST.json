@@ -1,0 +1,268 @@
+{
+  "project": "Hero Kai x San Jie 17 Guardians Website",
+  "version": "v3.0-PORTABLE",
+  "updated": "2026-11-22",
+  "workspaceRootDriveId": "1OnmkeGYKRhHH3azdGUmzRESTKt26X29a",
+  "upstreamSsotDriveId": "1tyHf-nXF2-HcUMLD2comNcR1uupw8qQ9",
+  "strictRosterLock": "17 students (#01 Ng Shuang to #17 Uvincc Long); #18 Ko Zi Xing and Tan Jie Khe Jacob permanently excluded.",
+  "portableDriveFolders": {
+    "01_Blueprint_And_Architecture": "1WRMH2N0F8Wnj212PffPRgLlZd6RV6tEA",
+    "02_Website_Hero_And_Realm_Assets": "1uCLMTfLixd3-l0gjxaH7F1lr1Sp-SQqI",
+    "03_Web_Prototype_Builds": "12egl5dR1BdsS_SFs2mjSb_dez5ENk4rP",
+    "assets_root": "19IeiIsiAseWQtOOEiz03ZFXT0ijAA7TV",
+    "assets/students": "1TFovT3j46QkWidNJPmo0ytK21L5CRFpp",
+    "assets/pets_evo": "1gyxP0DgpAVdvnUa_hQf3-lpdZan65fAe",
+    "assets/posters_series_a": "1vfGpoz2LDsOopeTvS-1c5uX6dnJvW5NK",
+    "assets/posters_series_b": "1LO_HI0nryRp_BM9QqZ-qhxNfgiYHrhqA",
+    "assets/keyframes": "1h8Ms5Xr76bbc6THhKqNdp7hO99BAsAlv"
+  },
+  "heroAndBackdropAssets": {
+    "WEB_01_HERO_STARLIGHT_ARRIVAL_16x9.jpg": "1L7gYHDJDYZJ6rvJBYLAk3HGoFOaWWwzb",
+    "WEB_02_FOUR_REALMS_WORLD_MAP_16x9.jpg": "1e52UTRipzmQc3psDMJoM02UHWhrsZIJJ",
+    "WEB_03_SAN_JIE_17_GUARDIANS_CREST_1x1.jpg": "1lEITigiXhYXNmItlkT1aPKmr2zt0zEzT",
+    "WEB_04_ACT4_BUG_KING_II_CITADEL_CLASH_16x9.jpg": "1W5Xhd2_kDPxhuKeZJWdogCAfv6necsI4",
+    "WEB_05_ACT5_DAWN_SANCTUARY_FINALE_16x9.jpg": "1lvY_Co5FsFiFzgpOI55-hZ83yA03uxyo",
+    "01_COVER_KAI_AND_SAN_JIE_GUARDIANS_v2_CANON_LOCKED.jpg": "1q8jaQbiNUwJ_Z7_ubJayUsLgEhCIrP-2",
+    "02_STORY_ACT3_4_THREE_HEART_RESONANCE_v2_CANON_LOCKED.jpg": "1ssTboma7mQOVnep8DM5kQZb8OZ5fsqjn"
+  },
+  "guardians": [
+    {
+      "seat": "01",
+      "studentEn": "Ng Shuang",
+      "studentZh": "吴双",
+      "petName": "雷冰火鹿 (Tempest Stag)",
+      "realm": "frost",
+      "virtue": "Love Earth",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_01_NgShuang_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=1",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=1"
+      }
+    },
+    {
+      "seat": "02",
+      "studentEn": "Lim Dao Yang",
+      "studentZh": "林道羏",
+      "petName": "BARKLEY (Unbeatable Ice)",
+      "realm": "forge",
+      "virtue": "Love Others",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_02_LimDaoYang_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=2",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=2"
+      }
+    },
+    {
+      "seat": "03",
+      "studentEn": "Lim Jia Tzen Carlzen",
+      "studentZh": "林家诚",
+      "petName": "Sticky",
+      "realm": "forge",
+      "virtue": "Love Self",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_03_LimJiaTzenCarlzen_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=3",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=3"
+      }
+    },
+    {
+      "seat": "04",
+      "studentEn": "Ong Yu Chen",
+      "studentZh": "洪语晨",
+      "petName": "火冰狗 (Ignis-Frost Pup)",
+      "realm": "frost",
+      "virtue": "Love Others",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_04_OngYuChen_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=4",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=4"
+      }
+    },
+    {
+      "seat": "05",
+      "studentEn": "Kua Jun Ming",
+      "studentZh": "葛峻铭",
+      "petName": "Javin Jr",
+      "realm": "verdant",
+      "virtue": "Love Earth",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_05_KuaJunMing_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=5",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=5"
+      }
+    },
+    {
+      "seat": "06",
+      "studentEn": "Ooi Yu Bhor",
+      "studentZh": "黄煜博",
+      "petName": "DOYB",
+      "realm": "celestial",
+      "virtue": "Love Self",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_06_OoiYuBhor_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=6",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=6"
+      }
+    },
+    {
+      "seat": "07",
+      "studentEn": "Boey Yi Ren",
+      "studentZh": "梅译仁",
+      "petName": "Poppy",
+      "realm": "verdant",
+      "virtue": "Love Others",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_07_BoeyYiRen_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=7",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=7"
+      }
+    },
+    {
+      "seat": "08",
+      "studentEn": "Lee Khang Kok",
+      "studentZh": "李强国",
+      "petName": "Bro",
+      "realm": "forge",
+      "virtue": "Love Others",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_08_LeeKhangKok_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=8",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=8"
+      }
+    },
+    {
+      "seat": "09",
+      "studentEn": "Gisele Khoo Kai Yin",
+      "studentZh": "邱恺音",
+      "petName": "Berrie (Berry)",
+      "realm": "verdant",
+      "virtue": "Love Others",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_09_GiseleKhooKaiYin_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=9",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=9"
+      }
+    },
+    {
+      "seat": "10",
+      "studentEn": "Tan Eg Siu",
+      "studentZh": "陈奕修",
+      "petName": "蛋 (Dan / Volt-Drake)",
+      "realm": "frost",
+      "virtue": "Love Self",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_10_TanEgSiu_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=10",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=10"
+      }
+    },
+    {
+      "seat": "11",
+      "studentEn": "Ooi Kai Xiang",
+      "studentZh": "黃楷翔",
+      "petName": "OKX",
+      "realm": "celestial",
+      "virtue": "Love Self",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_11_OoiKaiXiang_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=11",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=11"
+      }
+    },
+    {
+      "seat": "12",
+      "studentEn": "Chong Jing Cheng",
+      "studentZh": "张敬诚",
+      "petName": "虛假元卡丘 (Mimik-Spark)",
+      "realm": "forge",
+      "virtue": "Love Self",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_12_ChongJingCheng_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=12",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=12"
+      }
+    },
+    {
+      "seat": "13",
+      "studentEn": "Lee Ming Hui",
+      "studentZh": "李明穗",
+      "petName": "Sylvan-Fox (Moss-Fox)",
+      "realm": "verdant",
+      "virtue": "Love Earth",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_13_LeeMingHui_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=13",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=13"
+      }
+    },
+    {
+      "seat": "14",
+      "studentEn": "Lee Qiu Rong",
+      "studentZh": "李秋容",
+      "petName": "Miku",
+      "realm": "celestial",
+      "virtue": "Love Self",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_14_LeeQiuRong_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=14",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=14"
+      }
+    },
+    {
+      "seat": "15",
+      "studentEn": "Cheah Hao Fung",
+      "studentZh": "谢昊峰",
+      "petName": "Emerald-X Mecha",
+      "realm": "verdant",
+      "virtue": "Love Earth",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_15_CheahHaoFung_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=15",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=15"
+      }
+    },
+    {
+      "seat": "16",
+      "studentEn": "Chan Shi Ye",
+      "studentZh": "陈施晔",
+      "petName": "Star-Yarn Caticorn",
+      "realm": "celestial",
+      "virtue": "Love Others",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_16_ChanShiYe_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=16",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=16"
+      }
+    },
+    {
+      "seat": "17",
+      "studentEn": "Uvincc Long Chieh Eik",
+      "studentZh": "龙学议",
+      "petName": "曜風天犬 (Solar-Breeze Sky-Pup)",
+      "realm": "frost",
+      "virtue": "Love Earth",
+      "portablePaths": {
+        "studentTurnaround": "assets/students/STUDENT_17_UvinccLongChiehEik_Turnaround.jpg",
+        "petEvolutionArchive": "assets/pets_evo/SanJie_Pet_Evolution_Index_And_Kai_Gift_Hub_v7.html",
+        "posterSeriesA": "assets/posters_series_a/SanJie_SeriesA_Editorial_Champion_Posters_All_17_A4.pdf#page=17",
+        "posterSeriesB": "assets/posters_series_b/SanJie_SeriesB_Cinematic_Ultimate_Posters_All_17_A4.pdf#page=17"
+      }
+    }
+  ]
+}

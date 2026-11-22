@@ -1,0 +1,179 @@
+{
+  "project": "Hero Kai x San Jie 17 Guardians Website (v5 Complete Edition)",
+  "version": "5.0.0",
+  "student_count_lock": 17,
+  "excluded_permanently": [
+    "#18 Ko Zi Xing",
+    "Tan Jie Khe Jacob"
+  ],
+  "drive_folders": {
+    "root": "1OnmkeGYKRhHH3azdGUmzRESTKt26X29a",
+    "01_Blueprint_And_Architecture": "1WRMH2N0F8Wnj212PffPRgLlZd6RV6tEA",
+    "02_Website_Hero_And_Realm_Assets": "1uCLMTfLixd3-l0gjxaH7F1lr1Sp-SQqI",
+    "03_Web_Prototype_Builds": "12egl5dR1BdsS_SFs2mjSb_dez5ENk4rP",
+    "guardians": "1Qy6eQwWoMGcRd-ChIjDR--43Zqryd4jD",
+    "assets": "19IeiIsiAseWQtOOEiz03ZFXT0ijAA7TV",
+    "assets/cards": "1lgOYke0a0CdkreLc4ZNBFgw-EvVZ9FrS",
+    "assets/ultimate_backdrops": "1eIk6PlfZv9UYuW2AHc7JpffwVPw4lOd2",
+    "assets/animations": "17hcknFMRLXnpL_eW9G6E1jZFdKjwFxRY"
+  },
+  "zero_drift_cards_3x4": {
+    "01": {
+      "file": "CARD_01_NgShuang_3x4.jpg",
+      "drive_id": "1aJwvdwuFkziYrJclCMbB4LEVE99uMwd_"
+    },
+    "02": {
+      "file": "CARD_02_LimDaoYang_3x4.jpg",
+      "drive_id": "1D9zOWS8AsvVSA2fMoDur3id18w3cJi4P"
+    },
+    "03": {
+      "file": "CARD_03_CarlzenLim_3x4.jpg",
+      "drive_id": "1NXL4pr_CH3c1xFc7t_XHvMCVKTzqNpTm"
+    },
+    "04": {
+      "file": "CARD_04_OngYuChen_3x4.jpg",
+      "drive_id": "1W8mFGG4HmlO7gzFlZD3EgCCuHApqjgUQ"
+    },
+    "05": {
+      "file": "CARD_05_KuaJunMing_3x4.jpg",
+      "drive_id": "1h6WuImCi9IKh4m8MOQFIOY9DivFSViT2"
+    },
+    "06": {
+      "file": "CARD_06_OoiYuBhor_3x4.jpg",
+      "drive_id": "1g8-_Z_0qiy9zvZbz7oBRafscN_F0BMaE"
+    },
+    "07": {
+      "file": "CARD_07_BoeyYiRen_3x4.jpg",
+      "drive_id": "1ZEfL-oOTEaD6Y9-rlZQMfaaeJVB44dLq"
+    },
+    "08": {
+      "file": "CARD_08_LeeKhangKok_3x4.jpg",
+      "drive_id": "1L1OV9gUoJNfn9Ed6EslglCKsSrZP_Jlh"
+    },
+    "09": {
+      "file": "CARD_09_GiseleKhoo_3x4.jpg",
+      "drive_id": "1OhIry8TXZ0k67LyvNmXsccg7xbDBoPzy"
+    },
+    "10": {
+      "file": "CARD_10_TanEgSiu_3x4.jpg",
+      "drive_id": "1kx-rkynDuEM7AFSnzIpOe9Kdb5h5QPKr"
+    },
+    "11": {
+      "file": "CARD_11_OoiKaiXiang_3x4.jpg",
+      "drive_id": "1AJZHmMH6Z-8ZfymdQvb2_TMopT2Y4HGm"
+    },
+    "12": {
+      "file": "CARD_12_ChongJingCheng_3x4.jpg",
+      "drive_id": "1z-J7b8RhhJKvv8sNLJH7T55XJg1PhE1C"
+    },
+    "13": {
+      "file": "CARD_13_LeeMingHui_3x4.jpg",
+      "drive_id": "1MbRCRO7KTXXk9mEn-lo6D3L88K9S9Tyd"
+    },
+    "14": {
+      "file": "CARD_14_LeeQiuRong_3x4.jpg",
+      "drive_id": "1pCq34BmeiFo5U7NdVFlgEE4E20K4_v81"
+    },
+    "15": {
+      "file": "CARD_15_CheahHaoFung_3x4.jpg",
+      "drive_id": "1Q2Z3FljaycQbPJEFY6LqXRfnjbdH9Sau"
+    },
+    "16": {
+      "file": "CARD_16_ChanShiYe_3x4.jpg",
+      "drive_id": "1stvR_qlYM_fpht2-u86vmIF7I01tW4rs"
+    },
+    "17": {
+      "file": "CARD_17_UvinccLong_3x4.jpg",
+      "drive_id": "12DvTDHGKXHPuD_BX6XnfKXhFV85zKAPQ"
+    }
+  },
+  "ultimate_backdrops_16x9": {
+    "01": {
+      "file": "ULT_01_TempestStag_16x9.jpg",
+      "drive_id": "1IahgFCuF4qhBmozk8piO6qr9fhh0OcEG"
+    },
+    "02": {
+      "file": "ULT_02_Barkley_16x9.jpg",
+      "drive_id": "1XKEFwhQ5kqcpDCNBuRunhQwUHQX5yQLs"
+    },
+    "03": {
+      "file": "ULT_03_Sticky_16x9.jpg",
+      "drive_id": "1kCLDFNeGkKkbA8zmT0UQHJgr70bP3vN-"
+    },
+    "04": {
+      "file": "ULT_04_SolarFrostHound_16x9.jpg",
+      "drive_id": "1rphmHT31Pg37E0Ub0lrG3uVgqX_A-wo7"
+    },
+    "05": {
+      "file": "ULT_05_JavinJr_16x9.jpg",
+      "drive_id": "1fwo2FdYPwvFtha633I3XVIjW5Ux-VixL"
+    },
+    "06": {
+      "file": "ULT_06_DOYB_16x9.jpg",
+      "drive_id": "1xhPRgBQS3rye9JBo1WrPTkLMXdkK-e7I"
+    },
+    "07": {
+      "file": "ULT_07_Poppy_16x9.jpg",
+      "drive_id": "1xsw8MNms7GoA93vGhafAoBZsux_vSlEl"
+    },
+    "08": {
+      "file": "ULT_08_Bro_16x9.jpg",
+      "drive_id": "1MBwQrHR4seUVAXvMoUaV8KPHiv3UddhC"
+    },
+    "09": {
+      "file": "ULT_09_Berrie_16x9.jpg",
+      "drive_id": "1f98RrTx0lxz2i8g-Cj12VUHKruR7YTXf"
+    },
+    "10": {
+      "file": "ULT_10_Dan_16x9.jpg",
+      "drive_id": "1hgIS9cCKMVFJdNHcfpqcvUFdZBOlj9b2"
+    },
+    "11": {
+      "file": "ULT_11_OKX_16x9.jpg",
+      "drive_id": "136Y9tFvPB5h3-lbUG07EfvcYlx5rK_5o"
+    },
+    "12": {
+      "file": "ULT_12_MimikSpark_16x9.jpg",
+      "drive_id": "1g5O8ZnNFwHFWd0JGQ80iD4TNGexFoDTj"
+    },
+    "13": {
+      "file": "ULT_13_SylvanFox_16x9.jpg",
+      "drive_id": "1rJhLrnPkzOWtiNs4WNC5V4aO1OmFnzG5"
+    },
+    "14": {
+      "file": "ULT_14_Miku_16x9.jpg",
+      "drive_id": "1amEXeGZRGKgqk_TsRUT2D5J046T5F9fq"
+    },
+    "15": {
+      "file": "ULT_15_EmeraldXMecha_16x9.jpg",
+      "drive_id": "1oALObLBtkCN1VEIkWso4XpdOZdtKuWZF"
+    },
+    "16": {
+      "file": "ULT_16_StarYarnCaticorn_16x9.jpg",
+      "drive_id": "1IQD_xdZD-5adYc6t9xU_UGwpB1DU9XyG"
+    },
+    "17": {
+      "file": "ULT_17_SolarBreezeSkyPup_16x9.jpg",
+      "drive_id": "1t-n2uzCOK9_LPIIiWAfBD0KLX_y954Tp"
+    }
+  },
+  "profile_pages": {
+    "01": "guardian-01-ng-shuang.html",
+    "02": "guardian-02-lim-dao-yang.html",
+    "03": "guardian-03-carlzen-lim.html",
+    "04": "guardian-04-ong-yu-chen.html",
+    "05": "guardian-05-kua-jun-ming.html",
+    "06": "guardian-06-ooi-yu-bhor.html",
+    "07": "guardian-07-boey-yi-ren.html",
+    "08": "guardian-08-lee-khang-kok.html",
+    "09": "guardian-09-gisele-khoo.html",
+    "10": "guardian-10-tan-eg-siu.html",
+    "11": "guardian-11-ooi-kai-xiang.html",
+    "12": "guardian-12-chong-jing-cheng.html",
+    "13": "guardian-13-lee-ming-hui.html",
+    "14": "guardian-14-lee-qiu-rong.html",
+    "15": "guardian-15-cheah-hao-fung.html",
+    "16": "guardian-16-chan-shi-ye.html",
+    "17": "guardian-17-uvincc-long.html"
+  }
+}

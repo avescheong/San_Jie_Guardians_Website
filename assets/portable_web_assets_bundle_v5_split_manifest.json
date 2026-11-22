@@ -1,0 +1,17 @@
+{
+  "target_file": "portable_web_assets_bundle_v5.zip",
+  "total_bytes": 8322025,
+  "sha256": "511297996846b40c9b94702d4afa506e7e8c0babfaeaf79677185ae13c03c0fa",
+  "parts": [
+    {
+      "name": "portable_web_assets_bundle_v5.zip.001",
+      "size": 4718592,
+      "sha256": "fd9770f1e3ef6e7e5bfdcccc7290b27a5cce3694cab227fc506fb30f8496730e"
+    },
+    {
+      "name": "portable_web_assets_bundle_v5.zip.002",
+      "size": 3603433,
+      "sha256": "8fa5e77e4fde565d13153a3b051da8f32aa1e84418cddbee3333cbd5c9386c23"
+    }
+  ]
+}

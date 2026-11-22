@@ -1,0 +1,2154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hero Kai × San Jie 17 Guardians · Living Scroll World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="scrollcraft.css" />
+  <style>
+    :root {
+      --sc-canvas: #0b1612;
+      --sc-surface: #12211b;
+      --sc-ink: #f4efe4;
+      --sc-ink-soft: #c0d3c8;
+      --sc-accent: #8cf0bd;
+      --sc-accent-ink: #07120e;
+      --sc-font-display: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+      --sc-font-text: "Inter", "Microsoft JhengHei", system-ui, sans-serif;
+      --sc-font-mono: "JetBrains Mono", Consolas, monospace;
+      --kc-gold: #ffd285;
+      --kc-cyan: #79d8e6;
+      --kc-violet: #d8b4fe;
+      --kc-panel: rgba(9, 19, 15, 0.90);
+      --kc-border: rgba(140, 240, 189, 0.26);
+      --kc-border-warm: rgba(255, 210, 133, 0.42);
+      --kc-canopy-scrim-op: 1;
+    }
+
+    body[data-lang="en"] .t-zh { display: none !important; }
+    body[data-lang="zh"] .t-en { display: none !important; }
+
+    .font-display { font-family: var(--sc-font-display); }
+    .font-code { font-family: var(--sc-font-mono); }
+
+    /* Top-Left Compact Identity Seal */
+    .kc-seal {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 104px);
+      padding: 7px 12px 7px 8px;
+      border-radius: 14px;
+      background: var(--kc-panel);
+      border: 1px solid var(--kc-border-warm);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+    }
+    .kc-seal__crest {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 210, 133, 0.65);
+      flex-shrink: 0;
+    }
+    .kc-seal__meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
+    }
+    .kc-seal__title {
+      font-family: var(--sc-font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fbf7ef;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kc-seal__sub {
+      font-family: var(--sc-font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sc-accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kc-seal__controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+    .kc-mini-btn {
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--kc-border);
+      background: rgba(14, 29, 23, 0.92);
+      color: var(--sc-ink-soft);
+      font-family: var(--sc-font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      transition: all 150ms ease;
+    }
+    .kc-mini-btn:hover { border-color: var(--kc-gold); color: var(--sc-ink); }
+    .kc-mini-btn[aria-pressed="true"] {
+      background: var(--kc-gold);
+      color: #161005;
+      border-color: #fff3da;
+    }
+
+    /* Living Hanging Handscroll Elevation Bookmark (Desktop >= 861px) */
+    .kc-scrollmap {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 75;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .kc-scrollmap__strip {
+      position: relative;
+      width: 36px;
+      height: 216px;
+      padding: 12px 6px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(19, 36, 29, 0.94), rgba(10, 21, 17, 0.96));
+      border: 1px solid var(--kc-border-warm);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .kc-scrollmap__strip::before,
+    .kc-scrollmap__strip::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6e4f28, #d4a65a, #6e4f28);
+      border: 1px solid rgba(255, 224, 170, 0.45);
+    }
+    .kc-scrollmap__strip::before { top: -4px; }
+    .kc-scrollmap__strip::after { bottom: -4px; }
+    .kc-scrollmap__svg {
+      position: absolute;
+      inset: 14px 8px;
+      width: 20px;
+      height: 188px;
+      pointer-events: none;
+    }
+    .kc-scrollmap__nodes {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kc-node {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(192, 211, 200, 0.55);
+      background: #0b1612;
+      transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+    }
+    .kc-node.is-bloomed {
+      background: var(--kc-gold);
+      border-color: #fff4dc;
+      box-shadow: 0 0 10px rgba(255, 210, 133, 0.78);
+      transform: scale(1.22);
+    }
+    .kc-scrollmap__elev {
+      font-family: var(--sc-font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--kc-panel);
+      border: 1px solid var(--kc-border);
+      color: var(--kc-gold);
+    }
+    .kc-scrollmap__drawer {
+      position: absolute;
+      right: 48px;
+      top: 50%;
+      transform: translateY(-50%) translateX(8px);
+      width: 224px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(9, 19, 15, 0.96);
+      border: 1px solid var(--kc-border-warm);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(14px);
+      display: grid;
+      gap: 4px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .kc-scrollmap:hover .kc-scrollmap__drawer,
+    .kc-scrollmap:focus-within .kc-scrollmap__drawer {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) translateX(0);
+    }
+    .kc-drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--sc-ink-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .kc-drawer-link:hover {
+      background: rgba(140, 240, 189, 0.14);
+      color: #fbf7ef;
+    }
+    .kc-drawer-link span:last-child {
+      font-family: var(--sc-font-mono);
+      font-size: 0.68rem;
+      color: var(--kc-gold);
+    }
+
+    /* Mobile Map Toggle (<= 860px) */
+    .kc-mobile-nav {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 80;
+    }
+    .kc-mobile-nav__btn {
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--kc-panel);
+      border: 1px solid var(--kc-border-warm);
+      color: var(--kc-gold);
+      font-family: var(--sc-font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      backdrop-filter: blur(12px);
+    }
+    .kc-mobile-nav__panel {
+      position: absolute;
+      top: 44px;
+      right: 0;
+      width: 220px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(9, 19, 15, 0.96);
+      border: 1px solid var(--kc-border-warm);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      display: grid;
+      gap: 4px;
+    }
+    .kc-mobile-nav[data-collapsed="true"] .kc-mobile-nav__panel { display: none; }
+
+    /* Stage Copy & Cards */
+    .sc-stage { display: grid; place-items: center; }
+    .kc-stage-copy {
+      position: relative;
+      z-index: 20;
+      width: min(var(--sc-maxw), calc(100% - 2 * var(--sc-gutter)));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .kc-beat {
+      width: 100%;
+      min-width: 0;
+      max-width: min(40rem, 100%);
+      padding: clamp(16px, 2.4vw, 24px);
+      border-radius: 18px;
+      background: rgba(8, 17, 13, 0.90);
+      border: 1px solid var(--kc-border-warm);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(10px);
+    }
+    .kc-eyebrow {
+      margin: 0 0 6px;
+      font-family: var(--sc-font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--kc-gold);
+      font-weight: 700;
+    }
+    .kc-h1 {
+      margin: 0;
+      font-family: var(--sc-font-display);
+      font-size: clamp(2.15rem, 4.4vw, 3.8rem);
+      line-height: 1.04;
+      font-weight: 700;
+      color: #fbf7ef;
+    }
+    .kc-h2 {
+      margin: 0;
+      font-family: var(--sc-font-display);
+      font-size: clamp(1.75rem, 3.3vw, 2.8rem);
+      line-height: 1.08;
+      font-weight: 700;
+      color: #fbf7ef;
+    }
+    .kc-lead {
+      margin: 10px 0 0;
+      font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+      line-height: 1.55;
+      color: #e4efe8;
+      max-width: 54ch;
+    }
+    .kc-cta-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .kc-btn-gold {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid #fff0d0;
+      background: linear-gradient(135deg, #ffd285, #e7a94f);
+      color: #161005;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+    .kc-btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .kc-btn-ghost {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(121, 216, 230, 0.55);
+      background: rgba(11, 24, 21, 0.92);
+      color: var(--kc-cyan);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-decoration: none;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+    .kc-btn-ghost:hover { border-color: var(--kc-gold); color: #fbf7ef; }
+    .kc-select {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--kc-border-warm);
+      background: #0b1813;
+      color: #fbf7ef;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-overflow: ellipsis;
+    }
+    .kc-input {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--kc-border);
+      background: #091510;
+      color: #fbf7ef;
+      font-size: 0.84rem;
+    }
+    .kc-input:focus, .kc-select:focus {
+      outline: none;
+      border-color: var(--kc-gold);
+    }
+
+    /* Act II Horizontal Pan Rail (Pitfall Rule #2 compliant) */
+    .kc-pan-stage {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .kc-pan-header {
+      position: relative;
+      z-index: 20;
+      margin: 0 0 16px var(--sc-gutter);
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: rgba(8, 17, 13, 0.88);
+      border: 1px solid var(--kc-border);
+      backdrop-filter: blur(10px);
+      max-width: min(44rem, calc(100vw - 2 * var(--sc-gutter)));
+    }
+    .kc-rail {
+      position: relative;
+      z-index: 15;
+      display: flex;
+      gap: 24px;
+      padding-left: var(--sc-gutter);
+      padding-right: 12vw;
+      will-change: transform;
+    }
+    .kc-rail__card {
+      flex: 0 0 clamp(20.5rem, 30vw, 25.5rem);
+      height: min(60vh, 30rem);
+      display: grid;
+      grid-template-rows: minmax(11rem, 1fr) auto;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #10201a;
+      border: 1px solid var(--kc-border-warm);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.52);
+    }
+    .kc-rail__media {
+      position: relative;
+      height: 100%;
+      min-height: 0;
+      z-index: 1;
+      overflow: hidden;
+      background: #08130e;
+    }
+    .kc-rail__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .kc-rail__badge {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      z-index: 2;
+      font-family: var(--sc-font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 17, 13, 0.90);
+      border: 1px solid rgba(255, 210, 133, 0.55);
+      color: var(--kc-gold);
+    }
+    .kc-rail__body {
+      position: relative;
+      z-index: 2;
+      background: #10201a;
+      padding: 16px 18px 18px;
+      display: grid;
+      gap: 6px;
+    }
+    .kc-rail__title {
+      margin: 0;
+      font-family: var(--sc-font-display);
+      font-size: 1.32rem;
+      line-height: 1.15;
+      color: #fbf7ef;
+    }
+    .kc-rail__zh {
+      font-size: 0.85rem;
+      color: var(--sc-accent);
+      font-weight: 600;
+    }
+    .kc-rail__text {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.48;
+      color: var(--sc-ink-soft);
+    }
+
+    /* Act III Flow Promenade & Guardian Codex */
+    .kc-flow {
+      padding: clamp(4.5rem, 8vw, 7rem) var(--sc-gutter);
+      max-width: var(--sc-maxw);
+      margin: 0 auto;
+      display: grid;
+      gap: 44px;
+    }
+    @media (min-width: 861px) {
+      .kc-flow { padding-right: clamp(5.5rem, 8vw, 8rem); }
+    }
+    .kc-panel-card {
+      background: linear-gradient(160deg, rgba(18, 36, 28, 0.94), rgba(10, 20, 16, 0.98));
+      border: 1px solid var(--kc-border);
+      border-radius: 20px;
+      padding: clamp(18px, 2.8vw, 28px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+    .kc-atlas-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 1.35fr 1fr;
+      align-items: center;
+    }
+    @media (max-width: 920px) {
+      .kc-atlas-grid { grid-template-columns: 1fr; }
+    }
+    .kc-map-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--kc-border-warm);
+      background: #08130e;
+    }
+    .kc-map-box img { width: 100%; height: auto; display: block; }
+    .kc-map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(9, 19, 15, 0.94);
+      border: 1.5px solid var(--kc-gold);
+      color: #fbf7ef;
+      font-family: var(--sc-font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.62);
+      transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+    }
+    .kc-map-pin:hover,
+    .kc-map-pin[aria-pressed="true"] {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: var(--kc-gold);
+      color: #161005;
+    }
+    .kc-squad-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .kc-squad-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--kc-border);
+      background: rgba(9, 19, 15, 0.90);
+      color: #fbf7ef;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: border-color 150ms ease;
+    }
+    .kc-squad-chip:hover { border-color: var(--kc-gold); }
+    .kc-squad-chip img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* Self-drawing SVG path divider */
+    .kc-trace-divider {
+      width: 100%;
+      height: 54px;
+      overflow: visible;
+    }
+
+    /* Gamified Awakening Progress Bar & Toolbar */
+    .kc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kc-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill-btn {
+      cursor: pointer;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--kc-border);
+      background: rgba(12, 26, 20, 0.94);
+      color: var(--sc-ink-soft);
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: all 150ms ease;
+    }
+    .pill-btn:hover { border-color: var(--kc-gold); color: #fbf7ef; }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--kc-gold);
+      color: #161005;
+      border-color: #fff3da;
+      font-weight: 800;
+    }
+    .kc-progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #08130e;
+      border: 1px solid rgba(140, 240, 189, 0.25);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .kc-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sc-accent), var(--kc-gold));
+      transition: width 320ms ease;
+    }
+
+    /* 51-Card 3-Stage Evolution Grid */
+    .kc-cards-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+    @media (max-width: 1180px) { .kc-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .kc-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .kc-cards-grid { grid-template-columns: 1fr; } }
+
+    .collector-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      perspective: 1300px;
+      cursor: pointer;
+      border-radius: 20px;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .collector-card:hover { transform: translateY(-5px) scale(1.012); }
+    .collector-card.is-spotlight {
+      outline: 3px solid var(--kc-gold);
+      outline-offset: 4px;
+    }
+    .evo-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .evo-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 1.5px solid rgba(255, 210, 133, 0.45);
+      background: #08130e;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      transition: border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .collector-card[data-stage="2"] .evo-face {
+      border-color: rgba(121, 216, 230, 0.78);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.62), 0 0 24px rgba(121, 216, 230, 0.22);
+    }
+    .collector-card[data-stage="3"] .evo-face {
+      border-color: rgba(255, 210, 133, 0.94);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.68), 0 0 32px rgba(255, 210, 133, 0.34);
+    }
+    .evo-back { transform: rotateY(180deg); }
+    .evo-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 420ms ease;
+    }
+    .evo-face img.hidden { display: none !important; }
+    .collector-card:hover .evo-face img { transform: scale(1.04); }
+    .collector-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(6, 14, 11, 0.62) 0%, transparent 25%, transparent 55%, rgba(6, 14, 11, 0.93) 84%, rgba(6, 14, 11, 0.99) 100%);
+    }
+    .evo-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .evo-bottom-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px;
+    }
+    .evo-badge {
+      font-family: var(--sc-font-mono);
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .evo-pip-btn {
+      cursor: pointer;
+      font-family: var(--sc-font-mono);
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 240, 189, 0.35);
+      background: rgba(8, 19, 14, 0.88);
+      color: var(--sc-ink-soft);
+    }
+    .evo-pip-btn.is-active {
+      background: var(--kc-gold);
+      color: #161005;
+      border-color: #fff3da;
+    }
+
+    /* Vault Grids (Ultimates / Posters / Episodes) */
+    .kc-vault-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .kc-ult-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (max-width: 980px) { .kc-ult-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .kc-ult-grid { grid-template-columns: 1fr; } }
+    .kc-ult-card {
+      border-radius: 16px;
+      background: #0d1d16;
+      border: 1px solid var(--kc-border);
+      padding: 10px;
+      display: grid;
+      gap: 10px;
+    }
+    .kc-ult-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .kc-ult-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .kc-posters-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    @media (max-width: 1100px) { .kc-posters-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 760px) { .kc-posters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .flip-scene { perspective: 1200px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 210 / 297;
+      transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flip-scene.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 210, 133, 0.45);
+      background: #08130e;
+    }
+    .flip-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .flip-back { transform: rotateY(180deg); border-color: rgba(121, 216, 230, 0.68); }
+    .kc-ep-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+    .kc-ep-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: #0b1813;
+      border: 1px solid rgba(140, 240, 189, 0.2);
+      display: grid;
+      gap: 5px;
+    }
+
+    /* Act IV Collapsible Scrim & Spores Canvas */
+    .kc-canopy-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: var(--kc-canopy-scrim-op, 1);
+      background: radial-gradient(circle at 30% 50%, rgba(7, 15, 11, 0.84) 0%, rgba(7, 15, 11, 0.56) 55%, rgba(7, 15, 11, 0.72) 100%);
+    }
+    .kc-canvas-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .kc-console-card {
+      width: min(42rem, 100%);
+      min-width: 0;
+      padding: clamp(16px, 2.5vw, 24px);
+      border-radius: 18px;
+      background: rgba(8, 17, 13, 0.94);
+      border: 1.5px solid var(--kc-border-warm);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
+    }
+    .kc-textarea {
+      width: 100%;
+      min-height: 62px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(140, 240, 189, 0.35);
+      background: #060f0b;
+      color: var(--sc-accent);
+      font-family: var(--sc-font-mono);
+      font-size: 0.84rem;
+      resize: vertical;
+    }
+    .kc-console-out {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #060f0b;
+      border: 1px solid rgba(121, 216, 230, 0.3);
+      font-family: var(--sc-font-mono);
+      font-size: 0.78rem;
+      color: #fbf7ef;
+      min-height: 40px;
+    }
+
+    /* Act V Keepsake Finale Studio */
+    .kc-plate--img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .kc-fg-foliage {
+      z-index: 3;
+      object-position: right bottom;
+    }
+    .kc-finale-card {
+      width: min(64rem, 100%);
+      min-width: 0;
+      padding: clamp(14px, 2.2vw, 24px);
+      border-radius: 20px;
+      background: rgba(8, 17, 13, 0.92);
+      border: 1.5px solid var(--kc-border-warm);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.66);
+      display: grid;
+      gap: 18px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      align-items: center;
+    }
+    .kc-finale-card > * { min-width: 0; }
+    .kc-cert-canvas {
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      max-height: 36vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 210, 133, 0.55);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      background: #091510;
+    }
+    .kc-aphorism-box {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(14, 30, 23, 0.9);
+      border: 1px solid rgba(255, 210, 133, 0.3);
+      font-size: 0.78rem;
+    }
+
+    /* Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(4, 10, 8, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(64rem, 100%);
+      max-height: 94vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background: #0d1d16;
+      border: 1.5px solid var(--kc-border-warm);
+      padding: 18px;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Responsive Mobile & Compact Height Guardrails */
+    @media (max-width: 860px) {
+      .kc-scrollmap { display: none; }
+      .kc-mobile-nav { display: block; }
+      .kc-seal { top: 10px; left: 10px; padding: 5px 8px; gap: 6px; max-width: calc(100vw - 92px); }
+      .kc-seal__crest { width: 28px; height: 28px; }
+      .kc-seal__sub { display: none; }
+      .kc-seal__title { font-size: 0.82rem; }
+      .kc-mobile-nav { top: 10px; right: 10px; }
+      .kc-stage-copy { padding-top: 48px; }
+      .kc-fg-foliage { object-position: 32% bottom; opacity: 0.65; }
+      .kc-finale-card { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; }
+      .kc-cert-canvas { width: min(100%, 40vh); max-height: 21vh; margin-inline: auto; }
+      .sc-scrim--lead {
+        background: linear-gradient(to top, rgba(7, 15, 11, 0.94) 0%, rgba(7, 15, 11, 0.74) 36%, rgba(7, 15, 11, 0.32) 70%, transparent 100%);
+      }
+      .kc-rail__card {
+        flex: 0 0 80vw;
+        height: min(56vh, 26rem);
+      }
+    }
+    @media (max-width: 480px) {
+      .kc-seal__title { display: none; }
+      .kc-h1 { font-size: 1.65rem; }
+      .kc-lead { font-size: 0.82rem; }
+      .kc-btn-gold, .kc-btn-ghost { padding: 8px 13px; font-size: 0.75rem; }
+    }
+    @media (max-height: 700px) {
+      .kc-finale-card { gap: 8px; padding: 12px; }
+      .kc-finale-sub { display: none; }
+      .kc-aphorism-box { display: none; }
+      .kc-cert-canvas { width: min(100%, 275px); max-height: 155px; margin-inline: auto; }
+      .kc-h2-compact { font-size: 1.25rem !important; }
+    }
+  </style>
+</head>
+<body data-lang="dual">
+  <div data-sc-progress aria-hidden="true"></div>
+
+  <!-- Top-Left Compact Identity Seal -->
+  <header class="kc-seal">
+    <img src="assets/scroll/crest.webp" alt="San Jie Guardians Crest" class="kc-seal__crest" />
+    <div class="kc-seal__meta">
+      <span class="kc-seal__title">San Jie 17 Guardians</span>
+      <span class="kc-seal__sub">5-Act Scroll World · 51 Cards</span>
+    </div>
+    <div class="kc-seal__controls">
+      <button type="button" class="kc-mini-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+      <button type="button" class="kc-mini-btn" data-lang-btn="zh" aria-pressed="false">繁中</button>
+      <button type="button" class="kc-mini-btn" data-lang-btn="dual" aria-pressed="true">雙語</button>
+      <button type="button" class="kc-mini-btn" id="music-toggle-btn" aria-pressed="false" title="Toggle Ambient Harp">♪</button>
+    </div>
+  </header>
+
+  <!-- Living Hanging Handscroll Elevation Bookmark (Desktop) -->
+  <aside class="kc-scrollmap" data-kc-scrollmap aria-label="Scroll World Elevation Spine">
+    <div class="kc-scrollmap__strip" tabindex="0">
+      <svg class="kc-scrollmap__svg" viewBox="0 0 20 188" fill="none" aria-hidden="true">
+        <path d="M10 4 C 14 44, 6 92, 10 138 C 12 158, 10 174, 10 184" stroke="rgba(140,240,189,0.22)" stroke-width="2" stroke-linecap="round" />
+        <path id="kc-river-trace" d="M10 4 C 14 44, 6 92, 10 138 C 12 158, 10 174, 10 184" stroke="#ffd285" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="220" />
+      </svg>
+      <div class="kc-scrollmap__nodes">
+        <span class="kc-node is-bloomed" data-scroll-node="0.02" title="Act I · Summit Gate"></span>
+        <span class="kc-node" data-scroll-node="0.22" title="Act II · Four Realms"></span>
+        <span class="kc-node" data-scroll-node="0.46" title="Act III · 17 Guardians"></span>
+        <span class="kc-node" data-scroll-node="0.68" title="Act IV · Resonance"></span>
+        <span class="kc-node" data-scroll-node="0.88" title="Act V · Keepsake"></span>
+      </div>
+    </div>
+    <span class="kc-scrollmap__elev" id="kc-elev-readout">2,400m</span>
+    <nav class="kc-scrollmap__drawer" aria-label="Jump to Act">
+      <a class="kc-drawer-link" href="#act-arrival"><span>Act I · Summit Arrival</span><span>2,400m</span></a>
+      <a class="kc-drawer-link" href="#act-realms"><span>Act II · Realm Trail</span><span>1,650m</span></a>
+      <a class="kc-drawer-link" href="#act-codex"><span>Act III · 51 Cards Codex</span><span>1,280m</span></a>
+      <a class="kc-drawer-link" href="#act-resonance"><span>Act IV · Spell Resonance</span><span>420m</span></a>
+      <a class="kc-drawer-link" href="#act-finale"><span>Act V · Keepsake Studio</span><span>120m</span></a>
+      <a class="kc-drawer-link" href="posters.html"><span>🏆 Posters Hall (34)</span><span>↗</span></a>
+    </nav>
+  </aside>
+
+  <!-- Mobile Map Toggle -->
+  <nav class="kc-mobile-nav" data-collapsed="true" aria-label="Mobile World Map">
+    <button type="button" class="kc-mobile-nav__btn" id="kc-mobile-toggle" aria-expanded="false">🗺️ Map</button>
+    <div class="kc-mobile-nav__panel" id="kc-mobile-panel">
+      <a class="kc-drawer-link" href="#act-arrival"><span>Act I · Arrival</span><span>2,400m</span></a>
+      <a class="kc-drawer-link" href="#act-realms"><span>Act II · Realms</span><span>1,650m</span></a>
+      <a class="kc-drawer-link" href="#act-codex"><span>Act III · 17 Cards</span><span>1,280m</span></a>
+      <a class="kc-drawer-link" href="#act-resonance"><span>Act IV · Resonance</span><span>420m</span></a>
+      <a class="kc-drawer-link" href="#act-finale"><span>Act V · Keepsake</span><span>120m</span></a>
+      <a class="kc-drawer-link" href="posters.html"><span>🏆 Posters Hall</span><span>↗</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== ACT I: SCRUBBED STARLIGHT ARRIVAL ==================== -->
+    <section id="act-arrival" data-sc-act="scrub" data-sc-span="2.6" data-sc-dwell="0.34" data-sc-drift="#0b1612">
+      <div class="sc-stage" data-sc-stage>
+        <img class="sc-stage__poster" src="assets/scroll/01-arrival-poster.webp" alt="Hero Kai and San Jie Guardians Starlight Arrival" />
+        <video data-sc-scrub data-sc-src="assets/scroll/01-arrival.mp4" data-sc-src-mobile="assets/scroll/01-arrival-m.mp4" muted playsinline></video>
+        <canvas id="hero-star-canvas" class="kc-canvas-overlay" data-sc-parallax="-0.15" aria-hidden="true"></canvas>
+        <img src="assets/scroll/01-fg-foliage.png" alt="" class="kc-plate--img kc-fg-foliage" data-sc-parallax="0.24" aria-hidden="true" />
+        <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
+
+        <div class="kc-stage-copy">
+          <div class="kc-beat" data-sc-cue="0 0.54 0 0.22" data-sc-rise="0">
+            <p class="kc-eyebrow">Act I · Summit Gate · 2,400m · San Jie Class July 2026</p>
+            <h1 class="kc-h1">
+              <span class="t-en" style="display:block;">Seventeen Stars, One Kindness Code</span>
+              <span class="t-zh" style="display:block;font-size:0.62em;color:#ffd285;margin-top:4px;">十七道星光 · 三界守護者手卷世界</span>
+            </h1>
+            <p class="kc-lead">
+              <span class="t-en" style="display:block;">Scroll from starlight peaks down to Dawn Harbor. Every classmate's card flips across Stage 1 Baby, Stage 2 Site, and Stage 3 Grand into their personal profile page.</span>
+              <span class="t-zh" style="display:block;font-size:0.86em;color:#c0d3c8;margin-top:4px;">從星光雪嶺一路啟程至黎明燈港，點擊每位守護者的卡片翻轉三階進化，直達專屬個人主頁。</span>
+            </p>
+            <div class="kc-cta-row">
+              <select id="hero-seat-jump" class="kc-select" aria-label="Find your Guardian Seat">
+                <option value="">🎯 Jump to Guardian Seat (#01 – #17)...</option>
+              </select>
+              <a href="#codex-roster" class="kc-btn-gold">✨ Explore 51 Evolving Cards</a>
+              <button type="button" id="hero-open-seat-btn" class="kc-btn-ghost">Open Personal HTML ↗</button>
+            </div>
+          </div>
+
+          <div class="kc-beat" data-sc-cue="0.58 0.96 0.18 0.16">
+            <p class="kc-eyebrow">Beat 02 · Descent Across Four Realms</p>
+            <h2 class="kc-h2">One 100% Plant-Based Sanctuary</h2>
+            <p class="kc-lead">
+              <span class="t-en" style="display:block;">Seventeen classmates, fifty-one zero-drift collector cards, seventeen action backdrops, and seventeen ultimate cinema stages unite to calm the Glitch Storm.</span>
+              <span class="t-zh" style="display:block;font-size:0.88em;color:#ffd285;margin-top:4px;">十七位同學、五十一張零偏差進化卡與三十四幅個人專屬劇場背景，在純植世界裡共鳴星光。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT II: HORIZONTAL FOUR-REALMS TRAIL ==================== -->
+    <section id="act-realms" data-sc-act="pan" data-sc-span="4.8" data-sc-drift="#0e1e18">
+      <div class="sc-stage kc-pan-stage" data-sc-stage>
+        <img src="assets/scroll/01-sky-peaks.webp" alt="" class="kc-plate--img" data-sc-parallax="-0.10" style="z-index:0;opacity:0.42;filter:brightness(0.78);" aria-hidden="true" />
+        <div class="sc-scrim sc-scrim--top" aria-hidden="true"></div>
+        <div class="kc-pan-header" data-sc-cue="0.04 0.96 0.12 0.12" data-sc-rise="0">
+          <p class="kc-eyebrow">Act II · Panoramic Descent · 2,200m to 1,050m</p>
+          <h2 class="kc-h2">Walk the Four Realms of San Jie</h2>
+        </div>
+        <div class="kc-rail" id="kc-realm-rail" data-sc-pan="1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT III: LIVING ATLAS, 51-CARD EVOLUTION & VAULT ==================== -->
+    <section id="act-codex" data-sc-act="flow" data-sc-drift="#0b1612">
+      <div class="kc-flow">
+        <!-- 3A: Interactive Four-Realms Handscroll Map -->
+        <div class="kc-panel-card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;">
+            <div>
+              <p class="kc-eyebrow">Act III · Interactive Four-Realms Atlas · 1,280m</p>
+              <h2 class="kc-h2">Tap Any Realm Pin to Inspect Its Squad</h2>
+            </div>
+            <span class="font-code" style="font-size:0.75rem;color:#8cf0bd;">STRICT 17-GUARDIAN SANCTUARY</span>
+          </div>
+          <div class="kc-atlas-grid">
+            <div class="kc-map-box">
+              <img src="assets/scroll/02-world-map.webp" alt="Four Realms of San Jie Illustrated World Map" />
+              <div id="kc-map-pins"></div>
+            </div>
+            <div id="kc-realm-spotlight"></div>
+          </div>
+        </div>
+
+        <!-- Self-Drawing Scroll Journey Trace -->
+        <svg class="kc-trace-divider" viewBox="0 0 900 54" fill="none" aria-hidden="true">
+          <path d="M10 27 C 160 4, 300 50, 450 27 C 600 4, 740 50, 890 27" stroke="rgba(140,240,189,0.2)" stroke-width="2" stroke-linecap="round" />
+          <path id="kc-codex-trace" d="M10 27 C 160 4, 300 50, 450 27 C 600 4, 740 50, 890 27" stroke="#ffd285" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="940" stroke-dashoffset="940" />
+        </svg>
+
+        <!-- 3B: 51-Card 3-Stage Evolution Sanctuary -->
+        <div id="codex-roster" class="kc-panel-card" data-sc-in>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;">
+            <div>
+              <p class="kc-eyebrow">Click Any Card: Stage 1 Baby ↻ Stage 2 Site ↻ Stage 3 Grand → Personal Profile HTML</p>
+              <h2 class="kc-h2">
+                <span class="t-en">The 17 San Jie Guardians</span>
+                <span class="t-zh" style="font-size:0.72em;color:#8cf0bd;margin-left:8px;">十七位守護者三階進化卡</span>
+              </h2>
+            </div>
+            <div style="min-width:240px;flex:0 1 320px;">
+              <div style="display:flex;justify-content:space-between;font-family:var(--sc-font-mono);font-size:0.72rem;color:#ffd285;font-weight:700;">
+                <span>★ GRAND AWAKENING PROGRESS</span>
+                <span id="awakened-count">0 / 17</span>
+              </div>
+              <div class="kc-progress-track">
+                <div class="kc-progress-fill" id="awakened-bar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kc-toolbar">
+            <div class="kc-pill-row">
+              <button type="button" class="pill-btn" data-filter-realm="all" aria-pressed="true">All 17</button>
+              <button type="button" class="pill-btn" data-filter-realm="frost" aria-pressed="false">❄️ Frost</button>
+              <button type="button" class="pill-btn" data-filter-realm="forge" aria-pressed="false">🔥 Forge</button>
+              <button type="button" class="pill-btn" data-filter-realm="verdant" aria-pressed="false">🌿 Verdant</button>
+              <button type="button" class="pill-btn" data-filter-realm="celestial" aria-pressed="false">✨ Celestial</button>
+            </div>
+            <div class="kc-pill-row">
+              <span class="font-code" style="font-size:0.68rem;color:#ffd285;margin-right:4px;">ALL CARDS:</span>
+              <button type="button" class="pill-btn" data-set-all-stage="1" aria-pressed="true">🌱 S1 Baby</button>
+              <button type="button" class="pill-btn" data-set-all-stage="2" aria-pressed="false">⚡ S2 Site</button>
+              <button type="button" class="pill-btn" data-set-all-stage="3" aria-pressed="false">👑 S3 Grand</button>
+            </div>
+            <input id="guardian-search" type="search" class="kc-input" style="max-width:260px;" placeholder="🔍 Name, seat #, or pet..." />
+          </div>
+
+          <div class="kc-pill-row" id="quick-seat-bar" style="margin-top:12px;"></div>
+          <div id="guardians-grid" class="kc-cards-grid"></div>
+        </div>
+
+        <!-- 3C: Archive Vault (Ultimates / Posters / Episodes) -->
+        <div class="kc-panel-card" data-sc-in>
+          <div class="kc-vault-tabs">
+            <div class="kc-pill-row">
+              <button type="button" class="pill-btn" data-vault-tab="ultimates" aria-pressed="true">⚡ 17 Ultimate Backdrops</button>
+              <button type="button" class="pill-btn" data-vault-tab="posters" aria-pressed="false">🏆 34 Collector Posters (A ↔ B)</button>
+              <button type="button" class="pill-btn" data-vault-tab="episodes" aria-pressed="false">📖 13 Manga &amp; Python Episodes</button>
+            </div>
+            <div class="kc-pill-row">
+              <button type="button" id="flip-all-posters-btn" class="pill-btn hidden">🔄 Flip All Posters (A ↔ B)</button>
+              <a href="posters.html" class="kc-btn-ghost" style="padding:7px 14px;font-size:0.74rem;">Open Full Posters Hall ↗</a>
+            </div>
+          </div>
+          <div id="vault-ultimates" class="kc-ult-grid"></div>
+          <div id="vault-posters" class="kc-posters-grid hidden"></div>
+          <div id="vault-episodes" class="kc-ep-grid hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT IV: SCRUBBED AWAKENING & PYTHON RESONANCE ==================== -->
+    <section id="act-resonance" data-sc-act="scrub" data-sc-span="4.0" data-sc-dwell="0.28" data-sc-drift="#091511">
+      <div class="sc-stage" data-sc-stage>
+        <img class="sc-stage__poster" src="assets/scroll/04-awakening-poster.webp" alt="Bug King II Citadel Clash to Three-Heart Resonance" />
+        <video data-sc-scrub data-sc-src="assets/scroll/04-awakening.mp4" data-sc-src-mobile="assets/scroll/04-awakening-m.mp4" muted playsinline></video>
+        <canvas id="act4-spores-canvas" class="kc-canvas-overlay" aria-hidden="true"></canvas>
+        <div class="kc-canopy-scrim" aria-hidden="true"></div>
+
+        <div class="kc-stage-copy">
+          <div class="kc-beat" data-sc-cue="0 0.34 0 0.18">
+            <p class="kc-eyebrow">Act IV · Citadel Clash · 420m</p>
+            <h2 class="kc-h2">Six Limbs of Static, Seventeen Hearts of Light</h2>
+            <p class="kc-lead">
+              <span class="t-en" style="display:block;">Bug King II locks the valley's compass with purple Glitch Crystals. Scroll down to attune your Python kindness spell and awaken the Three-Heart Resonance bridge.</span>
+              <span class="t-zh" style="display:block;font-size:0.88em;color:#ffd285;margin-top:4px;">六足 Bug King II 鎖住了山谷的羅盤。向下捲動施展你的 Python 善念咒語，喚醒三心共鳴之橋。</span>
+            </p>
+          </div>
+
+          <div class="kc-console-card" id="act4-console" data-sc-cue="0.36 0.70 0.14 0.12" data-sc-rise="0" data-sc-verify-state="idle">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <p class="kc-eyebrow" style="margin-bottom:2px;">Beat 02 · Interactive Kindness Spell Console</p>
+                <h2 class="kc-h2" style="font-size:clamp(1.3rem,2.4vw,1.8rem);">Cast Your Guardian's Python Spell</h2>
+              </div>
+              <select id="spell-seat-select" class="kc-select" aria-label="Select Guardian for Spell"></select>
+            </div>
+            <textarea id="spell-input" class="kc-textarea" aria-label="Python Kindness Spell Editor">print("Aurora Prism, calm the storm!")</textarea>
+            <div class="kc-cta-row" style="margin-top:10px;">
+              <button type="button" id="cast-spell-btn" class="kc-btn-gold" data-sc-rise="0">⚡ Cast Kindness Spell</button>
+              <button type="button" id="preset-spell-btn" class="kc-btn-ghost" data-sc-rise="0">↻ Cycle Preset</button>
+              <span class="font-code" id="spell-ult-badge" style="font-size:0.72rem;color:#8cf0bd;"></span>
+            </div>
+            <div id="spell-output" class="kc-console-out">>>> Ready to resonate. Click "Cast Kindness Spell" or keep scrolling to witness the awakening!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT V: DAWN SANCTUARY & KEEPSAKE CERTIFICATE ==================== -->
+    <section id="act-finale" data-sc-act="pin" data-sc-span="1.4" data-sc-drift="#08120e">
+      <div class="sc-stage" data-sc-stage data-sc-spotlight>
+        <img src="assets/scroll/05-dawn-finale.webp" alt="Dawn Sanctuary Lantern Finale" class="kc-plate--img" data-sc-parallax="-0.06" />
+        <canvas id="act5-lanterns-canvas" class="kc-canvas-overlay" aria-hidden="true"></canvas>
+        <div class="sc-scrim sc-scrim--band" aria-hidden="true"></div>
+
+        <div class="kc-stage-copy">
+          <div class="kc-finale-card" id="act5-hold-card" data-sc-cue="0.06" data-sc-rise="0" data-sc-verify-state="finale" data-sc-verify-hold="false">
+            <div>
+              <p class="kc-eyebrow" style="margin-bottom:4px;">Act V · Dawn Lantern Harbor · 120m</p>
+              <h2 class="kc-h2 kc-h2-compact" style="font-size:clamp(1.4rem,2.6vw,2.1rem);">Your Guardian Keepsake Certificate</h2>
+              <p class="kc-lead kc-finale-sub" style="font-size:0.84rem;margin-top:6px;">
+                Personalize your certificate with your Guardian seat, earned Evolution Rank, kindness promise, and a Jing Si Aphorism.
+              </p>
+
+              <div style="display:grid;gap:8px;margin-top:10px;">
+                <select id="cert-student-select" class="kc-select" aria-label="Choose Guardian for Certificate"></select>
+                <input id="cert-promise-input" type="text" class="kc-input" maxlength="72" value="I will code with patience, protect nature, and brighten someone's day!" aria-label="Personal Kindness Promise" />
+              </div>
+
+              <div class="kc-aphorism-box">
+                <div style="color:#ffd285;font-weight:700;" id="aphorism-zh"></div>
+                <div style="color:#c0d3c8;font-size:0.72rem;margin-top:2px;" id="aphorism-en"></div>
+              </div>
+
+              <div class="kc-cta-row" style="margin-top:10px;">
+                <button type="button" id="download-cert-btn" class="kc-btn-gold" data-sc-magnet="0.22" data-sc-rise="0">📜 Download PNG (960×540)</button>
+                <button type="button" id="draw-aphorism-btn" class="kc-btn-ghost" data-sc-rise="0">✨ New Aphorism</button>
+                <a id="cert-profile-link" href="guardians/guardian-01-ng-shuang.html" class="kc-btn-ghost" data-sc-rise="0">Profile HTML ↗</a>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+              <canvas id="cert-canvas" width="960" height="540" class="kc-cert-canvas" aria-label="Live Guardian Keepsake Certificate Preview"></canvas>
+              <span class="font-code" style="font-size:0.65rem;color:#8cf0bd;">100% PLANT-BASED WORLD · SAN JIE CLASS JULY 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Artwork Lightbox -->
+  <div id="poster-lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Fullscreen Artwork Lightbox">
+    <div class="modal-card">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+        <div id="lb-title" class="font-display" style="font-size:1.15rem;font-weight:700;color:#ffd285;"></div>
+        <div class="kc-pill-row">
+          <button type="button" id="lb-flip-btn" class="kc-btn-gold" style="padding:6px 12px;font-size:0.74rem;">🔄 Cycle View (S1 / S2 / S3 / Backdrop / Ult / A / B)</button>
+          <button type="button" id="lb-prev-btn" class="pill-btn">◀ Prev</button>
+          <button type="button" id="lb-next-btn" class="pill-btn">Next ▶</button>
+          <button type="button" id="lb-close-btn" class="pill-btn" style="color:#ffd285;">✕</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;background:#060f0b;border-radius:14px;padding:8px;border:1px solid rgba(140,240,189,0.2);">
+        <img id="lb-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Artwork Preview" style="max-height:74vh;width:auto;border-radius:10px;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline Dual-Protocol JSON Snapshot (Synchronized by scripts/sync_data.py) -->
+  <script type="application/json" id="kc-curriculum-fallback">{"city":{"nameZh":"三界守護者・星光手卷","nameEn":"Hero Kai x San Jie 17 Guardians","subtitle":"Seventeen Stars, One Kindness Code (July 2026)","mottoZh":"善念循序，十七星光共護山谷","mottoEn":"100% plant-based Ghibli sanctuary · Zero Ember canon · 51 Evolving Cards","crest":"assets/scroll/crest.webp"},"realms":{"frost":{"id":"frost","name":"Frost & Sky","zh":"極光雪嶺","elev":"2,200m","accent":"#79d8e6","icon":"❄️","x":50,"y":24,"descEn":"High above the starlight clouds, northern lights steady Hero Kai's compass across snow peaks and glacier canyons.","descZh":"極光雪嶺高聳於星雲之上，守護者們以極光與清風為英雄凱校準羅盤方向。","ids":["01","04","10","17"]},"forge":{"id":"forge","name":"Forge & Tide","zh":"日熔燈谷","elev":"1,650m","accent":"#ffd285","icon":"🔥","x":24,"y":44,"descEn":"Warm hearth lanterns and singing crystal waterfalls shelter classmates from cold Shadow Fog without harming a leaf.","descZh":"暖燈山谷與水晶飛瀑以溫柔的光熱與水聲守護同伴，抵禦暗影迷霧。","ids":["02","03","08","12"]},"verdant":{"id":"verdant","name":"Verdant Sanctuary","zh":"翡翠果園","elev":"1,280m","accent":"#8cf0bd","icon":"🌿","x":52,"y":74,"descEn":"Sunlit bamboo groves, sakura meadows, and crystal foxes weave living botanical shields across the valley floor.","descZh":"翡翠竹林與櫻花草坡孕育出活生生的草木護盾，為山谷織就溫柔防線。","ids":["05","07","09","13","15"]},"celestial":{"id":"celestial","name":"Celestial Archive","zh":"星時圖書館","elev":"1,050m","accent":"#d8b4fe","icon":"✨","x":84,"y":38,"descEn":"Floating sky spires store every Python spell, star-yarn tapestry, and musical chime crafted by the San Jie class.","descZh":"漂浮於雲海間的星時圖書館典藏著三界班每一道 Python 咒語與星辰樂章。","ids":["06","11","14","16"]}},"districts":[{"id":"atlas","badge":"00 · 2,400M ATLAS","titleEn":"Four Realms of San Jie","titleZh":"三界四境全景圖","descEn":"One interconnected Ghibli valley linking snow peaks, lantern waterfalls, emerald bamboo, and cloud spires.","descZh":"從極光雪嶺到浮空書閣，十七位同學分別駐守四座相連的奇幻生態境域。","img":"assets/scroll/02-world-map.webp","realm":"all"},{"id":"frost","badge":"01 · 2,200M · ❄️ FROST & SKY","titleEn":"Alpine Aurora Peaks","titleZh":"極光雪嶺 (#01 #04 #10 #17)","descEn":"Tempest Stag, Ignis-Frost Pup, VoltDrake, and Solar-Breeze Sky Pup calm the static winds of Act I.","descZh":"雷冰火鹿、冰焰雙生犬、電龍與晴風天犬共同平息高山靜電風暴。","img":"assets/scroll/02-pan-frost.webp","realm":"frost"},{"id":"forge","badge":"02 · 1,650M · 🔥 FORGE & TIDE","titleEn":"Sun-Forge Lantern Valley","titleZh":"日熔燈谷 (#02 #03 #08 #12)","descEn":"Barkley, Sticky, Bro, and Mimik-Spark light warm hearth lanterns beside crystal waterfalls.","descZh":"Barkley、Sticky、Bro 與 Mimik-Spark 在飛瀑與燈火之間築起溫暖屏障。","img":"assets/scroll/02-pan-forge.webp","realm":"forge"},{"id":"verdant","badge":"03 · 1,280M · 🌿 VERDANT","titleEn":"Emerald Bamboo & Sakura","titleZh":"翡翠果園 (#05 #07 #09 #13 #15)","descEn":"Javin Jr., Poppy, Berrie, Sylvan Fox, and Emerald X Mecha restore 100% plant-based life.","descZh":"Javin Jr.、Poppy、Berrie、森靈狐與翡翠機甲守護百分之百純植山谷。","img":"assets/scroll/02-pan-verdant.webp","realm":"verdant"},{"id":"celestial","badge":"04 · 1,050M · ✨ CELESTIAL","titleEn":"Floating Cloud Archive","titleZh":"星時圖書館 (#06 #11 #14 #16)","descEn":"DOYB, OKX, Miku, and Star-Yarn Caticorn decode forgotten Python runes above the clouds.","descZh":"DOYB、OKX、Miku 與星紗獨角貓在雲端書閣解譯古老的 Python 符文。","img":"assets/scroll/02-pan-celestial.webp","realm":"celestial"},{"id":"reunion","badge":"05 · 420M BRIDGE","titleEn":"Three-Heart Reunion Bridge","titleZh":"三心共鳴石橋 (17 Guardians)","descEn":"All four squads converge on the mossy stone bridge before facing Bug King II in Act IV.","descZh":"四境小隊於苔蘚石橋會師，準備在第四幕迎接 Bug King II 的考驗。","img":"assets/scroll/02-pan-reunion.webp","realm":"all"}],"chapters":[{"id":"ep-arc-1","focus":"ACT I–III · LIVE EPISODES (EP 00 – EP 06)","title":"Published Kindness & Python Foundations","summary":"Read the live story chapters pairing San Jie Guardians with foundational Python spells.","lessons":[{"num":0,"ep":"EP 00","title":"Prologue: The Night Before Holiday","spell":"Story Awakening","cast":"All 17 Guardians","status":"LIVE"},{"num":1,"ep":"EP 01","title":"Static Storm on Alpine Peak","spell":"print()","cast":"#01 Ng Shuang, #17 Uvincc","status":"LIVE"},{"num":2,"ep":"EP 02","title":"Lanterns of the Twin Canyon","spell":"Commas & +","cast":"#04 Yu Chen, #02 Dao Yang","status":"LIVE"},{"num":3,"ep":"EP 03","title":"The Waterfall That Listens","spell":"input()","cast":"#03 Carlzen, #09 Gisele","status":"LIVE"},{"num":4,"ep":"EP 04","title":"Seeds of the Emerald Vault","spell":"Variables (=)","cast":"#05 Jun Ming, #13 Ming Hui, #15 Hao Fung","status":"LIVE"},{"num":5,"ep":"EP 05","title":"Cipher of the Floating Library","spell":".upper() & str()","cast":"#11 Kai Xiang, #14 Qiu Rong, #16 Shi Ye","status":"LIVE"},{"num":6,"ep":"EP 06","title":"Compass, Teacup & Sky-Cliff","spell":"Math Operators","cast":"#06 Yu Bhor, #07 Yi Ren, #08 Khang Kok","status":"LIVE"}]},{"id":"ep-arc-2","focus":"ACT IV–V · UPCOMING CAPSTONE (EP 07 – EP 12)","title":"Evolution Trials & Dawn Sanctuary Finale","summary":"Upcoming chapters guiding Stage 2 Teen and Stage 3 Grand Evolutions to the finale.","lessons":[{"num":7,"ep":"EP 07","title":"Scales of the Sketchbook Phantom","spell":"Comparisons (==, >)","cast":"#12 Jing Cheng, #10 Eg Siu","status":"NEXT"},{"num":8,"ep":"EP 08","title":"Crossroads of Kind Choices","spell":"if / elif / else","cast":"Stage 2 Teen Evolution","status":"PLANNED"},{"num":9,"ep":"EP 09","title":"Rhythm of the Seventeen Stars","spell":"for Loops","cast":"Act 3 Reunion","status":"PLANNED"},{"num":10,"ep":"EP 10","title":"The Guardian Roster List","spell":"Lists & Indexing","cast":"17-Guardian Formation","status":"PLANNED"},{"num":11,"ep":"EP 11","title":"Citadel of Bug King II","spell":"Functions (def)","cast":"Stage 3 Grand Evolution","status":"PLANNED"},{"num":12,"ep":"EP 12","title":"Dawn Over Penang & Pythonia","spell":"Master Capstone","cast":"All 17 Guardians + Hero Kai","status":"PLANNED"}]}],"guardians":[{"id":"01","slug":"guardian-01-ng-shuang.html","en":"Ng Shuang","zh":"吴双","pet":"雷冰火鹿 (Tempest Stag)","element":"Electricity · Ice · Fire","icon":"⚡","realm":"frost","habitat":"Alpine Aurora Peak","virtue":"Love Earth","relicEn":"Aurora Prism Bell","relicZh":"極光稜鏡鈴","spell":"print(\"Aurora Prism, calm the storm!\")","ult":"Aurora Prism Tempest","power":"Calms the Glitch Storm's static wind so Hero Kai's compass works again.","kaiNoteEn":"Dear Ng Shuang, your gentle stag brought both lightning speed and cool calm to our valley. Never stop imagining worlds where nature and sky dance together!","kaiNoteZh":"親愛的吳雙，你的雷冰火鹿為山谷帶來了閃電般的速度與清涼的平靜。繼續用畫筆創造自然與天空共舞的世界吧！","handDrawn":"Graceful deer/dragon lying down with large branching antlers, fluffy mane, and a small lightning bolt & spark.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Frost-Spark Antler Egg","desc":"A pale lavender crystal egg etched with frost-cyan swirls and tiny golden lightning sparks."},{"stage":"Stage 1 · Hatchling","name":"Spark-Fawn","desc":"A gentle baby fawn resting on mossy grass with tiny glowing cyan nub antlers: faithful to Ng Shuang’s original pencil sketch."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Winged Lightning Stag","desc":"The official San Jie Pet Gallery form: white-lavender winged stag with icy-blue antlers, feathered wings, and blue diamond collar."},{"stage":"Stage 3 · Grand Guardian","name":"Astral Tempest Sovereign Stag","desc":"Towering crystalline aurora antlers and dual frost-and-flame feathered wings that clear dark storm clouds across the valley."}],"imgCardS1":"assets/cards/CARD_01_NgShuang_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_01_NgShuang_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_01_NgShuang_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_01_NgShuang_TempestStag_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_01_TempestStag_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_01.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_01.jpg","imgAvatar":"assets/assets/student_cards/student_01.jpg","imgFull":"assets/assets/student_full/student_01_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_01.jpg","imgSketch":"assets/assets/sketches/sketch_01.jpg"},{"id":"02","slug":"guardian-02-lim-dao-yang.html","en":"Lim Dao Yang","zh":"林道羏","pet":"BARKLEY (Unbeatable Ice)","element":"Fire · Horn","icon":"🔥","realm":"forge","habitat":"Sun-Forge Lantern Valley","virtue":"Love Others","relicEn":"Smiley Hearth Medallion","relicZh":"笑臉暖爐徽章","spell":"print(\"Warmth\" + \"Shield\")","ult":"Sun-Forge Lotus Aegis","power":"Shields classmates from cold Shadow Fog without scorching a single leaf.","kaiNoteEn":"Dear Dao Yang, Barkley looks fierce on the outside, yet carries the biggest smiley-face heart! True strength always protects others.","kaiNoteZh":"親愛的道羏，Barkley 外表威風凜凜，心裡卻掛著最溫暖的笑臉徽章！真正的力量永遠是用來守護他人的。","handDrawn":"Fierce dragon head with sharp teeth, horn, and head flames facing a brave little stick figure.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Striped-Ember Egg","desc":"A warm orange-red egg crowned with a distinctive black-and-white striped crest."},{"stage":"Stage 1 · Hatchling","name":"Little Bark-Drake","desc":"A plucky baby dragon hatchling who sneezes tiny warm sparks and loves making friends smile."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Fiery Striped-Horn Barkley","desc":"The official San Jie Pet Gallery form: orange-red dragon with striped nose horn, floating snout flame, and gold smiley BARKLEY tag."},{"stage":"Stage 3 · Grand Guardian","name":"Sun-Forge Sovereign Barkley","desc":"Radiant crystalline ember wings and a golden lotus collar that warms every shivering traveler without ever burning a single leaf."}],"imgCardS1":"assets/cards/CARD_02_LimDaoYang_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_02_LimDaoYang_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_02_LimDaoYang_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_02_LimDaoYang_Barkley_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_02_Barkley_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_02.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_02.jpg","imgAvatar":"assets/assets/student_cards/student_02.jpg","imgFull":"assets/assets/student_full/student_02_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_02.jpg","imgSketch":"assets/assets/sketches/sketch_02.jpg"},{"id":"03","slug":"guardian-03-carlzen-lim.html","en":"Lim Jia Tzen Carlzen","zh":"林家诚","pet":"Sticky","element":"Water / Fire · Crystal Tail","icon":"💧","realm":"forge","habitat":"Crystal Waterfall Grotto","virtue":"Love Self","relicEn":"Tide-Ember Lantern Drop","relicZh":"潮焰提燈露","spell":"hero = input(\"Who needs clean water? \")","ult":"Tidal Prism Purification","power":"Evaporates muddy Glitch Ink and rains clean crystal water over the valley.","kaiNoteEn":"Dear Carlzen, Sticky proves you don’t need complicated armor to be a hero: a bright smile and an original idea can refill an entire river!","kaiNoteZh":"親愛的家誠，Sticky 證明了成為英雄不需要複雜的盔甲: : 一個燦爛的微笑和獨一無二的創意就能讓乾涸的河流重獲新生！","handDrawn":"A joyful smiling stickman standing upright with a playful arrow pointing to its crystal tail.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Bubble-Prism Egg","desc":"A clear bouncing water-bubble egg cradling a shimmering ice crystal inside."},{"stage":"Stage 1 · Hatchling","name":"Droplet Stick-Sprite","desc":"A cheerful bouncing droplet stickman with a tiny crystal sprout tail: pure hand-drawn charm!"},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Crystal-Tail Water Stickman","desc":"The official San Jie Pet Gallery form: translucent cyan water stickman swirling with reef currents and an icy faceted tail."},{"stage":"Stage 3 · Grand Guardian","name":"Tidal Prism Guardian Sticky","desc":"A heroic water-and-steam spirit cloaked in sapphire currents with a radiant rainbow prism tail that refills dry rivers."}],"imgCardS1":"assets/cards/CARD_03_CarlzenLimJiaTzen_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_03_CarlzenLimJiaTzen_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_03_CarlzenLimJiaTzen_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_03_CarlzenLim_Sticky_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_03_Sticky_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_03.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_03.jpg","imgAvatar":"assets/assets/student_cards/student_03.jpg","imgFull":"assets/assets/student_full/student_03_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_03.jpg","imgSketch":"assets/assets/sketches/sketch_03.jpg"},{"id":"04","slug":"guardian-04-ong-yu-chen.html","en":"Ong Yu Chen","zh":"洪语晨","pet":"火冰狗 (Ignis-Frost Pup)","element":"Fire · Crystal Tail","icon":"🐶","realm":"frost","habitat":"Glacier-Ember Canyon","virtue":"Love Others","relicEn":"Twin-Balance Bandana","relicZh":"冰火平衡領巾","spell":"print(\"Fire\", \"and\", \"Ice\", \"in harmony!\")","ult":"Aurora Twin-Element Wave","power":"Bridges frozen and overheated tiles during the Valley Crossing.","kaiNoteEn":"Dear Yu Chen, String instantly became best friends with your Ignis-Frost Pup! Your warmth and loyalty brighten every room.","kaiNoteZh":"親愛的語晨，String 馬上就和你的火冰狗成為了最好的朋友！你的溫暖與忠誠照亮了每一個角落。","handDrawn":"Cute fluffy sitting puppy with floppy ears, forehead horn, large faceted crystal, and elemental icons.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Hearth-Crystal Egg","desc":"A cozy amber egg sparkling with tiny warm flames and cool crystal facets."},{"stage":"Stage 1 · Hatchling","name":"Fluffy Spark-Pup","desc":"An adorable floppy-eared puppy with a tiny golden forehead nub and a crystal pebble tail."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Horned Flame-Crystal Pup","desc":"The official San Jie Pet Gallery form: fiery orange-gold puppy with golden unicorn horn, flame collar, and amber crystal tail."},{"stage":"Stage 3 · Grand Guardian","name":"Solar-Frost Hound Guardian","desc":"A noble twin-element guardian hound whose crystalline aurora tail lights safe paths through blizzard and night."}],"imgCardS1":"assets/cards/CARD_04_OngYuChen_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_04_OngYuChen_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_04_OngYuChen_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_04_OngYuChen_IgnisFrostPup_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_04_IgnisFrostPup_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_04.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_04.jpg","imgAvatar":"assets/assets/student_cards/student_04.jpg","imgFull":"assets/assets/student_full/student_04_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_04.jpg","imgSketch":"assets/assets/sketches/sketch_04.jpg"},{"id":"05","slug":"guardian-05-kua-jun-ming.html","en":"Kua Jun Ming","zh":"葛峻铭","pet":"Javin Jr","element":"Nature · Wizard Hat","icon":"🌿","realm":"verdant","habitat":"Emerald Bamboo Sanctuary","virtue":"Love Earth","relicEn":"Aegis Bamboo-Iron Scroll","relicZh":"竹鐵盾卷軸","spell":"shield_hp = 100\nprint(\"Aegis:\", shield_hp)","ult":"Verdant Bamboo Aegis Dome","power":"Blocks falling Glitch boulders while Kai decodes the Python lock.","kaiNoteEn":"Dear Jun Ming, Javin Jr’s vine-woven wizard hat inspired the whole forest to bloom again! Keep coding and caring for Earth.","kaiNoteZh":"親愛的峻銘，Javin Jr 的藤蔓魔法帽讓整片森林重新綻放！繼續用程式與愛心守護我們的大地吧。","handDrawn":"Pikachu-like creature wearing a pointed wizard hat with a lightning-bolt tail and spark above.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Acorn-Bolt Egg","desc":"A mossy emerald egg wrapped in sprouting vines and crackling green sparks."},{"stage":"Stage 1 · Hatchling","name":"Sprout-Cheek Apprentice","desc":"A playful forest pika peeking out from beneath an oversized leaf wizard cap."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Forest Mage Javin Jr","desc":"The official San Jie Pet Gallery form: olive-green forest mage with berry-vine hat, crystal wand, and leafy lightning circle."},{"stage":"Stage 3 · Grand Guardian","name":"Grand Verdant Archmage","desc":"Cloaked in living blossoms with a floating leaf-lightning grimoire that turns barren stone into singing meadows."}],"imgCardS1":"assets/cards/CARD_05_KuaJunMing_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_05_KuaJunMing_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_05_KuaJunMing_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_05_KuaJunMing_JavinJr_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_05_JavinJr_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_05.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_05.jpg","imgAvatar":"assets/assets/student_cards/student_05.jpg","imgFull":"assets/assets/student_full/student_05_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_05.jpg","imgSketch":"assets/assets/sketches/sketch_05.jpg"},{"id":"06","slug":"guardian-06-ooi-yu-bhor.html","en":"Ooi Yu Bhor","zh":"黄煜博","pet":"DOYB","element":"Fire · Wizard Hat","icon":"🐲","realm":"celestial","habitat":"Celestial Hilltop Observatory","virtue":"Love Self","relicEn":"Star-Chrono Pocket Compass","relicZh":"星時懷錶羅盤","spell":"steps = 12 * 3 + 6\nprint(\"Path:\", steps)","ult":"Celestial Astrolabe Blaze","power":"Maps hidden shortcuts through the Labyrinth of Forgotten Sketches.","kaiNoteEn":"Dear Yu Bhor, DOYB’s confident wink reminded everyone in Pythonia to stay curious and joyful even when puzzles get tricky!","kaiNoteZh":"親愛的煜博，DOYB 自信的眨眼提醒了派森尼亞的每個人：即使難題再棘手，也要保持好奇與快樂！","handDrawn":"Cute standing winged dragon wearing a pointed wizard hat with a large flame on its curved tail.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Star-Hat Ember Egg","desc":"A ruby-gold egg dusted with tiny glowing wizard stars."},{"stage":"Stage 1 · Hatchling","name":"Winking Ember-Wyrm","desc":"A cheerful tiny winged dragon whose starry wizard hat always tilts slightly over one eye."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Wizard-Hat Flame-Plume DOYB","desc":"The official San Jie Pet Gallery form: winking red-gold dragon in a patched starry wizard hat with a swirling rune-fire tail."},{"stage":"Stage 3 · Grand Guardian","name":"Astral Grimoire Phoenix-Drake","desc":"Adorned in a celestial star-mantle hat, sweeping golden rune-phoenix tail flames that weave wisdom across the sky."}],"imgCardS1":"assets/cards/CARD_06_OoiYuBhor_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_06_OoiYuBhor_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_06_OoiYuBhor_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_06_OoiYuBhor_DOYB_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_06_DOYB_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_06.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_06.jpg","imgAvatar":"assets/assets/student_cards/student_06.jpg","imgFull":"assets/assets/student_full/student_06_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_06.jpg","imgSketch":"assets/assets/sketches/sketch_06.jpg"},{"id":"07","slug":"guardian-07-boey-yi-ren.html","en":"Boey Yi Ren","zh":"梅译仁","pet":"Poppy","element":"Fire · Crystal Tail","icon":"🦊","realm":"verdant","habitat":"Cherry Blossom Sanctuary","virtue":"Love Others","relicEn":"Dewdrop Petal Teacup","relicZh":"露珠花瓣茶杯","spell":"cups = 17 + 1\nprint(\"Nectar:\", cups)","ult":"Seraphic Blossom Starfall","power":"Brews plant-based floral nectar to revive tired pets and students.","kaiNoteEn":"Dear Yi Ren, Poppy’s eight-pointed star crystal lit up the darkest corner of the valley like a beacon of kindness!","kaiNoteZh":"親愛的譯仁，Poppy 尾巴上的八角星水晶就像善良的燈塔，照亮了山谷最陰暗的角落！","handDrawn":"Clean Sylveon-inspired fox with ribbon-bow feelers and large bat/dragon-like wings behind it.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Ribbon-Spark Egg","desc":"A glowing coral-gold egg tied with shimmering starlight ribbons."},{"stage":"Stage 1 · Hatchling","name":"Ember-Bow Kit","desc":"A nimble little fox cub fluttering tiny spark-wings and chasing floating ribbons."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Flame-Wing Star-Crystal Poppy","desc":"The official San Jie Pet Gallery form: orange-cream fox with pink-gold bows, flame wings, and an 8-point star crystal tail."},{"stage":"Stage 3 · Grand Guardian","name":"Seraphic Starfire Kitsune","desc":"Dual aurora-flame wings and a radiant prism star-tail that guides lost friends safely home through the fog."}],"imgCardS1":"assets/cards/CARD_07_BoeyYiRen_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_07_BoeyYiRen_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_07_BoeyYiRen_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_07_BoeyYiRen_Poppy_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_07_Poppy_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_07.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_07.jpg","imgAvatar":"assets/assets/student_cards/student_07.jpg","imgFull":"assets/assets/student_full/student_07_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_07.jpg","imgSketch":"assets/assets/sketches/sketch_07.jpg"},{"id":"08","slug":"guardian-08-lee-khang-kok.html","en":"Lee Khang Kok","zh":"李强国","pet":"Bro","element":"Fire · Wings","icon":"🐉","realm":"forge","habitat":"Golden Cloud Sky-Cliffs","virtue":"Love Others","relicEn":"Iron-Heart Knapsack & Rope","relicZh":"鐵心行囊與攀繩","spell":"rope = 40 // 2\nprint(\"Rope meters:\", rope)","ult":"Celestial Vanguard Gale","power":"Pulls teammates safely up the Ink-Cliff during Act 2 rescue.","kaiNoteEn":"Dear Khang Kok, Bro soared higher than anyone to lift the lanterns above the mist: what a loyal brother-in-arms!","kaiNoteZh":"親愛的強國，Bro 飛得比誰都高，把希望的燈籠送到雲霧之上: : 真是值得信賴的好夥伴！","handDrawn":"Long serpentine Eastern dragon with whiskers, horns, four clawed legs, and small wings.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Cloud-Whisker Egg","desc":"A crimson-and-gold cloud-carved egg radiating gentle sunrise warmth."},{"stage":"Stage 1 · Hatchling","name":"Little Cloud-Loong","desc":"A cheerful ribbon-sized Eastern dragon zooming around classmates on tiny flame puffs."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Crimson Winged Eastern Dragon Bro","desc":"The official San Jie Pet Gallery form: crimson-gold serpentine dragon with antlers, whiskers, and blazing fire-feathered wings."},{"stage":"Stage 3 · Grand Guardian","name":"Celestial Dawn-Winged Sovereign Loong","desc":"A grand golden-maned sky dragon whose phoenix-feather wings carry hope and lanterns across every mountain peak."}],"imgCardS1":"assets/cards/CARD_08_LeeKhangKok_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_08_LeeKhangKok_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_08_LeeKhangKok_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_08_LeeKhangKok_Bro_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_08_Bro_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_08.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_08.jpg","imgAvatar":"assets/assets/student_cards/student_08.jpg","imgFull":"assets/assets/student_full/student_08_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_08.jpg","imgSketch":"assets/assets/sketches/sketch_08.jpg"},{"id":"09","slug":"guardian-09-gisele-khoo.html","en":"Gisele Khoo Kai Yin","zh":"邱恺音","pet":"Berrie (Berry)","element":"Fairy · Fruit Salad","icon":"🍓","realm":"verdant","habitat":"Star-Berry Fairy Orchard","virtue":"Love Others","relicEn":"Star-Berry Picnic Basket","relicZh":"星莓野餐籃","spell":"print(\"Sharing Star-Berries with all 17!\")","ult":"Cornucopia Star-Berry Nova","power":"Shares plant-based Star-Berries that recharge every Guardian's spirit.","kaiNoteEn":"Dear Gisele, Berrie’s fresh fruit salad restored everyone’s energy after our big adventure! Sharing kindness tastes the sweetest.","kaiNoteZh":"親愛的愷音，Berrie 的新鮮水果沙拉讓大家在大冒險後充滿元氣！分享善良的滋味永遠最甜美。","handDrawn":"Cute Sylveon-like fox with large ears, ear & neck ribbon bows, and favorite snack: fruit salad.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Berry-Blossom Egg","desc":"A pastel peach egg wrapped in a pink silk ribbon bow nestled among sweet berries."},{"stage":"Stage 1 · Hatchling","name":"Ribbon-Berry Kit","desc":"A sweet pastel fox cub with oversized ears, a pink bow, and a tiny strawberry charm."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Fairy-Winged Berrie","desc":"The official San Jie Pet Gallery banner star: pastel peach fox with fairy wings, crescent-star bows, and a bowl of fresh fruit salad."},{"stage":"Stage 3 · Grand Guardian","name":"Starlight Orchard Sylph Berrie","desc":"Luminous crystal-dew wings and a floating crescent crown that shares endless plant-based fruit harvests with every creature."}],"imgCardS1":"assets/cards/CARD_09_GiseleKhooKaiYin_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_09_GiseleKhooKaiYin_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_09_GiseleKhooKaiYin_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_09_GiseleKhoo_Berrie_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_09_Berrie_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_09.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_09.jpg","imgAvatar":"assets/assets/student_cards/student_09.jpg","imgFull":"assets/assets/student_full/student_09_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_09.jpg","imgSketch":"assets/assets/sketches/sketch_09.jpg"},{"id":"10","slug":"guardian-10-tan-eg-siu.html","en":"Tan Eg Siu","zh":"陈奕修","pet":"蛋 (Dan / Volt-Drake)","element":"Electricity · Dragon Wings","icon":"👑","realm":"frost","habitat":"Thunder-Cliff Lighthouse","virtue":"Love Self","relicEn":"Cracked-Shell Dynamo Core","relicZh":"蛋殼電能核","spell":"print(\"Beacon Charge:\", 50 * 2)","ult":"Sovereign Thunder Beacon","power":"Powers up the ancient Pythonia Lighthouse Beacon in Act 3.","kaiNoteEn":"Dear Eg Siu, combining Electricity and Dragon was genius! Your crowned Volt-Drake sparked courage in the whole team.","kaiNoteZh":"親愛的奕修，把閃電與巨龍結合真是天才點子！戴著皇冠的「蛋」為全隊點燃了滿滿的勇氣。","handDrawn":"Pikachu-like creature with small wings and lightning-bolt tail, handwritten 'Electricity & dragon'.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Crown-Spark Egg","desc":"A bright golden egg topped with a tiny shimmering star-crest."},{"stage":"Stage 1 · Hatchling","name":"Crackling Egg-Drake","desc":"A cheerful golden hatchling proudly wearing a little eggshell crown and flapping tiny bat wings."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Crowned Electric Dragon-Mouse","desc":"The official San Jie Pet Gallery form: golden pika-dragon wearing a jeweled star crown with bat wings and crackling lightning."},{"stage":"Stage 3 · Grand Guardian","name":"Thunder-Crown Sky Sovereign","desc":"Radiant storm-gold wings and a floating star-halo crown that powers Pythonia’s clean sky-lanterns."}],"imgCardS1":"assets/cards/CARD_10_TanEgSiu_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_10_TanEgSiu_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_10_TanEgSiu_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_10_TanEgSiu_VoltDrake_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_10_VoltDrake_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_10.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_10.jpg","imgAvatar":"assets/assets/student_cards/student_10.jpg","imgFull":"assets/assets/student_full/student_10_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_10.jpg","imgSketch":"assets/assets/sketches/sketch_10.jpg"},{"id":"11","slug":"guardian-11-ooi-kai-xiang.html","en":"Ooi Kai Xiang","zh":"黃楷翔","pet":"OKX","element":"Fire · Top Hat","icon":"🎩","realm":"celestial","habitat":"Floating Rune Library","virtue":"Love Self","relicEn":"Cipher Rune Cube","relicZh":"密碼符文方塊","spell":"print(\"cipher\".upper())","ult":"Grand Alchemist-Scholar Wave","power":"Decodes ancient scrambled Python scrolls in the Floating Library.","kaiNoteEn":"Dear Kai Xiang, OKX’s sharp eyes and clever spectacles spotted the hidden clue in the fog! Wisdom and politeness make a true scholar.","kaiNoteZh":"親愛的楷翔，OKX 戴上小眼鏡後一眼就發現了迷霧裡的隱藏線索！智慧與禮貌造就了真正的學者。","handDrawn":"Winged dragon wearing a tall top hat with a small flame on its tail tip, glancing backward.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Top-Hat Ember Egg","desc":"A dignified copper-gold egg tipped with a tiny glowing flame feather."},{"stage":"Stage 1 · Hatchling","name":"Scholar-Spark Hatchling","desc":"A curious tiny dragon peering over oversized round spectacles while reading spellbooks."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Top-Hat Scholar Dragon OKX","desc":"The official San Jie Pet Gallery form: orange-red winged dragon in a buckled top hat with flaming feather and tiny spectacles."},{"stage":"Stage 3 · Grand Guardian","name":"Grand Alchemist-Scholar Dragon","desc":"A wise velvet-cloaked dragon with floating lantern quills who decodes ancient Python scrolls in seconds."}],"imgCardS1":"assets/cards/CARD_11_OoiKaiXiang_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_11_OoiKaiXiang_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_11_OoiKaiXiang_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_11_OoiKaiXiang_OKX_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_11_OKX_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_11.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_11.jpg","imgAvatar":"assets/assets/student_cards/student_11.jpg","imgFull":"assets/assets/student_full/student_11_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_11.jpg","imgSketch":"assets/assets/sketches/sketch_11.jpg"},{"id":"12","slug":"guardian-12-chong-jing-cheng.html","en":"Chong Jing Cheng","zh":"张敬诚","pet":"虛假元卡丘 (Mimik-Spark)","element":"Nature · Crystal Tail","icon":"💎","realm":"forge","habitat":"Twilight Atelier Courtyard","virtue":"Love Self","relicEn":"Stitch-Light Sketchbook","relicZh":"縫光素描本","spell":"print(\"Sketch\" + \"Bridge\")","ult":"Atelier Stitch-Light Prism","power":"Sketches glowing stepping-stones across broken glitch chasms.","kaiNoteEn":"Dear Jing Cheng, your 虛假元卡丘 showed everyone that being wonderfully different is a superpower, never something to hide!","kaiNoteZh":"親愛的敬誠，你的「虛假元卡丘」讓大家明白：與眾不同本身就是最棒的超能力，永遠值得為自己驕傲！","handDrawn":"Clean black-ink Mimikyu-like plush creature with jagged hem, droopy ears, button eyes, crystal, lightning & leaf.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Stitched-Rune Egg","desc":"A cozy patchwork-stitched egg humming with amethyst crystals and golden sparks."},{"stage":"Stage 1 · Hatchling","name":"Patchwork Spark-Plush","desc":"A shy, lovable stitched plushie with cute X-button eyes carrying a glowing crystal charm."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Crystal-Tail Stitched Plush","desc":"The official San Jie Pet Gallery form: charcoal plushie with X-button eyes, blue-purple crystal tail, water droplets, and lightning aura."},{"stage":"Stage 3 · Grand Guardian","name":"Phantom Prism-Weaver Guardian","desc":"Cloaked in radiant amethyst runes and a crystalline storm-ribbon tail, proving even the shyest heart shines brightest."}],"imgCardS1":"assets/cards/CARD_12_ChongJingCheng_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_12_ChongJingCheng_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_12_ChongJingCheng_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_12_ChongJingCheng_MimikSpark_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_12_MimikSpark_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_12.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_12.jpg","imgAvatar":"assets/assets/student_cards/student_12.jpg","imgFull":"assets/assets/student_full/student_12_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_12.jpg","imgSketch":"assets/assets/sketches/sketch_12.jpg"},{"id":"13","slug":"guardian-13-lee-ming-hui.html","en":"Lee Ming Hui","zh":"李明穗","pet":"Sylvan-Fox (Moss-Fox)","element":"Nature · Crystal Tail","icon":"🌱","realm":"verdant","habitat":"Whispering Emerald Orchard","virtue":"Love Earth","relicEn":"Emerald Root Seed-Satchel","relicZh":"翡翠根種囊","spell":"seeds = 17\nprint(\"Blooming:\", seeds)","ult":"Elder-Grove Verdant Bloom","power":"Regrows the withered Whispering Orchard in a single leap.","kaiNoteEn":"Dear Ming Hui, your Emerald-Root Fox listened quietly to the forest roots and helped every flower wake up again!","kaiNoteZh":"親愛的明穗，你的翡翠根晶狐靜靜傾聽森林的根脈，喚醒了山谷裡沉睡的每一朵花！","handDrawn":"Cute sitting Eevee-like fox creature with large ears, fluffy neck ruff, and floating diamond sparkles.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Moss-Gem Egg","desc":"A velvety forest-brown egg cradled by soft green moss and an emerald crystal sprout."},{"stage":"Stage 1 · Hatchling","name":"Dewdrop Fox-Cub","desc":"A fluffy little fox cub with big curious ears and a tiny green leaf perched on its ruff."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Emerald-Root Crystal Fox","desc":"The official San Jie Pet Gallery form: reddish-brown fox with cream ruff, leafy vines, and root-wrapped emerald crystal tail."},{"stage":"Stage 3 · Grand Guardian","name":"Elder Grove Sanctuary Fox","desc":"A serene woodland guardian with a blooming botanical mane whose emerald heart-crystal heals wounded trees."}],"imgCardS1":"assets/cards/CARD_13_LeeMingHui_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_13_LeeMingHui_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_13_LeeMingHui_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_13_LeeMingHui_SylvanFox_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_13_SylvanFox_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_13.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_13.jpg","imgAvatar":"assets/assets/student_cards/student_13.jpg","imgFull":"assets/assets/student_full/student_13_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_13.jpg","imgSketch":"assets/assets/sketches/sketch_13.jpg"},{"id":"14","slug":"guardian-14-lee-qiu-rong.html","en":"Lee Qiu Rong","zh":"李秋容","pet":"Miku","element":"Nature · Crystal Tail · Fox","icon":"🌙","realm":"celestial","habitat":"Moonlit Willow Silver Lake","virtue":"Love Self","relicEn":"Moon-Ribbon Chime Bow","relicZh":"月緞風鈴結","spell":"print(\"chime_\" + str(14))","ult":"Moonlit Silver Chime","power":"Rings soothing silver chimes that calm frightened forest creatures.","kaiNoteEn":"Dear Qiu Rong, Miku’s moonlit ribbons calmed the wild winds and brought gentle harmony to the whole valley!","kaiNoteZh":"親愛的秋容，Miku 的月光絲帶安撫了狂風，為整座山谷帶來了溫柔而寧靜的和諧！","handDrawn":"Graceful Sylveon-like fox with flowing ribbons under a crescent moon and sparkling stars.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Mint-Moon Egg","desc":"A cool cream-and-mint egg glowing gently beneath a painted crescent moon."},{"stage":"Stage 1 · Hatchling","name":"Moon-Ribbon Kit","desc":"A dainty mint-and-cream fox kit twirling glowing ribbons under the evening stars."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Moonlit Mint-Crystal Miku","desc":"The official San Jie Pet Gallery form: cream-mint fox with mint bows, translucent ribbons, and shimmering emerald crystal tail."},{"stage":"Stage 3 · Grand Guardian","name":"Lunar Blossom Sovereign Miku","desc":"Floating twin crescent-moon halos and aurora mint ribbons that weave peaceful night breezes over Pythonia."}],"imgCardS1":"assets/cards/CARD_14_LeeQiuRong_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_14_LeeQiuRong_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_14_LeeQiuRong_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_14_LeeQiuRong_Miku_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_14_Miku_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_14.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_14.jpg","imgAvatar":"assets/assets/student_cards/student_14.jpg","imgFull":"assets/assets/student_full/student_14_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_14.jpg","imgSketch":"assets/assets/sketches/sketch_14.jpg"},{"id":"15","slug":"guardian-15-cheah-hao-fung.html","en":"Cheah Hao Fung","zh":"谢昊峰","pet":"Emerald-X Mecha","element":"Cosmic · Green Flame Mecha","icon":"🤖","realm":"verdant","habitat":"Briar-Root Forest Canyon","virtue":"Love Earth","relicEn":"Eco-Rune Greatsword","relicZh":"生態符文巨劍","spell":"eco = \"MAX\"\nprint(\"Eco Shield:\", eco)","ult":"Eco-Rune Emerald Pulse","power":"Clears thorny glitch brambles while keeping every sapling safe.","kaiNoteEn":"Dear Hao Fung, your Emerald-X Mecha used its mighty energy wings to lift fallen saplings and protect everyone: true heroic engineering!","kaiNoteZh":"親愛的昊峰，你的翡翠 X 機甲用強大的能量之翼扶起倒下的樹苗並守護大家: : 這就是真正的英雄工程師精神！","handDrawn":"Colored-pencil armored mecha with red X-visor, red wing/cape on the left, green lightning on the right, labeled 'green'.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Chrono-Gear Egg","desc":"A metallic-grey and crimson core egg etched with glowing emerald-green runes."},{"stage":"Stage 1 · Hatchling","name":"Mini X-Bot Sprout","desc":"A super-cute boxy chibi robot with a glowing red X-visor, mini red cape, and a sprouting green leaf antenna."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Emerald-Flame Winged Mecha","desc":"The official San Jie Pet Gallery form: armored chibi mecha with red X-visor, energy wings, green-rune greatsword, and emerald flames."},{"stage":"Stage 3 · Grand Guardian","name":"Aegis Eco-Titan Prime","desc":"Sweeping crimson-and-emerald crystal wings and a solar-restoration resonance aura that lifts fallen trees and shields every friend."}],"imgCardS1":"assets/cards/CARD_15_CheahHaoFung_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_15_CheahHaoFung_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_15_CheahHaoFung_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_15_CheahHaoFung_EmeraldXMecha_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_15_EmeraldXMecha_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_15.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_15.jpg","imgAvatar":"assets/assets/student_cards/student_15.jpg","imgFull":"assets/assets/student_full/student_15_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_15.jpg","imgSketch":"assets/assets/sketches/sketch_15.jpg"},{"id":"16","slug":"guardian-16-chan-shi-ye.html","en":"Chan Shi Ye","zh":"陈施晔","pet":"Star-Yarn Caticorn","element":"Cosmic · Dream · Unicorn Horn","icon":"🦄","realm":"celestial","habitat":"Twilight Sky Chasm","virtue":"Love Others","relicEn":"Rainbow Nebula Yarn Ball","relicZh":"彩虹星雲毛線球","spell":"print(\"star_bridge\".upper())","ult":"Nebula Rainbow Weave","power":"Weaves luminous rainbow bridges across the Twilight Sky Chasm.","kaiNoteEn":"Dear Shi Ye, your Star-Yarn Caticorn spun a rainbow thread that connected all sixteen friends together: never lose your gentle wonder!","kaiNoteZh":"親愛的施曄，你的星紗獨角貓織出一條彩虹絲線，把十六位好朋友緊緊相連: : 永遠保持這份溫柔的想像力吧！","handDrawn":"Cute wide-eyed kitten with a striped unicorn horn on its forehead, perched on a ball of yarn with whiskers.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Pastel-Yarn Egg","desc":"A cozy egg wrapped in soft pastel rainbow yarn topped with a twinkling star charm."},{"stage":"Stage 1 · Hatchling","name":"Teardrop Yarn-Kitten","desc":"A tender wide-eyed pastel kitten with a tiny striped horn nub hugging its favorite yarn ball."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Rainbow-Horn Yarn Caticorn","desc":"The official San Jie Pet Gallery form: pastel caticorn with rainbow unicorn horn, starry eyes, and rainbow yarn ball."},{"stage":"Stage 3 · Grand Guardian","name":"Nebula Loom Celestial Caticorn","desc":"A crystalline rainbow unicorn horn and a flowing comet-ribbon tail woven with glowing constellations that stitch broken dreams back together."}],"imgCardS1":"assets/cards/CARD_16_ChanShiYe_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_16_ChanShiYe_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_16_ChanShiYe_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_16_ChanShiYe_StarYarnCaticorn_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_16_StarYarnCaticorn_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_16.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_16.jpg","imgAvatar":"assets/assets/student_cards/student_16.jpg","imgFull":"assets/assets/student_full/student_16_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_16.jpg","imgSketch":"assets/assets/sketches/sketch_16.jpg"},{"id":"17","slug":"guardian-17-uvincc-long.html","en":"Uvincc Long Chieh Eik","zh":"龙学议","pet":"曜風天犬 (Solar-Breeze Sky-Pup)","element":"Wind · Sky · Star Compass","icon":"🐕","realm":"frost","habitat":"Golden Cumulus Sky-Ridge","virtue":"Love Earth","relicEn":"Solar-Wind Star Compass","relicZh":"曜風星羅盤","spell":"print(\"Solar Wind, guide us home!\")","ult":"Solar-Wind Horizon Gale","power":"Guides all 17 Guardians back together above the clouds.","kaiNoteEn":"Dear Uvincc, your Solar-Breeze Sky-Pup guided our entire class through the clouds with a bright heart and steady compass!","kaiNoteZh":"親愛的學議，你的曜風天犬帶著閃耀的星羅盤，溫柔地引領全班穿越雲霧，永遠指引正確的方向！","handDrawn":"Custom original San Jie Class familiar created specially for Uvincc Long Chieh Eik.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Cloud-Compass Egg","desc":"A sky-blue and warm golden egg patterned with swirling white wind clouds and a golden star compass emblem."},{"stage":"Stage 1 · Hatchling","name":"Breeze-Tuft Pup","desc":"An adorable golden-and-sky-blue fluffy baby puppy with cloud-tuft ears and a little sky-blue scarf."},{"stage":"Stage 2 · Mid-Evolution","name":"Solar-Breeze Sky-Pup","desc":"A cheerful winged-ear sky puppy wearing a gleaming star-compass collar with swirling turquoise wind ribbons."},{"stage":"Stage 3 · Grand Guardian","name":"Solar-Breeze Celestial Hound","desc":"Sweeping white-and-gold feathered wind wings and a glowing star-compass chest crest that guides every lost friend home."}],"imgCardS1":"assets/cards/CARD_17_UvinccLongChiehEik_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_17_UvinccLongChiehEik_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_17_UvinccLongChiehEik_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_17_UvinccLong_SolarBreezeSkyPup_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_17_SolarBreezeSkyPup_16x9.jpg","imgPosterA":"assets/assets/posters_a/SeriesA_17.jpg","imgPosterB":"assets/assets/posters_b/SeriesB_17.jpg","imgAvatar":"assets/assets/student_cards/student_17.jpg","imgFull":"assets/assets/student_full/student_17_full.jpg","imgPetEvo":"assets/assets/pet_evo/pet_evo_17.jpg","imgSketch":""}],"aphorisms":[{"zh":"不要小看自己，因為人有無限的可能。","en":"Never doubt the vastness within you; the human spirit is an ocean of infinite shores."},{"zh":"有心就有福，有願就有力。","en":"A mindful heart invites profound blessings; a pure vow awakens boundless strength."},{"zh":"真正的愛心，是照顧好自己的這顆心。","en":"The most profound act of love begins with tending gently to your own heart."},{"zh":"信心、毅力、勇氣三者具備，則天下沒有做不成的事。","en":"Anchor yourself in faith, walk with endurance, and breathe in courage: no mountain is too high."},{"zh":"水滴雖微，漸盈大氣。","en":"A single drop of water whispers of the ocean; gather enough, and they will fill the deepest chalice."},{"zh":"願要大，志要堅，氣要柔，心要細。","en":"Let your vision be vast and your resolve unyielding, yet keep your spirit gentle as a breeze."}],"spellPresets":["print(\"San Jie Guardians, stay together!\")","print(\"Hero Kai\" + \" + 17 Guardians\")","print(\"kindness\".upper())","stars = 17\nprint(\"Shining Stars:\", stars)","charge = 50 * 2\nprint(\"Beacon Power:\", charge)"]}</script>
+
+  <script src="scrollcraft.js"></script>
+  <script>
+    (function () {
+      const STAGE_META = {
+        1: { pill: "🌱 S1 · BABY", bg: "#8cf0bd", fg: "#07120e", hint: "Click → Flip S2 ↻", hintColor: "#8cf0bd" },
+        2: { pill: "⚡ S2 · SITE", bg: "#79d8e6", fg: "#07120e", hint: "Click → Flip S3 ↻", hintColor: "#79d8e6" },
+        3: { pill: "👑 S3 · GRAND", bg: "#ffd285", fg: "#161005", hint: "Click → Profile HTML ↗", hintColor: "#ffd285" }
+      };
+
+      const state = {
+        world: null,
+        activeSeat: "01",
+        activeRealmMap: "frost",
+        filterRealm: "all",
+        searchQuery: "",
+        cardStages: {},
+        awakened: {},
+        flippedPosters: {},
+        allPostersFlipped: false,
+        vaultTab: "ultimates",
+        aphorismIdx: 0,
+        spellPresetIdx: 0,
+        lbSeatIdx: 0,
+        lbMode: "S1",
+        musicOn: false,
+        audioCtx: null,
+        musicTimer: null
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem("sanjie_scroll_v1") || "{}");
+        if (saved.activeSeat) state.activeSeat = saved.activeSeat;
+        if (saved.awakened && typeof saved.awakened === "object") state.awakened = saved.awakened;
+        if (saved.cardStages && typeof saved.cardStages === "object") state.cardStages = saved.cardStages;
+      } catch (_) {}
+
+      function persistState() {
+        try {
+          localStorage.setItem("sanjie_scroll_v1", JSON.stringify({
+            activeSeat: state.activeSeat,
+            awakened: state.awakened,
+            cardStages: state.cardStages
+          }));
+        } catch (_) {}
+      }
+
+      function playChime(freq = 523.25) {
+        try {
+          if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+          const now = state.audioCtx.currentTime;
+          const osc = state.audioCtx.createOscillator();
+          const gain = state.audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.05, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.9);
+        } catch (_) {}
+      }
+
+      function getCardStage(id) { return state.cardStages[id] || 1; }
+
+      function updateAwakenedMeter() {
+        const count = Object.keys(state.awakened).filter(k => state.awakened[k]).length;
+        const pct = Math.round((count / 17) * 100);
+        const lbl = document.getElementById("awakened-count");
+        const bar = document.getElementById("awakened-bar");
+        if (lbl) lbl.textContent = `${count} / 17`;
+        if (bar) bar.style.width = `${pct}%`;
+      }
+
+      function setActiveSeat(seatId) {
+        if (!state.world) return;
+        const g = state.world.guardians.find(x => x.id === seatId) || state.world.guardians[0];
+        state.activeSeat = g.id;
+        persistState();
+
+        const heroSel = document.getElementById("hero-seat-jump");
+        const spellSel = document.getElementById("spell-seat-select");
+        const certSel = document.getElementById("cert-student-select");
+        if (heroSel) heroSel.value = g.id;
+        if (spellSel) spellSel.value = g.id;
+        if (certSel) certSel.value = g.id;
+
+        const spellIn = document.getElementById("spell-input");
+        const spellBadge = document.getElementById("spell-ult-badge");
+        if (spellIn) spellIn.value = g.spell;
+        if (spellBadge) spellBadge.textContent = `⚡ ${g.ult}`;
+
+        const profLink = document.getElementById("cert-profile-link");
+        if (profLink) profLink.href = `guardians/${g.slug}`;
+
+        renderQuickSeatBar();
+        drawCertificate();
+      }
+
+      function buildFaceOverlay(g, r, faceStage) {
+        const m = STAGE_META[faceStage];
+        const stageObj = (g.stages && g.stages[faceStage]) ? g.stages[faceStage] : { name: g.pet };
+        const pips = [1, 2, 3].map(n => `
+          <button type="button" data-card-stage-btn="${g.id}" data-target-stage="${n}" title="Jump to Stage ${n}"
+            class="evo-pip-btn ${n === faceStage ? "is-active" : ""}">S${n}</button>
+        `).join("");
+        return `
+          <div class="collector-scrim"></div>
+          <div class="evo-top-bar">
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span class="evo-badge" style="background:rgba(8,19,14,0.90);border:1px solid rgba(255,210,133,0.6);color:#ffd285;">#${g.id} ${r.icon}</span>
+              <button type="button" data-zoom-poster="${g.id}" data-zoom-series="S${faceStage}" title="Zoom Card" class="evo-pip-btn">🔍</button>
+            </div>
+            <span class="evo-badge" style="background:${m.bg};color:${m.fg};">${m.pill}</span>
+          </div>
+          <div class="evo-bottom-bar">
+            <div class="font-code" style="font-size:0.62rem;text-transform:uppercase;letter-spacing:0.08em;color:${r.accent};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">STAGE ${faceStage}/3 · ${stageObj.name}</div>
+            <h3 class="font-display" style="margin:2px 0 0;font-size:1.25rem;line-height:1.15;color:#fbf7ef;">${g.en} <span style="font-size:0.95rem;color:#ffd285;font-weight:600;">${g.zh}</span></h3>
+            <div style="font-size:0.74rem;color:#79d8e6;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🐾 ${g.pet}</div>
+            <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <div style="display:flex;align-items:center;gap:4px;">${pips}</div>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <span class="font-code" style="font-size:0.66rem;font-weight:700;color:${m.hintColor};">${m.hint}</span>
+                <a href="guardians/${g.slug}" onclick="event.stopPropagation()" class="evo-pip-btn" style="text-decoration:none;color:#ffd285;border-color:rgba(255,210,133,0.5);">↗</a>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function applyFrontFace(cardEl, g, faceStage) {
+        const front = cardEl.querySelector(".evo-front");
+        const img1 = front.querySelector('[data-face-img="1"]');
+        const img3 = front.querySelector('[data-face-img="3"]');
+        if (faceStage === 3) {
+          img1.classList.add("hidden");
+          img3.classList.remove("hidden");
+        } else {
+          img3.classList.add("hidden");
+          img1.classList.remove("hidden");
+        }
+        front.querySelector(".evo-face-overlay").innerHTML = buildFaceOverlay(g, state.world.realms[g.realm], faceStage);
+      }
+
+      function setCardStage(id, targetStage, silent = false) {
+        const g = state.world.guardians.find(x => x.id === id);
+        const cardEl = document.querySelector(`[data-evo-card="${id}"]`);
+        if (!g || !cardEl) return;
+        const prev = getCardStage(id);
+        state.cardStages[id] = targetStage;
+        if (targetStage === 3) {
+          state.awakened[id] = true;
+          updateAwakenedMeter();
+        }
+        persistState();
+
+        const inner = cardEl.querySelector(".evo-inner");
+        const rotMap = { 1: 0, 2: 180, 3: 360 };
+        if (targetStage === 1 || targetStage === 3) {
+          if (prev === 3 && targetStage === 1) {
+            setTimeout(() => { if (getCardStage(id) === 1) applyFrontFace(cardEl, g, 1); }, 300);
+          } else {
+            applyFrontFace(cardEl, g, targetStage);
+          }
+        }
+        cardEl.dataset.stage = String(targetStage);
+        cardEl.setAttribute("aria-label", `#${g.id} ${g.en}, Stage ${targetStage} of 3`);
+        inner.style.transform = `rotateY(${rotMap[targetStage]}deg)`;
+        setActiveSeat(id);
+        if (!silent) playChime(targetStage === 1 ? 523.25 : targetStage === 2 ? 659.25 : 880);
+      }
+
+      function advanceEvoCard(id) {
+        const g = state.world.guardians.find(x => x.id === id);
+        if (!g) return;
+        const st = getCardStage(id);
+        if (st === 1) setCardStage(id, 2);
+        else if (st === 2) setCardStage(id, 3);
+        else {
+          playChime(987.77);
+          window.location.href = `guardians/${g.slug}`;
+        }
+      }
+
+      function renderRealmRail() {
+        const rail = document.getElementById("kc-realm-rail");
+        if (!rail || !state.world) return;
+        rail.innerHTML = state.world.districts.map(d => `
+          <article class="kc-rail__card" data-sc-tilt="5">
+            <div class="kc-rail__media">
+              <img src="${d.img}" alt="${d.titleEn}" />
+              <span class="kc-rail__badge">${d.badge}</span>
+            </div>
+            <div class="kc-rail__body">
+              <h3 class="kc-rail__title">${d.titleEn} <span class="kc-rail__zh">${d.titleZh}</span></h3>
+              <p class="kc-rail__text">
+                <span class="t-en">${d.descEn}</span>
+                <span class="t-zh" style="display:block;margin-top:3px;color:#ffd285;">${d.descZh}</span>
+              </p>
+              <div style="margin-top:4px;">
+                <button type="button" data-pan-realm="${d.realm}" class="pill-btn" style="padding:5px 12px;font-size:0.72rem;border-color:rgba(255,210,133,0.45);color:#ffd285;">
+                  ${d.realm === "all" ? "View All 17 Guardians ↓" : "Filter Realm Squad ↓"}
+                </button>
+              </div>
+            </div>
+          </article>`).join("");
+      }
+
+      function renderAtlas() {
+        const pinsEl = document.getElementById("kc-map-pins");
+        const spotEl = document.getElementById("kc-realm-spotlight");
+        if (!pinsEl || !spotEl || !state.world) return;
+        const realms = Object.values(state.world.realms);
+        pinsEl.innerHTML = realms.map(r => `
+          <button type="button" class="kc-map-pin" data-map-realm="${r.id}" aria-pressed="${r.id === state.activeRealmMap}" style="left:${r.x}%;top:${r.y}%;">
+            <span>${r.icon}</span><span>${r.name}</span>
+          </button>`).join("");
+
+        const cur = state.world.realms[state.activeRealmMap] || realms[0];
+        const squad = state.world.guardians.filter(g => cur.ids.includes(g.id));
+        spotEl.innerHTML = `
+          <div>
+            <div class="font-code" style="font-size:0.72rem;color:${cur.accent};font-weight:700;">${cur.icon} ${cur.elev} · ${cur.zh}</div>
+            <h3 class="font-display" style="margin:4px 0 8px;font-size:1.75rem;color:#fbf7ef;">${cur.name}</h3>
+            <p style="margin:0;font-size:0.88rem;line-height:1.55;color:#dbe9e1;">${cur.descEn}</p>
+            <p class="t-zh" style="margin:6px 0 0;font-size:0.82rem;color:#ffd285;">${cur.descZh}</p>
+            <div class="kc-squad-pills">
+              ${squad.map(g => `
+                <a href="guardians/${g.slug}" class="kc-squad-chip">
+                  <img src="${g.imgAvatar}" alt="${g.en}" />
+                  <span style="color:#ffd285;">#${g.id}</span>
+                  <span>${g.en.split(" ")[0]}</span>
+                </a>`).join("")}
+            </div>
+            <div style="margin-top:14px;">
+              <button type="button" data-pan-realm="${cur.id}" class="kc-btn-gold" style="padding:8px 16px;font-size:0.76rem;">Filter Codex to ${cur.name} ↓</button>
+            </div>
+          </div>`;
+      }
+
+      function renderQuickSeatBar() {
+        const bar = document.getElementById("quick-seat-bar");
+        if (!bar || !state.world) return;
+        bar.innerHTML = state.world.guardians.map(g => `
+          <button type="button" class="pill-btn" data-quick-seat="${g.id}" aria-pressed="${g.id === state.activeSeat}" style="padding:4px 9px;font-size:0.68rem;">#${g.id}</button>
+        `).join("");
+      }
+
+      function renderGuardiansGrid() {
+        const grid = document.getElementById("guardians-grid");
+        if (!grid || !state.world) return;
+        const q = state.searchQuery.trim().toLowerCase();
+        const list = state.world.guardians.filter(g => {
+          if (state.filterRealm !== "all" && g.realm !== state.filterRealm) return false;
+          if (q && !`${g.id} ${g.en} ${g.zh} ${g.pet} ${g.habitat} ${g.ult}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        grid.innerHTML = list.map(g => {
+          const r = state.world.realms[g.realm];
+          const st = getCardStage(g.id);
+          const frontSt = st === 3 ? 3 : 1;
+          const rot = st === 1 ? 0 : st === 2 ? 180 : 360;
+          return `
+          <div class="collector-card ${g.id === state.activeSeat ? "is-spotlight" : ""}" data-evo-card="${g.id}" data-stage="${st}" role="button" tabindex="0" aria-label="#${g.id} ${g.en}, Stage ${st} of 3">
+            <div class="evo-inner" style="transform: rotateY(${rot}deg);">
+              <div class="evo-face evo-front">
+                <img data-face-img="1" src="${g.imgCardS1}" alt="#${g.id} ${g.en} Stage 1 Baby" class="${frontSt === 3 ? "hidden" : ""}" />
+                <img data-face-img="3" src="${g.imgCardS3}" alt="#${g.id} ${g.en} Stage 3 Grand" class="${frontSt === 3 ? "" : "hidden"}" />
+                <div class="evo-face-overlay">${buildFaceOverlay(g, r, frontSt)}</div>
+              </div>
+              <div class="evo-face evo-back">
+                <img src="${g.imgCardS2}" alt="#${g.id} ${g.en} Stage 2 Site" />
+                <div class="evo-face-overlay">${buildFaceOverlay(g, r, 2)}</div>
+              </div>
+            </div>
+          </div>`;
+        }).join("");
+      }
+
+      function renderVault() {
+        if (!state.world) return;
+        const ultEl = document.getElementById("vault-ultimates");
+        const posEl = document.getElementById("vault-posters");
+        const epEl = document.getElementById("vault-episodes");
+        const flipAllBtn = document.getElementById("flip-all-posters-btn");
+
+        ultEl.classList.toggle("hidden", state.vaultTab !== "ultimates");
+        posEl.classList.toggle("hidden", state.vaultTab !== "posters");
+        epEl.classList.toggle("hidden", state.vaultTab !== "episodes");
+        flipAllBtn.classList.toggle("hidden", state.vaultTab !== "posters");
+
+        if (state.vaultTab === "ultimates") {
+          ultEl.innerHTML = state.world.guardians.map(g => `
+            <article class="kc-ult-card">
+              <div class="kc-ult-thumb" data-zoom-poster="${g.id}" data-zoom-series="ULT">
+                <img src="${g.imgUltimateBg}" alt="${g.ult}" loading="lazy" />
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="min-width:0;">
+                  <div class="font-code" style="font-size:0.65rem;color:#79d8e6;">#${g.id} · ${g.en}</div>
+                  <div class="font-display" style="font-size:1rem;font-weight:700;color:#ffd285;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${g.ult}</div>
+                </div>
+                <a href="guardians/${g.slug}" class="kc-btn-gold" style="padding:5px 10px;font-size:0.68rem;">HTML ↗</a>
+              </div>
+            </article>`).join("");
+        } else if (state.vaultTab === "posters") {
+          posEl.innerHTML = state.world.guardians.map(g => {
+            const flipped = Boolean(state.flippedPosters[g.id]);
+            return `
+            <article class="kc-ult-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-code" style="font-size:0.68rem;color:#ffd285;font-weight:700;">#${g.id} ${g.en.split(" ")[0]}</span>
+                <span class="font-code" style="font-size:0.64rem;color:${flipped ? "#79d8e6" : "#8cf0bd"};">${flipped ? "SERIES B" : "SERIES A"}</span>
+              </div>
+              <div class="flip-scene ${flipped ? "flipped" : ""}" data-flip-poster="${g.id}">
+                <div class="flip-inner">
+                  <div class="flip-face"><img src="${g.imgPosterA}" alt="Series A" loading="lazy" /></div>
+                  <div class="flip-face flip-back"><img src="${g.imgPosterB}" alt="Series B" loading="lazy" /></div>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" data-flip-poster="${g.id}" class="pill-btn" style="flex:1;padding:5px 8px;font-size:0.68rem;">🔄 Flip A ↔ B</button>
+                <button type="button" data-zoom-poster="${g.id}" data-zoom-series="${flipped ? "B" : "A"}" class="pill-btn" style="padding:5px 10px;font-size:0.68rem;">🔍</button>
+              </div>
+            </article>`;
+          }).join("");
+        } else {
+          const allLessons = state.world.chapters.flatMap(c => c.lessons || []);
+          epEl.innerHTML = allLessons.map(e => `
+            <div class="kc-ep-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-code" style="font-size:0.72rem;font-weight:700;color:#ffd285;">${e.ep}</span>
+                <span class="font-code" style="font-size:0.64rem;padding:2px 8px;border-radius:999px;background:rgba(140,240,189,0.16);color:${e.status === "LIVE" ? "#8cf0bd" : "#ffd285"};">${e.status}</span>
+              </div>
+              <div style="font-weight:700;font-size:0.9rem;color:#fbf7ef;">${e.title}</div>
+              <div style="font-size:0.75rem;color:#79d8e6;">Spell: ${e.spell}</div>
+              <div style="font-size:0.72rem;color:#c0d3c8;">${e.cast}</div>
+            </div>`).join("");
+        }
+      }
+
+      function splitOutsideQuotes(str, sep) {
+        const res = [];
+        let cur = "";
+        let quote = null;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str[i];
+          if ((ch === '"' || ch === "'") && str[i - 1] !== "\\") {
+            quote = quote === ch ? null : (quote || ch);
+            cur += ch;
+          } else if (ch === sep && !quote) {
+            res.push(cur);
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        res.push(cur);
+        return res;
+      }
+
+      function evalMiniPython(code) {
+        const vars = {};
+        const lines = code.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("#"));
+        const outputs = [];
+        for (const line of lines) {
+          const assign = line.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+          if (assign && !line.startsWith("print(")) {
+            let expr = assign[2].trim();
+            if (expr.startsWith("input(")) vars[assign[1]] = "San Jie Hero";
+            else if ((expr.startsWith('"') && expr.endsWith('"')) || (expr.startsWith("'") && expr.endsWith("'"))) vars[assign[1]] = expr.slice(1, -1);
+            else if (/^[\d\s+\-*/()]+$/.test(expr.replace(/\/\//g, "/"))) {
+              try { vars[assign[1]] = Function(`"use strict";return (${expr.replace(/(\d+)\s*\/\/\s*(\d+)/g, "Math.floor($1/$2)")})`)(); } catch (_) { vars[assign[1]] = expr; }
+            } else vars[assign[1]] = expr;
+            continue;
+          }
+          const pr = line.match(/^print\((.*)\)$/);
+          if (pr) {
+            let inner = pr[1].trim();
+            inner = inner.replace(/["']([^"']+)["']\.upper\(\)/g, (_, s) => `"${s.toUpperCase()}"`);
+            inner = inner.replace(/str\(([^)]+)\)/g, (_, v) => `"${vars[v.trim()] ?? v.trim()}"`);
+            const parts = splitOutsideQuotes(inner, ",").map(p => {
+              p = p.trim();
+              if (/^[\d\s+\-*/()]+$/.test(p.replace(/\/\//g, "/"))) {
+                try { return String(Function(`"use strict";return (${p.replace(/(\d+)\s*\/\/\s*(\d+)/g, "Math.floor($1/$2)")})`)()); } catch (_) {}
+              }
+              return splitOutsideQuotes(p, "+").map(tok => {
+                tok = tok.trim();
+                if ((tok.startsWith('"') && tok.endsWith('"')) || (tok.startsWith("'") && tok.endsWith("'"))) return tok.slice(1, -1);
+                if (vars[tok] !== undefined) return String(vars[tok]);
+                return tok;
+              }).join("");
+            });
+            outputs.push(parts.join(" "));
+          }
+        }
+        return outputs;
+      }
+
+      const crestImg = new Image();
+      let crestLoaded = false;
+      crestImg.onload = () => { crestLoaded = true; drawCertificate(); };
+
+      function drawCertificate() {
+        if (!state.world) return;
+        const canvas = document.getElementById("cert-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const g = state.world.guardians.find(x => x.id === state.activeSeat) || state.world.guardians[0];
+        const st = getCardStage(g.id);
+        const rankLabel = st === 3 ? "STAGE 3 · GRAND GUARDIAN" : st === 2 ? "STAGE 2 · SITE GUARDIAN" : "STAGE 1 · HATCHLING";
+        const aph = state.world.aphorisms[state.aphorismIdx] || state.world.aphorisms[0];
+        const promise = (document.getElementById("cert-promise-input")?.value || "").trim() || "Kindness and code together heal the valley.";
+
+        const grad = ctx.createLinearGradient(0, 0, 960, 540);
+        grad.addColorStop(0, "#0b1a14");
+        grad.addColorStop(0.55, "#11281f");
+        grad.addColorStop(1, "#0a1612");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 960, 540);
+
+        ctx.strokeStyle = "#ffd285";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(22, 22, 916, 496);
+        ctx.strokeStyle = "rgba(140,240,189,0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(34, 34, 892, 472);
+
+        if (crestLoaded) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(108, 108, 46, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(crestImg, 62, 62, 92, 92);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = "#193a2d";
+          ctx.beginPath();
+          ctx.arc(108, 108, 46, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.strokeStyle = "#ffd285";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(108, 108, 46, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = st === 3 ? "rgba(255,210,133,0.18)" : "rgba(140,240,189,0.14)";
+        ctx.fillRect(646, 56, 256, 56);
+        ctx.strokeStyle = st === 3 ? "#ffd285" : "#8cf0bd";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(646, 56, 256, 56);
+        ctx.fillStyle = st === 3 ? "#ffd285" : "#8cf0bd";
+        ctx.font = "bold 12px monospace";
+        ctx.fillText("EVOLUTION RANK", 662, 78);
+        ctx.fillStyle = "#fbf7ef";
+        ctx.font = "bold 15px sans-serif";
+        ctx.fillText(rankLabel, 662, 100);
+
+        ctx.fillStyle = "#8cf0bd";
+        ctx.font = "bold 13px monospace";
+        ctx.fillText("HERO KAI × SAN JIE CLASS (JULY 2026) · KEEPSAKE", 174, 82);
+        ctx.fillStyle = "#ffd285";
+        ctx.font = "bold 28px Georgia, serif";
+        ctx.fillText("Certificate of Kindness & Python", 174, 122);
+
+        ctx.fillStyle = "#fbf7ef";
+        ctx.font = "bold 36px Georgia, serif";
+        ctx.fillText(`#${g.id} ${g.en} (${g.zh})`, 64, 218);
+        ctx.fillStyle = "#79d8e6";
+        ctx.font = "600 18px sans-serif";
+        ctx.fillText(`Partner Pet: ${g.pet}  ·  Relic: ${g.relicEn} (${g.relicZh})`, 64, 258);
+        ctx.fillStyle = "#dbe9e1";
+        ctx.font = "italic 17px Georgia, serif";
+        ctx.fillText(`"${promise.slice(0, 72)}"`, 64, 308);
+
+        ctx.fillStyle = "rgba(255,210,133,0.11)";
+        ctx.fillRect(64, 344, 832, 90);
+        ctx.strokeStyle = "rgba(255,210,133,0.42)";
+        ctx.strokeRect(64, 344, 832, 90);
+        ctx.fillStyle = "#ffd285";
+        ctx.font = "bold 18px serif";
+        ctx.fillText(`靜思語 · ${aph.zh}`, 84, 378);
+        ctx.fillStyle = "#e2efe8";
+        ctx.font = "14px sans-serif";
+        ctx.fillText(aph.en, 84, 412);
+
+        ctx.fillStyle = "#8cf0bd";
+        ctx.font = "600 12px monospace";
+        ctx.fillText(`VIRTUE: ${g.virtue.toUpperCase()}  ·  HABITAT: ${g.habitat.toUpperCase()}  ·  100% PLANT-BASED WORLD`, 64, 476);
+      }
+
+      function renderAphorismUI() {
+        if (!state.world) return;
+        const a = state.world.aphorisms[state.aphorismIdx] || state.world.aphorisms[0];
+        document.getElementById("aphorism-zh").textContent = `靜思語 · ${a.zh}`;
+        document.getElementById("aphorism-en").textContent = a.en;
+      }
+
+      function openLightbox(seatId, mode = "S1") {
+        if (!state.world) return;
+        const idx = state.world.guardians.findIndex(x => x.id === seatId);
+        state.lbSeatIdx = idx >= 0 ? idx : 0;
+        state.lbMode = mode;
+        renderLightbox();
+        document.getElementById("poster-lightbox").classList.add("open");
+        playChime(783.99);
+      }
+
+      function renderLightbox() {
+        const g = state.world.guardians[state.lbSeatIdx];
+        const map = {
+          S1: ["Stage 1 · Baby Card (3:4)", g.imgCardS1],
+          S2: ["Stage 2 · Site Anchor Card (3:4)", g.imgCardS2],
+          S3: ["Stage 3 · Grand Guardian Card (3:4)", g.imgCardS3],
+          BG: ["16:9 Action Profile Backdrop", g.imgProfileBg],
+          ULT: ["16:9 Ultimate Spell: " + g.ult, g.imgUltimateBg],
+          A: ["Series A Editorial Poster", g.imgPosterA],
+          B: ["Series B Cinema Poster", g.imgPosterB]
+        };
+        const [label, src] = map[state.lbMode] || map.S1;
+        document.getElementById("lb-title").textContent = `#${g.id} ${g.en} (${g.zh}) · ${label}`;
+        document.getElementById("lb-img").src = src;
+      }
+
+      function initCanvases() {
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const heroCanvas = document.getElementById("hero-star-canvas");
+        const act4Canvas = document.getElementById("act4-spores-canvas");
+        const act5Canvas = document.getElementById("act5-lanterns-canvas");
+
+        const mkParticles = (n, kind) => Array.from({ length: n }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: kind === "lantern" ? 4 + Math.random() * 6 : 1 + Math.random() * 2.2,
+          vy: 0.0005 + Math.random() * 0.0012,
+          ph: Math.random() * 6.28
+        }));
+
+        const heroPts = mkParticles(36, "star");
+        const act4Pts = mkParticles(44, "spore");
+        const act5Pts = mkParticles(18, "lantern");
+
+        function resizeAll() {
+          [heroCanvas, act4Canvas, act5Canvas].forEach(c => {
+            if (!c) return;
+            c.width = c.offsetWidth || 800;
+            c.height = c.offsetHeight || 600;
+          });
+        }
+        resizeAll();
+        addEventListener("resize", resizeAll);
+
+        if (reduce) return;
+
+        function tick() {
+          if (heroCanvas) {
+            const ctx = heroCanvas.getContext("2d");
+            ctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+            for (const s of heroPts) {
+              s.ph += 0.015;
+              ctx.fillStyle = `rgba(255,210,133,${0.25 + 0.65 * Math.abs(Math.sin(s.ph))})`;
+              ctx.beginPath();
+              ctx.arc(s.x * heroCanvas.width, s.y * heroCanvas.height * 0.72, s.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          if (act4Canvas) {
+            const act4 = document.getElementById("act-resonance");
+            const p4 = parseFloat(getComputedStyle(act4).getPropertyValue("--sc-p")) || 0;
+            const ctx = act4Canvas.getContext("2d");
+            ctx.clearRect(0, 0, act4Canvas.width, act4Canvas.height);
+            const alphaBase = 0.25 + 0.6 * Math.min(1, p4 * 1.2);
+            for (const s of act4Pts) {
+              s.y -= s.vy * (1 + p4 * 2.5);
+              if (s.y < -0.05) s.y = 1.05;
+              s.ph += 0.02;
+              ctx.fillStyle = `rgba(140,240,189,${alphaBase * (0.4 + 0.6 * Math.abs(Math.sin(s.ph)))})`;
+              ctx.beginPath();
+              ctx.arc((s.x + 0.015 * Math.sin(s.ph)) * act4Canvas.width, s.y * act4Canvas.height, s.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          if (act5Canvas) {
+            const ctx = act5Canvas.getContext("2d");
+            ctx.clearRect(0, 0, act5Canvas.width, act5Canvas.height);
+            for (const l of act5Pts) {
+              l.y -= l.vy * 0.75;
+              if (l.y < -0.08) l.y = 1.08;
+              l.ph += 0.012;
+              const x = (l.x + 0.012 * Math.sin(l.ph)) * act5Canvas.width;
+              const y = l.y * act5Canvas.height;
+              ctx.fillStyle = "rgba(255, 206, 118, 0.35)";
+              ctx.beginPath();
+              ctx.ellipse(x, y, l.r * 0.9, l.r * 1.35, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function initScrollHooks() {
+        const riverTrace = document.getElementById("kc-river-trace");
+        const codexTrace = document.getElementById("kc-codex-trace");
+        const elevEl = document.getElementById("kc-elev-readout");
+        const nodes = [...document.querySelectorAll("[data-scroll-node]")];
+        const act4 = document.getElementById("act-resonance");
+        const act5 = document.getElementById("act-finale");
+        const act5Card = document.getElementById("act5-hold-card");
+
+        function updateOnScroll() {
+          const maxY = Math.max(document.documentElement.scrollHeight - innerHeight, 1);
+          const p = Math.max(0, Math.min(1, scrollY / maxY));
+
+          if (riverTrace) riverTrace.style.strokeDashoffset = String(Math.round(220 * (1 - p)));
+          if (elevEl) {
+            const elev = Math.round(2400 - p * (2400 - 120));
+            elevEl.textContent = `${elev.toLocaleString()}m`;
+          }
+          nodes.forEach(n => {
+            const t = parseFloat(n.dataset.scrollNode || "0");
+            n.classList.toggle("is-bloomed", p >= t);
+          });
+
+          const act3 = document.getElementById("act-codex");
+          if (act3 && codexTrace) {
+            const p3 = parseFloat(getComputedStyle(act3).getPropertyValue("--sc-p")) || 0;
+            codexTrace.style.strokeDashoffset = String(Math.round(940 * (1 - Math.min(1, p3 * 1.35))));
+          }
+
+          if (act4) {
+            const p4 = parseFloat(getComputedStyle(act4).getPropertyValue("--sc-p")) || 0;
+            // Strictly 1.0 across entire Cue 2 lifetime (0..0.715), fades open across 0.72..0.86
+            let scrimOp = 1;
+            if (p4 > 0.715) {
+              const t = Math.min(1, (p4 - 0.715) / 0.145);
+              scrimOp = 1 - t * 0.86;
+            }
+            document.documentElement.style.setProperty("--kc-canopy-scrim-op", scrimOp.toFixed(3));
+          }
+
+          if (act5 && act5Card) {
+            const p5 = parseFloat(getComputedStyle(act5).getPropertyValue("--sc-p")) || 0;
+            act5Card.setAttribute("data-sc-verify-hold", p5 > 0.02 ? "true" : "false");
+          }
+        }
+
+        addEventListener("scroll", updateOnScroll, { passive: true });
+        addEventListener("resize", updateOnScroll);
+        setTimeout(updateOnScroll, 60);
+      }
+
+      function hydrate(world) {
+        state.world = world;
+        crestImg.src = world.city.crest;
+
+        const opts = world.guardians.map(g => `<option value="${g.id}">#${g.id} ${g.en} (${g.zh}) · ${g.pet}</option>`).join("");
+        document.getElementById("hero-seat-jump").innerHTML = `<option value="">🎯 Jump to Guardian Seat (#01 – #17)...</option>` + opts;
+        document.getElementById("spell-seat-select").innerHTML = opts;
+        document.getElementById("cert-student-select").innerHTML = opts;
+
+        renderRealmRail();
+        renderAtlas();
+        renderGuardiansGrid();
+        renderVault();
+        renderAphorismUI();
+        updateAwakenedMeter();
+        setActiveSeat(state.activeSeat);
+        initCanvases();
+        initScrollHooks();
+
+        if (window.ScrollCraft && typeof window.ScrollCraft.mount === "function") {
+          window.ScrollCraft.mount();
+        }
+      }
+
+      // Wire UI Events
+      document.addEventListener("DOMContentLoaded", () => {
+        const mobBtn = document.getElementById("kc-mobile-toggle");
+        const mobNav = mobBtn ? mobBtn.closest(".kc-mobile-nav") : null;
+        if (mobBtn && mobNav) {
+          mobBtn.addEventListener("click", () => {
+            const col = mobNav.getAttribute("data-collapsed") === "true";
+            mobNav.setAttribute("data-collapsed", col ? "false" : "true");
+            mobBtn.setAttribute("aria-expanded", col ? "true" : "false");
+          });
+          document.getElementById("kc-mobile-panel").addEventListener("click", () => {
+            mobNav.setAttribute("data-collapsed", "true");
+            mobBtn.setAttribute("aria-expanded", "false");
+          });
+        }
+
+        document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.body.setAttribute("data-lang", btn.dataset.langBtn);
+            document.querySelectorAll("[data-lang-btn]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+
+        document.getElementById("music-toggle-btn").addEventListener("click", () => {
+          const btn = document.getElementById("music-toggle-btn");
+          state.musicOn = !state.musicOn;
+          btn.setAttribute("aria-pressed", String(state.musicOn));
+          clearInterval(state.musicTimer);
+          if (state.musicOn) {
+            const notes = [523.25, 659.25, 783.99, 987.77, 783.99, 659.25];
+            let i = 0; playChime(notes[0]);
+            state.musicTimer = setInterval(() => { i = (i + 1) % notes.length; playChime(notes[i]); }, 720);
+          }
+        });
+
+        document.getElementById("hero-seat-jump").addEventListener("change", (e) => {
+          if (!e.target.value) return;
+          setActiveSeat(e.target.value);
+          state.filterRealm = "all";
+          renderGuardiansGrid();
+          document.getElementById("codex-roster").scrollIntoView({ behavior: "smooth" });
+        });
+
+        document.getElementById("hero-open-seat-btn").addEventListener("click", () => {
+          const sel = document.getElementById("hero-seat-jump").value || state.activeSeat;
+          const g = state.world.guardians.find(x => x.id === sel) || state.world.guardians[0];
+          window.location.href = `guardians/${g.slug}`;
+        });
+
+        document.getElementById("guardian-search").addEventListener("input", (e) => {
+          state.searchQuery = e.target.value;
+          renderGuardiansGrid();
+        });
+
+        document.getElementById("spell-seat-select").addEventListener("change", (e) => setActiveSeat(e.target.value));
+        document.getElementById("cert-student-select").addEventListener("change", (e) => setActiveSeat(e.target.value));
+        document.getElementById("cert-promise-input").addEventListener("input", drawCertificate);
+
+        document.getElementById("cast-spell-btn").addEventListener("click", () => {
+          const code = document.getElementById("spell-input").value.trim();
+          const out = evalMiniPython(code);
+          const outEl = document.getElementById("spell-output");
+          const consoleEl = document.getElementById("act4-console");
+          if (out.length) {
+            outEl.innerHTML = `<span style="color:#8cf0bd;">✨ RESONANCE ACTIVATED!</span><br/>&gt;&gt;&gt; ${out.join("<br/>&gt;&gt;&gt; ")}`;
+            consoleEl.setAttribute("data-sc-verify-state", `cast:${out[0].slice(0, 24)}`);
+            playChime(783.99);
+            setTimeout(() => playChime(987.77), 120);
+          } else {
+            outEl.innerHTML = `<span style="color:#ffd285;">💡 Tip:</span> Write <code>print("Hello San Jie!")</code> or click Cycle Preset.`;
+          }
+        });
+
+        document.getElementById("preset-spell-btn").addEventListener("click", () => {
+          state.spellPresetIdx = (state.spellPresetIdx + 1) % state.world.spellPresets.length;
+          document.getElementById("spell-input").value = state.world.spellPresets[state.spellPresetIdx];
+        });
+
+        document.getElementById("draw-aphorism-btn").addEventListener("click", () => {
+          state.aphorismIdx = (state.aphorismIdx + 1) % state.world.aphorisms.length;
+          renderAphorismUI();
+          drawCertificate();
+          playChime(659.25);
+        });
+
+        document.getElementById("download-cert-btn").addEventListener("click", () => {
+          try {
+            const a = document.createElement("a");
+            a.download = `SanJie_Guardian_${state.activeSeat}_Keepsake.png`;
+            a.href = document.getElementById("cert-canvas").toDataURL("image/png");
+            a.click();
+          } catch (_) {}
+        });
+
+        document.getElementById("flip-all-posters-btn").addEventListener("click", () => {
+          state.allPostersFlipped = !state.allPostersFlipped;
+          state.world.guardians.forEach(g => { state.flippedPosters[g.id] = state.allPostersFlipped; });
+          renderVault();
+          playChime(659.25);
+        });
+
+        document.body.addEventListener("click", (e) => {
+          const panR = e.target.closest("[data-pan-realm]");
+          if (panR) {
+            state.filterRealm = panR.dataset.panRealm;
+            document.querySelectorAll("[data-filter-realm]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filterRealm === state.filterRealm)));
+            renderGuardiansGrid();
+            document.getElementById("codex-roster").scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+          const mapR = e.target.closest("[data-map-realm]");
+          if (mapR) {
+            state.activeRealmMap = mapR.dataset.mapRealm;
+            renderAtlas();
+            playChime(587.33);
+            return;
+          }
+          const filtR = e.target.closest("[data-filter-realm]");
+          if (filtR) {
+            state.filterRealm = filtR.dataset.filterRealm;
+            document.querySelectorAll("[data-filter-realm]").forEach(b => b.setAttribute("aria-pressed", String(b === filtR)));
+            renderGuardiansGrid();
+            return;
+          }
+          const allSt = e.target.closest("[data-set-all-stage]");
+          if (allSt) {
+            const target = Number(allSt.dataset.setAllStage);
+            document.querySelectorAll("[data-set-all-stage]").forEach(b => b.setAttribute("aria-pressed", String(b === allSt)));
+            state.world.guardians.forEach((g, idx) => setTimeout(() => setCardStage(g.id, target, idx > 0), idx * 24));
+            return;
+          }
+          const qSeat = e.target.closest("[data-quick-seat]");
+          if (qSeat) {
+            setActiveSeat(qSeat.dataset.quickSeat);
+            state.filterRealm = "all";
+            document.querySelectorAll("[data-filter-realm]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filterRealm === "all")));
+            renderGuardiansGrid();
+            const card = document.querySelector(`[data-evo-card="${qSeat.dataset.quickSeat}"]`);
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          const zoomP = e.target.closest("[data-zoom-poster]");
+          if (zoomP) { e.stopPropagation(); openLightbox(zoomP.dataset.zoomPoster, zoomP.dataset.zoomSeries || "S1"); return; }
+          const stBtn = e.target.closest("[data-card-stage-btn]");
+          if (stBtn) { e.stopPropagation(); setCardStage(stBtn.dataset.cardStageBtn, Number(stBtn.dataset.targetStage)); return; }
+          const evoCard = e.target.closest("[data-evo-card]");
+          if (evoCard && !e.target.closest("a")) { advanceEvoCard(evoCard.dataset.evoCard); return; }
+          const vTab = e.target.closest("[data-vault-tab]");
+          if (vTab) {
+            state.vaultTab = vTab.dataset.vaultTab;
+            document.querySelectorAll("[data-vault-tab]").forEach(b => b.setAttribute("aria-pressed", String(b === vTab)));
+            renderVault();
+            return;
+          }
+          const flipP = e.target.closest("[data-flip-poster]");
+          if (flipP) {
+            const id = flipP.dataset.flipPoster;
+            state.flippedPosters[id] = !state.flippedPosters[id];
+            renderVault();
+            playChime(659.25);
+          }
+        });
+
+        document.body.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            const evoCard = e.target.closest("[data-evo-card]");
+            if (evoCard && e.target === evoCard) {
+              e.preventDefault();
+              advanceEvoCard(evoCard.dataset.evoCard);
+            }
+          }
+        });
+
+        const modes = ["S1", "S2", "S3", "BG", "ULT", "A", "B"];
+        document.getElementById("lb-close-btn").addEventListener("click", () => document.getElementById("poster-lightbox").classList.remove("open"));
+        document.getElementById("poster-lightbox").addEventListener("click", (e) => { if (e.target.id === "poster-lightbox") e.target.classList.remove("open"); });
+        document.getElementById("lb-flip-btn").addEventListener("click", () => {
+          state.lbMode = modes[(modes.indexOf(state.lbMode) + 1) % modes.length];
+          renderLightbox();
+          playChime(659.25);
+        });
+        document.getElementById("lb-prev-btn").addEventListener("click", () => { state.lbSeatIdx = (state.lbSeatIdx + 16) % 17; renderLightbox(); });
+        document.getElementById("lb-next-btn").addEventListener("click", () => { state.lbSeatIdx = (state.lbSeatIdx + 1) % 17; renderLightbox(); });
+
+        // Dual-protocol data load: fetch('data/world.json') with inline offline fallback
+        let fallbackData = {};
+        try { fallbackData = JSON.parse(document.getElementById("kc-curriculum-fallback").textContent || "{}"); } catch (_) {}
+
+        fetch("data/world.json")
+          .then(r => (r.ok ? r.json() : Promise.reject(new Error("fetch failed"))))
+          .then(hydrate)
+          .catch(() => hydrate(fallbackData));
+      });
+    })();
+  </script>
+</body>
+</html>
