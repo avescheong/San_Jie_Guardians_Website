@@ -8,6 +8,11 @@
   status = 200
 
 [[redirects]]
+  from = "/manga"
+  to = "/manga.html"
+  status = 200
+
+[[redirects]]
   from = "/guardians/:slug"
   to = "/guardians/:slug.html"
   status = 200

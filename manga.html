@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hero Kai × San Jie 17 Guardians · Webtoon Manga Reader (CH 00 – CH 12)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sc-canvas: #0b1612;
+      --sc-surface: #12211b;
+      --sc-ink: #f4efe4;
+      --sc-ink-soft: #c0d3c8;
+      --sc-accent: #8cf0bd;
+      --kc-gold: #ffd285;
+      --kc-cyan: #79d8e6;
+      --kc-border: rgba(140, 240, 189, 0.26);
+      --kc-border-warm: rgba(255, 210, 133, 0.42);
+      --font-display: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+      --font-text: "Inter", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+      --reader-width: 760px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(121, 216, 230, 0.08), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(255, 210, 133, 0.08), transparent 40%),
+        var(--sc-canvas);
+      color: var(--sc-ink);
+      font-family: var(--font-text);
+      overflow-x: hidden;
+    }
+    .font-display { font-family: var(--font-display); }
+    .font-code { font-family: var(--font-mono); }
+    .hidden { display: none !important; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 120;
+      background: linear-gradient(90deg, var(--sc-accent), var(--kc-gold));
+      pointer-events: none;
+      transition: width 80ms linear;
+    }
+
+    .manga-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(8, 17, 13, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(140, 240, 189, 0.18);
+    }
+    .manga-topbar__inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .brand-crest {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 210, 133, 0.65);
+      flex-shrink: 0;
+    }
+    .reader-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kc-btn-gold {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #fff0d0;
+      background: linear-gradient(135deg, #ffd285, #e7a94f);
+      color: #161005;
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-decoration: none;
+      transition: transform 150ms ease, filter 150ms ease;
+    }
+    .kc-btn-gold:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+    .kc-btn-ghost {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(121, 216, 230, 0.5);
+      background: rgba(11, 24, 21, 0.92);
+      color: var(--kc-cyan);
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-decoration: none;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+    .kc-btn-ghost:hover { border-color: var(--kc-gold); color: #fbf7ef; }
+
+    .pill-btn {
+      cursor: pointer;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--kc-border);
+      background: rgba(12, 26, 20, 0.94);
+      color: var(--sc-ink-soft);
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: all 150ms ease;
+    }
+    .pill-btn:hover { border-color: var(--kc-gold); color: #fbf7ef; }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--kc-gold);
+      color: #161005;
+      border-color: #fff3da;
+      font-weight: 800;
+    }
+    .pill-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .kc-select {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--kc-border-warm);
+      background: #0b1813;
+      color: #fbf7ef;
+      font-size: 0.76rem;
+      font-weight: 600;
+      max-width: min(290px, 68vw);
+      text-overflow: ellipsis;
+    }
+    .kc-select:focus { outline: none; border-color: var(--kc-gold); }
+
+    .manga-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .panel-card {
+      background: linear-gradient(160deg, rgba(18, 36, 28, 0.94), rgba(10, 20, 16, 0.98));
+      border: 1px solid var(--kc-border-warm);
+      border-radius: 20px;
+      padding: clamp(18px, 3vw, 28px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--kc-gold);
+      font-weight: 700;
+    }
+    .manga-h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.5vw, 2.85rem);
+      line-height: 1.08;
+      color: #fbf7ef;
+    }
+    .manga-sub {
+      margin: 8px 0 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--sc-ink-soft);
+      max-width: 72ch;
+    }
+
+    .arc-section { display: grid; gap: 14px; }
+    .arc-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    }
+    .ch-card {
+      border-radius: 16px;
+      background: #0d1d16;
+      border: 1px solid var(--kc-border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+    .ch-card:hover { transform: translateY(-3px); border-color: var(--kc-gold); }
+    .ch-cover {
+      position: relative;
+      aspect-ratio: 640 / 416;
+      background: #08130e;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .ch-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 280ms ease;
+    }
+    .ch-card:hover .ch-cover img { transform: scale(1.03); }
+    .ch-body {
+      padding: 14px;
+      display: grid;
+      gap: 7px;
+      flex: 1;
+    }
+    .ch-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ch-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(140, 240, 189, 0.14);
+      color: var(--sc-accent);
+    }
+
+    /* Vertical Webtoon Reader */
+    .reader-wrap {
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+    }
+    .reader-header-card {
+      width: min(var(--reader-width), 100%);
+      background: linear-gradient(160deg, rgba(18, 36, 28, 0.94), rgba(10, 20, 16, 0.98));
+      border: 1px solid var(--kc-border-warm);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .webtoon-strip {
+      width: min(var(--reader-width), 100%);
+      background: #060d0a;
+      border: 1px solid rgba(140, 240, 189, 0.2);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .webtoon-strip img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0;
+      background: #09130f;
+    }
+    .reader-footer-nav {
+      width: min(var(--reader-width), 100%);
+      background: #0d1d16;
+      border: 1px solid var(--kc-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="manga-topbar">
+    <div class="manga-topbar__inner">
+      <div class="brand-group">
+        <a href="index.html" class="kc-btn-ghost">← Main Scroll World</a>
+        <a href="posters.html" class="kc-btn-ghost">🏆 Posters Hall</a>
+        <img src="assets/scroll/crest.webp" alt="San Jie Guardians Crest" class="brand-crest" />
+        <div>
+          <div class="font-display" style="font-size:1.06rem;font-weight:700;color:#fbf7ef;">Webtoon Manga Reader</div>
+          <div class="font-code" style="font-size:0.62rem;color:#8cf0bd;letter-spacing:0.08em;">CH 00 – CH 12 · 207 PAGES · ENGLISH EDITION</div>
+        </div>
+      </div>
+
+      <div class="reader-controls">
+        <select id="chapter-select" class="kc-select" aria-label="Select Webtoon Chapter"></select>
+        <button type="button" id="prev-ch-btn" class="pill-btn">◀ Prev</button>
+        <button type="button" id="next-ch-btn" class="pill-btn">Next ▶</button>
+        <button type="button" id="toggle-shelf-btn" class="kc-btn-gold">📚 All 13 Chapters</button>
+        <button type="button" id="width-toggle-btn" class="pill-btn" title="Toggle Strip Width">↔ 760px</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="manga-main">
+    <!-- Chapter Shelf View -->
+    <section id="manga-shelf-view" class="space-y-6">
+      <div class="panel-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;">
+          <div>
+            <p class="eyebrow">Hero Kai × San Jie 17 Guardians · Complete 13-Chapter Webtoon Archive</p>
+            <h1 class="manga-h1">The Complete San Jie Webtoon Chronicle (CH 00 – CH 12)</h1>
+            <p class="manga-sub">
+              Read all 13 vertical Webtoon chapters from the Prologue (<em>The 17 Summoning Scrolls</em>) through <em>The Grand Finale — Seventeen Hearts, One Scroll</em>, complete with inline Python Spellbook Trays.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="start-ep00-btn" class="kc-btn-gold">▶ Start Reading EP 00</button>
+            <button type="button" id="resume-last-btn" class="kc-btn-ghost hidden">↻ Resume Last Chapter</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="shelf-arcs-container" style="display:grid;gap:28px;"></div>
+    </section>
+
+    <!-- Vertical Webtoon Reader View -->
+    <section id="manga-reader-view" class="reader-wrap hidden" aria-label="Vertical Webtoon Reader">
+      <div class="reader-header-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <span id="reader-ep-badge" class="ch-badge">EP 00 · LIVE</span>
+          <span id="reader-page-info" class="font-code" style="font-size:0.72rem;color:#ffd285;font-weight:700;"></span>
+        </div>
+        <h1 id="reader-title" class="font-display" style="margin:0;font-size:clamp(1.6rem,3vw,2.4rem);color:#fbf7ef;"></h1>
+        <p id="reader-subtitle" style="margin:0;font-size:0.88rem;color:#c0d3c8;"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:0.78rem;padding-top:4px;">
+          <span style="color:#79d8e6;">⚡ Spell: <strong id="reader-spell"></strong></span>
+          <span style="color:#8cf0bd;">🐾 Cast: <strong id="reader-cast"></strong></span>
+        </div>
+      </div>
+
+      <div id="webtoon-pages" class="webtoon-strip"></div>
+
+      <div class="reader-footer-nav">
+        <button type="button" id="foot-prev-btn" class="pill-btn">◀ Previous Chapter</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="foot-top-btn" class="pill-btn">↑ Back to Top</button>
+          <button type="button" id="foot-shelf-btn" class="kc-btn-ghost">📚 All 13 Chapters</button>
+        </div>
+        <button type="button" id="foot-next-btn" class="kc-btn-gold">Next Chapter ▶</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="application/json" id="kc-curriculum-fallback">{"city":{"nameZh":"三界守護者・星光手卷","nameEn":"Hero Kai x San Jie 17 Guardians","subtitle":"Seventeen Stars, One Kindness Code (July 2026)","mottoZh":"善念循序，十七星光共護山谷","mottoEn":"100% plant-based Ghibli sanctuary · Zero Ember canon · 51 Evolving Cards","crest":"assets/scroll/crest.webp"},"realms":{"frost":{"id":"frost","name":"Frost & Sky","zh":"極光雪嶺","elev":"2,200m","accent":"#79d8e6","icon":"❄️","x":50,"y":24,"descEn":"High above the starlight clouds, northern lights steady Hero Kai's compass across snow peaks and glacier canyons.","descZh":"極光雪嶺高聳於星雲之上，守護者們以極光與清風為英雄凱校準羅盤方向。","ids":["01","04","10","17"]},"forge":{"id":"forge","name":"Forge & Tide","zh":"日熔燈谷","elev":"1,650m","accent":"#ffd285","icon":"🔥","x":24,"y":44,"descEn":"Warm hearth lanterns and singing crystal waterfalls shelter classmates from cold Shadow Fog without harming a leaf.","descZh":"暖燈山谷與水晶飛瀑以溫柔的光熱與水聲守護同伴，抵禦暗影迷霧。","ids":["02","03","08","12"]},"verdant":{"id":"verdant","name":"Verdant Sanctuary","zh":"翡翠果園","elev":"1,280m","accent":"#8cf0bd","icon":"🌿","x":52,"y":74,"descEn":"Sunlit bamboo groves, sakura meadows, and crystal foxes weave living botanical shields across the valley floor.","descZh":"翡翠竹林與櫻花草坡孕育出活生生的草木護盾，為山谷織就溫柔防線。","ids":["05","07","09","13","15"]},"celestial":{"id":"celestial","name":"Celestial Archive","zh":"星時圖書館","elev":"1,050m","accent":"#d8b4fe","icon":"✨","x":84,"y":38,"descEn":"Floating sky spires store every Python spell, star-yarn tapestry, and musical chime crafted by the San Jie class.","descZh":"漂浮於雲海間的星時圖書館典藏著三界班每一道 Python 咒語與星辰樂章。","ids":["06","11","14","16"]}},"districts":[{"id":"atlas","badge":"00 · 2,400M ATLAS","titleEn":"Four Realms of San Jie","titleZh":"三界四境全景圖","descEn":"One interconnected Ghibli valley linking snow peaks, lantern waterfalls, emerald bamboo, and cloud spires.","descZh":"從極光雪嶺到浮空書閣，十七位同學分別駐守四座相連的奇幻生態境域。","img":"assets/scroll/02-world-map.webp","realm":"all"},{"id":"frost","badge":"01 · 2,200M · ❄️ FROST & SKY","titleEn":"Alpine Aurora Peaks","titleZh":"極光雪嶺 (#01 #04 #10 #17)","descEn":"Tempest Stag, Ignis-Frost Pup, VoltDrake, and Solar-Breeze Sky Pup calm the static winds of Act I.","descZh":"雷冰火鹿、冰焰雙生犬、電龍與晴風天犬共同平息高山靜電風暴。","img":"assets/scroll/02-pan-frost.webp","realm":"frost"},{"id":"forge","badge":"02 · 1,650M · 🔥 FORGE & TIDE","titleEn":"Sun-Forge Lantern Valley","titleZh":"日熔燈谷 (#02 #03 #08 #12)","descEn":"Barkley, Sticky, Bro, and Mimik-Spark light warm hearth lanterns beside crystal waterfalls.","descZh":"Barkley、Sticky、Bro 與 Mimik-Spark 在飛瀑與燈火之間築起溫暖屏障。","img":"assets/scroll/02-pan-forge.webp","realm":"forge"},{"id":"verdant","badge":"03 · 1,280M · 🌿 VERDANT","titleEn":"Emerald Bamboo & Sakura","titleZh":"翡翠果園 (#05 #07 #09 #13 #15)","descEn":"Javin Jr., Poppy, Berrie, Sylvan Fox, and Emerald X Mecha restore 100% plant-based life.","descZh":"Javin Jr.、Poppy、Berrie、森靈狐與翡翠機甲守護百分之百純植山谷。","img":"assets/scroll/02-pan-verdant.webp","realm":"verdant"},{"id":"celestial","badge":"04 · 1,050M · ✨ CELESTIAL","titleEn":"Floating Cloud Archive","titleZh":"星時圖書館 (#06 #11 #14 #16)","descEn":"DOYB, OKX, Miku, and Star-Yarn Caticorn decode forgotten Python runes above the clouds.","descZh":"DOYB、OKX、Miku 與星紗獨角貓在雲端書閣解譯古老的 Python 符文。","img":"assets/scroll/02-pan-celestial.webp","realm":"celestial"},{"id":"reunion","badge":"05 · 420M BRIDGE","titleEn":"Three-Heart Reunion Bridge","titleZh":"三心共鳴石橋 (17 Guardians)","descEn":"All four squads converge on the mossy stone bridge before facing Bug King II in Act IV.","descZh":"四境小隊於苔蘚石橋會師，準備在第四幕迎接 Bug King II 的考驗。","img":"assets/scroll/02-pan-reunion.webp","realm":"all"}],"chapters":[{"id":"ep-arc-1","focus":"ACT I · AWAKENING & PYTHON FOUNDATIONS (EP 00 – EP 06)","title":"Kindness & Python Foundations (CH 00 – CH 06)","summary":"Read the complete vertical Webtoon chapters pairing San Jie Guardians with foundational Python spells.","lessons":[{"num":0,"ep":"EP 00","slug":"ch00","pages":20,"title":"Prologue: The 17 Summoning Scrolls","subtitle":"Complete 38-Panel Director's Cut · With Inline Python Spellbook Trays","spell":"Story Awakening","cast":"All 17 Guardians","status":"LIVE","cover":"assets/manga/covers/ch00.webp","readerUrl":"manga.html?ep=00","pdfLocal":"assets/manga/pdfs/CH00PrologueWebtoonv5Full38EN.pdf"},{"num":1,"ep":"EP 01","slug":"ch01","pages":22,"title":"Frost-Peak Signals & The First Squad","subtitle":"Complete 44-Panel Director's Cut · With Inline Python Spellbook Trays","spell":"print()","cast":"#01 Ng Shuang, #17 Uvincc","status":"LIVE","cover":"assets/manga/covers/ch01.webp","readerUrl":"manga.html?ep=01","pdfLocal":"assets/manga/pdfs/CH01FrostPeakSignalsWebtoonv5EN.pdf"},{"num":2,"ep":"EP 02","slug":"ch02","pages":14,"title":"Glacier-Ember Canyon & The Broken Bridge","subtitle":"Complete 26-Panel Director's Cut · With Inline Python Spellbook Trays","spell":"Commas & +","cast":"#04 Yu Chen, #02 Dao Yang","status":"LIVE","cover":"assets/manga/covers/ch02.webp","readerUrl":"manga.html?ep=02","pdfLocal":"assets/manga/pdfs/CH02GlacierEmberWebtoonv5EN.pdf"},{"num":3,"ep":"EP 03","slug":"ch03","pages":14,"title":"The Waterfall Sanctuary","subtitle":"Four Guardians, Four Relics, and the Infinite Loop Trap","spell":"input()","cast":"#03 Carlzen, #09 Gisele","status":"LIVE","cover":"assets/manga/covers/ch03.webp","readerUrl":"manga.html?ep=03","pdfLocal":"assets/manga/pdfs/CH03WaterfallSanctuaryWebtoonv5EN.pdf"},{"num":4,"ep":"EP 04","slug":"ch04","pages":14,"title":"The Bamboo Lotus Barrier","subtitle":"Whispering Bamboo Sanctuary · Five Guardians, One Synchronized Shield","spell":"Variables (=)","cast":"#05 Jun Ming, #13 Ming Hui, #15 Hao Fung","status":"LIVE","cover":"assets/manga/covers/ch04.webp","readerUrl":"manga.html?ep=04","pdfLocal":"assets/manga/pdfs/CH04BambooLotusBarrierWebtoonv5EN.pdf"},{"num":5,"ep":"EP 05","slug":"ch05","pages":14,"title":"The Aurora Spire & Fourfold Awakening","subtitle":"Four Guardians unite beneath a glitch-locked alpine peak to awaken Stage 2 partners","spell":".upper() & str()","cast":"#11 Kai Xiang, #14 Qiu Rong, #16 Shi Ye","status":"LIVE","cover":"assets/manga/covers/ch05.webp","readerUrl":"manga.html?ep=05","pdfLocal":"assets/manga/pdfs/CH05AuroraSpireFourfoldAwakeningWebtoonv5EN.pdf"},{"num":6,"ep":"EP 06","slug":"ch06","pages":14,"title":"The Magma-Glitch Titan & Fourfold Balance","subtitle":"Four Guardians unite across the frost-and-lava chasm to purify the molten colossus","spell":"Math Operators","cast":"#06 Yu Bhor, #07 Yi Ren, #08 Khang Kok","status":"LIVE","cover":"assets/manga/covers/ch06.webp","readerUrl":"manga.html?ep=06","pdfLocal":"assets/manga/pdfs/CH06MagmaGlitchTitanFourfoldBalanceWebtoonv5EN.pdf"}]},{"id":"ep-arc-2","focus":"ACT II–III · EVOLUTION TRIALS & GRAND FINALE (EP 07 – EP 12)","title":"Stage 2–3 Awakenings & Seventeen Hearts Finale (CH 07 – CH 12)","summary":"Stage 2–3 evolutions, the Sky-Bridge siege, and the Seventeen Hearts Grand Finale.","lessons":[{"num":7,"ep":"EP 07","slug":"ch07","pages":15,"title":"The Briar Hydra & Fivefold Evolution","subtitle":"Act 2: Emerald Waterfall Gorge — Carlzen, Jun Ming, Gisele, Ming Hui & Hao Fung Awaken!","spell":"Comparisons (==, >)","cast":"#03 Carlzen, #05 Jun Ming, #09 Gisele, #13 Ming Hui, #15 Hao Fung","status":"LIVE","cover":"assets/manga/covers/ch07.webp","readerUrl":"manga.html?ep=07","pdfLocal":"assets/manga/pdfs/CH07TheBriarHydraAndFivefoldEvolutionWebtoonv5EN.pdf"},{"num":8,"ep":"EP 08","slug":"ch08","pages":15,"title":"The Floating Rune Library","subtitle":"Act 2 Finale — Four Scholars Awaken above the Moonlit Clouds","spell":"if / elif / else","cast":"#11 Kai Xiang, #12 Jing Cheng, #14 Qiu Rong, #16 Shi Ye","status":"LIVE","cover":"assets/manga/covers/ch08.webp","readerUrl":"manga.html?ep=08","pdfLocal":"assets/manga/pdfs/CH08TheFloatingRuneLibraryWebtoonv5EN.pdf"},{"num":9,"ep":"EP 09","slug":"ch09","pages":13,"title":"The Sky-Bridge Siege","subtitle":"Act 3 Opening — Fourfold Grand Ascendance on the Sky-Bridge","spell":"for Loops","cast":"#01 Ng Shuang, #08 Khang Kok, #10 Eg Siu, #17 Uvincc","status":"LIVE","cover":"assets/manga/covers/ch09.webp","readerUrl":"manga.html?ep=09","pdfLocal":"assets/manga/pdfs/CH09TheSkyBridgeSiegeWebtoonv5EN.pdf"},{"num":10,"ep":"EP 10","slug":"ch10","pages":15,"title":"Twin Spires & Grand Ascension","subtitle":"Nine Guardians awaken Stage 3 Grand Evolution across the Twin Spires","spell":"Lists & Indexing","cast":"Stage 3 Grand Evolution (9 Guardians)","status":"LIVE","cover":"assets/manga/covers/ch10.webp","readerUrl":"manga.html?ep=10","pdfLocal":"assets/manga/pdfs/CH10TwinSpiresAndGrandAscensionWebtoonv5EN.pdf"},{"num":11,"ep":"EP 11","slug":"ch11","pages":17,"title":"The Hall of Echoing Mirrors","subtitle":"Squad 4's Fourfold Awakening & The 17 Guardians United","spell":"Functions (def)","cast":"Squad 4 & All 17 Guardians","status":"LIVE","cover":"assets/manga/covers/ch11.webp","readerUrl":"manga.html?ep=11","pdfLocal":"assets/manga/pdfs/CH11HallofEchoingMirrorsWebtoonv5EN.pdf"},{"num":12,"ep":"EP 12","slug":"ch12","pages":20,"title":"The Grand Finale — Seventeen Hearts, One Scroll","subtitle":"Act 3 Grand Finale — All 17 San Jie Guardians Unite with Hero Kai to Restore Pythonia Forever","spell":"Master Capstone","cast":"All 17 Guardians + Hero Kai","status":"LIVE","cover":"assets/manga/covers/ch12.webp","readerUrl":"manga.html?ep=12","pdfLocal":"assets/manga/pdfs/CH12TheGrandFinaleWebtoonv5EN.pdf"}]}],"guardians":[{"id":"01","slug":"guardian-01-ng-shuang.html","en":"Ng Shuang","zh":"吴双","pet":"雷冰火鹿 (Tempest Stag)","element":"Electricity · Ice · Fire","icon":"⚡","realm":"frost","habitat":"Alpine Aurora Peak","virtue":"Love Earth","relicEn":"Aurora Prism Bell","relicZh":"極光稜鏡鈴","spell":"print(\"Aurora Prism, calm the storm!\")","ult":"Aurora Prism Tempest","power":"Calms the Glitch Storm's static wind so Hero Kai's compass works again.","kaiNoteEn":"Dear Ng Shuang, your gentle stag brought both lightning speed and cool calm to our valley. Never stop imagining worlds where nature and sky dance together!","kaiNoteZh":"親愛的吳雙，你的雷冰火鹿為山谷帶來了閃電般的速度與清涼的平靜。繼續用畫筆創造自然與天空共舞的世界吧！","handDrawn":"Graceful deer/dragon lying down with large branching antlers, fluffy mane, and a small lightning bolt & spark.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Frost-Spark Antler Egg","desc":"A pale lavender crystal egg etched with frost-cyan swirls and tiny golden lightning sparks."},{"stage":"Stage 1 · Hatchling","name":"Spark-Fawn","desc":"A gentle baby fawn resting on mossy grass with tiny glowing cyan nub antlers: faithful to Ng Shuang’s original pencil sketch."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Winged Lightning Stag","desc":"The official San Jie Pet Gallery form: white-lavender winged stag with icy-blue antlers, feathered wings, and blue diamond collar."},{"stage":"Stage 3 · Grand Guardian","name":"Astral Tempest Sovereign Stag","desc":"Towering crystalline aurora antlers and dual frost-and-flame feathered wings that clear dark storm clouds across the valley."}],"imgCardS1":"assets/cards/CARD_01_NgShuang_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_01_NgShuang_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_01_NgShuang_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_01_NgShuang_TempestStag_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_01_TempestStag_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_01_NgShuang_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_01_NgShuang_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_01.jpg","imgFull":"assets/students/STUDENT_01_NgShuang_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_01.jpg","imgSketch":"assets/sketches/sketch_01.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_01_NgShuang_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_01_NgShuang_TextFree_21x9.jpg"},{"id":"02","slug":"guardian-02-lim-dao-yang.html","en":"Lim Dao Yang","zh":"林道羏","pet":"BARKLEY (Unbeatable Ice)","element":"Fire · Horn","icon":"🔥","realm":"forge","habitat":"Sun-Forge Lantern Valley","virtue":"Love Others","relicEn":"Smiley Hearth Medallion","relicZh":"笑臉暖爐徽章","spell":"print(\"Warmth\" + \"Shield\")","ult":"Sun-Forge Lotus Aegis","power":"Shields classmates from cold Shadow Fog without scorching a single leaf.","kaiNoteEn":"Dear Dao Yang, Barkley looks fierce on the outside, yet carries the biggest smiley-face heart! True strength always protects others.","kaiNoteZh":"親愛的道羏，Barkley 外表威風凜凜，心裡卻掛著最溫暖的笑臉徽章！真正的力量永遠是用來守護他人的。","handDrawn":"Fierce dragon head with sharp teeth, horn, and head flames facing a brave little stick figure.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Striped-Ember Egg","desc":"A warm orange-red egg crowned with a distinctive black-and-white striped crest."},{"stage":"Stage 1 · Hatchling","name":"Little Bark-Drake","desc":"A plucky baby dragon hatchling who sneezes tiny warm sparks and loves making friends smile."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Fiery Striped-Horn Barkley","desc":"The official San Jie Pet Gallery form: orange-red dragon with striped nose horn, floating snout flame, and gold smiley BARKLEY tag."},{"stage":"Stage 3 · Grand Guardian","name":"Sun-Forge Sovereign Barkley","desc":"Radiant crystalline ember wings and a golden lotus collar that warms every shivering traveler without ever burning a single leaf."}],"imgCardS1":"assets/cards/CARD_02_LimDaoYang_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_02_LimDaoYang_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_02_LimDaoYang_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_02_LimDaoYang_Barkley_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_02_Barkley_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_02_LimDaoYang_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_02_LimDaoYang_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_02.jpg","imgFull":"assets/students/STUDENT_02_LimDaoYang_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_02.jpg","imgSketch":"assets/sketches/sketch_02.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_02_LimDaoYang_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_02_LimDaoYang_TextFree_21x9.jpg"},{"id":"03","slug":"guardian-03-carlzen-lim.html","en":"Lim Jia Tzen Carlzen","zh":"林家诚","pet":"Sticky","element":"Water / Fire · Crystal Tail","icon":"💧","realm":"forge","habitat":"Crystal Waterfall Grotto","virtue":"Love Self","relicEn":"Tide-Ember Lantern Drop","relicZh":"潮焰提燈露","spell":"hero = input(\"Who needs clean water? \")","ult":"Tidal Prism Purification","power":"Evaporates muddy Glitch Ink and rains clean crystal water over the valley.","kaiNoteEn":"Dear Carlzen, Sticky proves you don’t need complicated armor to be a hero: a bright smile and an original idea can refill an entire river!","kaiNoteZh":"親愛的家誠，Sticky 證明了成為英雄不需要複雜的盔甲: : 一個燦爛的微笑和獨一無二的創意就能讓乾涸的河流重獲新生！","handDrawn":"A joyful smiling stickman standing upright with a playful arrow pointing to its crystal tail.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Bubble-Prism Egg","desc":"A clear bouncing water-bubble egg cradling a shimmering ice crystal inside."},{"stage":"Stage 1 · Hatchling","name":"Droplet Stick-Sprite","desc":"A cheerful bouncing droplet stickman with a tiny crystal sprout tail: pure hand-drawn charm!"},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Crystal-Tail Water Stickman","desc":"The official San Jie Pet Gallery form: translucent cyan water stickman swirling with reef currents and an icy faceted tail."},{"stage":"Stage 3 · Grand Guardian","name":"Tidal Prism Guardian Sticky","desc":"A heroic water-and-steam spirit cloaked in sapphire currents with a radiant rainbow prism tail that refills dry rivers."}],"imgCardS1":"assets/cards/CARD_03_CarlzenLimJiaTzen_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_03_CarlzenLimJiaTzen_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_03_CarlzenLimJiaTzen_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_03_CarlzenLim_Sticky_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_03_Sticky_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_03_LimJiaTzenCarlzen_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_03_LimJiaTzenCarlzen_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_03.jpg","imgFull":"assets/students/STUDENT_03_CarlzenLimJiaTzen_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_03.jpg","imgSketch":"assets/sketches/sketch_03.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_03_CarlzenLim_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_03_CarlzenLim_TextFree_21x9.jpg"},{"id":"04","slug":"guardian-04-ong-yu-chen.html","en":"Ong Yu Chen","zh":"洪语晨","pet":"火冰狗 (Ignis-Frost Pup)","element":"Fire · Crystal Tail","icon":"🐶","realm":"frost","habitat":"Glacier-Ember Canyon","virtue":"Love Others","relicEn":"Twin-Balance Bandana","relicZh":"冰火平衡領巾","spell":"print(\"Fire\", \"and\", \"Ice\", \"in harmony!\")","ult":"Aurora Twin-Element Wave","power":"Bridges frozen and overheated tiles during the Valley Crossing.","kaiNoteEn":"Dear Yu Chen, String instantly became best friends with your Ignis-Frost Pup! Your warmth and loyalty brighten every room.","kaiNoteZh":"親愛的語晨，String 馬上就和你的火冰狗成為了最好的朋友！你的溫暖與忠誠照亮了每一個角落。","handDrawn":"Cute fluffy sitting puppy with floppy ears, forehead horn, large faceted crystal, and elemental icons.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Hearth-Crystal Egg","desc":"A cozy amber egg sparkling with tiny warm flames and cool crystal facets."},{"stage":"Stage 1 · Hatchling","name":"Fluffy Spark-Pup","desc":"An adorable floppy-eared puppy with a tiny golden forehead nub and a crystal pebble tail."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Horned Flame-Crystal Pup","desc":"The official San Jie Pet Gallery form: fiery orange-gold puppy with golden unicorn horn, flame collar, and amber crystal tail."},{"stage":"Stage 3 · Grand Guardian","name":"Solar-Frost Hound Guardian","desc":"A noble twin-element guardian hound whose crystalline aurora tail lights safe paths through blizzard and night."}],"imgCardS1":"assets/cards/CARD_04_OngYuChen_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_04_OngYuChen_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_04_OngYuChen_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_04_OngYuChen_IgnisFrostPup_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_04_IgnisFrostPup_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_04_OngYuChen_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_04_OngYuChen_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_04.jpg","imgFull":"assets/students/STUDENT_04_OngYuChen_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_04.jpg","imgSketch":"assets/sketches/sketch_04.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_04_OngYuChen_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_04_OngYuChen_TextFree_21x9.jpg"},{"id":"05","slug":"guardian-05-kua-jun-ming.html","en":"Kua Jun Ming","zh":"葛峻铭","pet":"Javin Jr","element":"Nature · Wizard Hat","icon":"🌿","realm":"verdant","habitat":"Emerald Bamboo Sanctuary","virtue":"Love Earth","relicEn":"Aegis Bamboo-Iron Scroll","relicZh":"竹鐵盾卷軸","spell":"shield_hp = 100\nprint(\"Aegis:\", shield_hp)","ult":"Verdant Bamboo Aegis Dome","power":"Blocks falling Glitch boulders while Kai decodes the Python lock.","kaiNoteEn":"Dear Jun Ming, Javin Jr’s vine-woven wizard hat inspired the whole forest to bloom again! Keep coding and caring for Earth.","kaiNoteZh":"親愛的峻銘，Javin Jr 的藤蔓魔法帽讓整片森林重新綻放！繼續用程式與愛心守護我們的大地吧。","handDrawn":"Pikachu-like creature wearing a pointed wizard hat with a lightning-bolt tail and spark above.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Acorn-Bolt Egg","desc":"A mossy emerald egg wrapped in sprouting vines and crackling green sparks."},{"stage":"Stage 1 · Hatchling","name":"Sprout-Cheek Apprentice","desc":"A playful forest pika peeking out from beneath an oversized leaf wizard cap."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Forest Mage Javin Jr","desc":"The official San Jie Pet Gallery form: olive-green forest mage with berry-vine hat, crystal wand, and leafy lightning circle."},{"stage":"Stage 3 · Grand Guardian","name":"Grand Verdant Archmage","desc":"Cloaked in living blossoms with a floating leaf-lightning grimoire that turns barren stone into singing meadows."}],"imgCardS1":"assets/cards/CARD_05_KuaJunMing_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_05_KuaJunMing_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_05_KuaJunMing_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_05_KuaJunMing_JavinJr_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_05_JavinJr_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_05_KuaJunMing_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_05_KuaJunMing_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_05.jpg","imgFull":"assets/students/STUDENT_05_KuaJunMing_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_05.jpg","imgSketch":"assets/sketches/sketch_05.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_05_KuaJunMing_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_05_KuaJunMing_TextFree_21x9.jpg"},{"id":"06","slug":"guardian-06-ooi-yu-bhor.html","en":"Ooi Yu Bhor","zh":"黄煜博","pet":"DOYB","element":"Fire · Wizard Hat","icon":"🐲","realm":"celestial","habitat":"Celestial Hilltop Observatory","virtue":"Love Self","relicEn":"Star-Chrono Pocket Compass","relicZh":"星時懷錶羅盤","spell":"steps = 12 * 3 + 6\nprint(\"Path:\", steps)","ult":"Celestial Astrolabe Blaze","power":"Maps hidden shortcuts through the Labyrinth of Forgotten Sketches.","kaiNoteEn":"Dear Yu Bhor, DOYB’s confident wink reminded everyone in Pythonia to stay curious and joyful even when puzzles get tricky!","kaiNoteZh":"親愛的煜博，DOYB 自信的眨眼提醒了派森尼亞的每個人：即使難題再棘手，也要保持好奇與快樂！","handDrawn":"Cute standing winged dragon wearing a pointed wizard hat with a large flame on its curved tail.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Star-Hat Ember Egg","desc":"A ruby-gold egg dusted with tiny glowing wizard stars."},{"stage":"Stage 1 · Hatchling","name":"Winking Ember-Wyrm","desc":"A cheerful tiny winged dragon whose starry wizard hat always tilts slightly over one eye."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Wizard-Hat Flame-Plume DOYB","desc":"The official San Jie Pet Gallery form: winking red-gold dragon in a patched starry wizard hat with a swirling rune-fire tail."},{"stage":"Stage 3 · Grand Guardian","name":"Astral Grimoire Phoenix-Drake","desc":"Adorned in a celestial star-mantle hat, sweeping golden rune-phoenix tail flames that weave wisdom across the sky."}],"imgCardS1":"assets/cards/CARD_06_OoiYuBhor_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_06_OoiYuBhor_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_06_OoiYuBhor_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_06_OoiYuBhor_DOYB_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_06_DOYB_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_06_OoiYuBhor_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_06_OoiYuBhor_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_06.jpg","imgFull":"assets/students/STUDENT_06_OoiYuBhor_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_06.jpg","imgSketch":"assets/sketches/sketch_06.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_06_OoiYuBhor_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_06_OoiYuBhor_TextFree_21x9.jpg"},{"id":"07","slug":"guardian-07-boey-yi-ren.html","en":"Boey Yi Ren","zh":"梅译仁","pet":"Poppy","element":"Fire · Crystal Tail","icon":"🦊","realm":"verdant","habitat":"Cherry Blossom Sanctuary","virtue":"Love Others","relicEn":"Dewdrop Petal Teacup","relicZh":"露珠花瓣茶杯","spell":"cups = 17 + 1\nprint(\"Nectar:\", cups)","ult":"Seraphic Blossom Starfall","power":"Brews plant-based floral nectar to revive tired pets and students.","kaiNoteEn":"Dear Yi Ren, Poppy’s eight-pointed star crystal lit up the darkest corner of the valley like a beacon of kindness!","kaiNoteZh":"親愛的譯仁，Poppy 尾巴上的八角星水晶就像善良的燈塔，照亮了山谷最陰暗的角落！","handDrawn":"Clean Sylveon-inspired fox with ribbon-bow feelers and large bat/dragon-like wings behind it.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Ribbon-Spark Egg","desc":"A glowing coral-gold egg tied with shimmering starlight ribbons."},{"stage":"Stage 1 · Hatchling","name":"Ember-Bow Kit","desc":"A nimble little fox cub fluttering tiny spark-wings and chasing floating ribbons."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Flame-Wing Star-Crystal Poppy","desc":"The official San Jie Pet Gallery form: orange-cream fox with pink-gold bows, flame wings, and an 8-point star crystal tail."},{"stage":"Stage 3 · Grand Guardian","name":"Seraphic Starfire Kitsune","desc":"Dual aurora-flame wings and a radiant prism star-tail that guides lost friends safely home through the fog."}],"imgCardS1":"assets/cards/CARD_07_BoeyYiRen_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_07_BoeyYiRen_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_07_BoeyYiRen_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_07_BoeyYiRen_Poppy_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_07_Poppy_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_07_BoeyYiRen_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_07_BoeyYiRen_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_07.jpg","imgFull":"assets/students/STUDENT_07_BoeyYiRen_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_07.jpg","imgSketch":"assets/sketches/sketch_07.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_07_BoeyYiRen_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_07_BoeyYiRen_TextFree_21x9.jpg"},{"id":"08","slug":"guardian-08-lee-khang-kok.html","en":"Lee Khang Kok","zh":"李强国","pet":"Bro","element":"Fire · Wings","icon":"🐉","realm":"forge","habitat":"Golden Cloud Sky-Cliffs","virtue":"Love Others","relicEn":"Iron-Heart Knapsack & Rope","relicZh":"鐵心行囊與攀繩","spell":"rope = 40 // 2\nprint(\"Rope meters:\", rope)","ult":"Celestial Vanguard Gale","power":"Pulls teammates safely up the Ink-Cliff during Act 2 rescue.","kaiNoteEn":"Dear Khang Kok, Bro soared higher than anyone to lift the lanterns above the mist: what a loyal brother-in-arms!","kaiNoteZh":"親愛的強國，Bro 飛得比誰都高，把希望的燈籠送到雲霧之上: : 真是值得信賴的好夥伴！","handDrawn":"Long serpentine Eastern dragon with whiskers, horns, four clawed legs, and small wings.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Cloud-Whisker Egg","desc":"A crimson-and-gold cloud-carved egg radiating gentle sunrise warmth."},{"stage":"Stage 1 · Hatchling","name":"Little Cloud-Loong","desc":"A cheerful ribbon-sized Eastern dragon zooming around classmates on tiny flame puffs."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Crimson Winged Eastern Dragon Bro","desc":"The official San Jie Pet Gallery form: crimson-gold serpentine dragon with antlers, whiskers, and blazing fire-feathered wings."},{"stage":"Stage 3 · Grand Guardian","name":"Celestial Dawn-Winged Sovereign Loong","desc":"A grand golden-maned sky dragon whose phoenix-feather wings carry hope and lanterns across every mountain peak."}],"imgCardS1":"assets/cards/CARD_08_LeeKhangKok_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_08_LeeKhangKok_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_08_LeeKhangKok_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_08_LeeKhangKok_Bro_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_08_Bro_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_08_LeeKhangKok_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_08_LeeKhangKok_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_08.jpg","imgFull":"assets/students/STUDENT_08_LeeKhangKok_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_08.jpg","imgSketch":"assets/sketches/sketch_08.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_08_LeeKhangKok_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_08_LeeKhangKok_TextFree_21x9.jpg"},{"id":"09","slug":"guardian-09-gisele-khoo.html","en":"Gisele Khoo Kai Yin","zh":"邱恺音","pet":"Berrie (Berry)","element":"Fairy · Fruit Salad","icon":"🍓","realm":"verdant","habitat":"Star-Berry Fairy Orchard","virtue":"Love Others","relicEn":"Star-Berry Picnic Basket","relicZh":"星莓野餐籃","spell":"print(\"Sharing Star-Berries with all 17!\")","ult":"Cornucopia Star-Berry Nova","power":"Shares plant-based Star-Berries that recharge every Guardian's spirit.","kaiNoteEn":"Dear Gisele, Berrie’s fresh fruit salad restored everyone’s energy after our big adventure! Sharing kindness tastes the sweetest.","kaiNoteZh":"親愛的愷音，Berrie 的新鮮水果沙拉讓大家在大冒險後充滿元氣！分享善良的滋味永遠最甜美。","handDrawn":"Cute Sylveon-like fox with large ears, ear & neck ribbon bows, and favorite snack: fruit salad.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Berry-Blossom Egg","desc":"A pastel peach egg wrapped in a pink silk ribbon bow nestled among sweet berries."},{"stage":"Stage 1 · Hatchling","name":"Ribbon-Berry Kit","desc":"A sweet pastel fox cub with oversized ears, a pink bow, and a tiny strawberry charm."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Fairy-Winged Berrie","desc":"The official San Jie Pet Gallery banner star: pastel peach fox with fairy wings, crescent-star bows, and a bowl of fresh fruit salad."},{"stage":"Stage 3 · Grand Guardian","name":"Starlight Orchard Sylph Berrie","desc":"Luminous crystal-dew wings and a floating crescent crown that shares endless plant-based fruit harvests with every creature."}],"imgCardS1":"assets/cards/CARD_09_GiseleKhooKaiYin_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_09_GiseleKhooKaiYin_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_09_GiseleKhooKaiYin_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_09_GiseleKhoo_Berrie_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_09_Berrie_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_09_GiseleKhooKaiYin_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_09_GiseleKhooKaiYin_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_09.jpg","imgFull":"assets/students/STUDENT_09_GiseleKhooKaiYin_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_09.jpg","imgSketch":"assets/sketches/sketch_09.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_09_GiseleKhoo_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_09_GiseleKhoo_TextFree_21x9.jpg"},{"id":"10","slug":"guardian-10-tan-eg-siu.html","en":"Tan Eg Siu","zh":"陈奕修","pet":"蛋 (Dan / Volt-Drake)","element":"Electricity · Dragon Wings","icon":"👑","realm":"frost","habitat":"Thunder-Cliff Lighthouse","virtue":"Love Self","relicEn":"Cracked-Shell Dynamo Core","relicZh":"蛋殼電能核","spell":"print(\"Beacon Charge:\", 50 * 2)","ult":"Sovereign Thunder Beacon","power":"Powers up the ancient Pythonia Lighthouse Beacon in Act 3.","kaiNoteEn":"Dear Eg Siu, combining Electricity and Dragon was genius! Your crowned Volt-Drake sparked courage in the whole team.","kaiNoteZh":"親愛的奕修，把閃電與巨龍結合真是天才點子！戴著皇冠的「蛋」為全隊點燃了滿滿的勇氣。","handDrawn":"Pikachu-like creature with small wings and lightning-bolt tail, handwritten 'Electricity & dragon'.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Crown-Spark Egg","desc":"A bright golden egg topped with a tiny shimmering star-crest."},{"stage":"Stage 1 · Hatchling","name":"Crackling Egg-Drake","desc":"A cheerful golden hatchling proudly wearing a little eggshell crown and flapping tiny bat wings."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Crowned Electric Dragon-Mouse","desc":"The official San Jie Pet Gallery form: golden pika-dragon wearing a jeweled star crown with bat wings and crackling lightning."},{"stage":"Stage 3 · Grand Guardian","name":"Thunder-Crown Sky Sovereign","desc":"Radiant storm-gold wings and a floating star-halo crown that powers Pythonia’s clean sky-lanterns."}],"imgCardS1":"assets/cards/CARD_10_TanEgSiu_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_10_TanEgSiu_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_10_TanEgSiu_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_10_TanEgSiu_VoltDrake_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_10_VoltDrake_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_10_TanEgSiu_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_10_TanEgSiu_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_10.jpg","imgFull":"assets/students/STUDENT_10_TanEgSiu_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_10.jpg","imgSketch":"assets/sketches/sketch_10.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_10_TanEgSiu_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_10_TanEgSiu_TextFree_21x9.jpg"},{"id":"11","slug":"guardian-11-ooi-kai-xiang.html","en":"Ooi Kai Xiang","zh":"黃楷翔","pet":"OKX","element":"Fire · Top Hat","icon":"🎩","realm":"celestial","habitat":"Floating Rune Library","virtue":"Love Self","relicEn":"Cipher Rune Cube","relicZh":"密碼符文方塊","spell":"print(\"cipher\".upper())","ult":"Grand Alchemist-Scholar Wave","power":"Decodes ancient scrambled Python scrolls in the Floating Library.","kaiNoteEn":"Dear Kai Xiang, OKX’s sharp eyes and clever spectacles spotted the hidden clue in the fog! Wisdom and politeness make a true scholar.","kaiNoteZh":"親愛的楷翔，OKX 戴上小眼鏡後一眼就發現了迷霧裡的隱藏線索！智慧與禮貌造就了真正的學者。","handDrawn":"Winged dragon wearing a tall top hat with a small flame on its tail tip, glancing backward.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Top-Hat Ember Egg","desc":"A dignified copper-gold egg tipped with a tiny glowing flame feather."},{"stage":"Stage 1 · Hatchling","name":"Scholar-Spark Hatchling","desc":"A curious tiny dragon peering over oversized round spectacles while reading spellbooks."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Top-Hat Scholar Dragon OKX","desc":"The official San Jie Pet Gallery form: orange-red winged dragon in a buckled top hat with flaming feather and tiny spectacles."},{"stage":"Stage 3 · Grand Guardian","name":"Grand Alchemist-Scholar Dragon","desc":"A wise velvet-cloaked dragon with floating lantern quills who decodes ancient Python scrolls in seconds."}],"imgCardS1":"assets/cards/CARD_11_OoiKaiXiang_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_11_OoiKaiXiang_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_11_OoiKaiXiang_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_11_OoiKaiXiang_OKX_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_11_OKX_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_11_OoiKaiXiang_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_11_OoiKaiXiang_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_11.jpg","imgFull":"assets/students/STUDENT_11_OoiKaiXiang_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_11.jpg","imgSketch":"assets/sketches/sketch_11.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_11_OoiKaiXiang_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_11_OoiKaiXiang_TextFree_21x9.jpg"},{"id":"12","slug":"guardian-12-chong-jing-cheng.html","en":"Chong Jing Cheng","zh":"张敬诚","pet":"虛假元卡丘 (Mimik-Spark)","element":"Nature · Crystal Tail","icon":"💎","realm":"forge","habitat":"Twilight Atelier Courtyard","virtue":"Love Self","relicEn":"Stitch-Light Sketchbook","relicZh":"縫光素描本","spell":"print(\"Sketch\" + \"Bridge\")","ult":"Atelier Stitch-Light Prism","power":"Sketches glowing stepping-stones across broken glitch chasms.","kaiNoteEn":"Dear Jing Cheng, your 虛假元卡丘 showed everyone that being wonderfully different is a superpower, never something to hide!","kaiNoteZh":"親愛的敬誠，你的「虛假元卡丘」讓大家明白：與眾不同本身就是最棒的超能力，永遠值得為自己驕傲！","handDrawn":"Clean black-ink Mimikyu-like plush creature with jagged hem, droopy ears, button eyes, crystal, lightning & leaf.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Stitched-Rune Egg","desc":"A cozy patchwork-stitched egg humming with amethyst crystals and golden sparks."},{"stage":"Stage 1 · Hatchling","name":"Patchwork Spark-Plush","desc":"A shy, lovable stitched plushie with cute X-button eyes carrying a glowing crystal charm."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Crystal-Tail Stitched Plush","desc":"The official San Jie Pet Gallery form: charcoal plushie with X-button eyes, blue-purple crystal tail, water droplets, and lightning aura."},{"stage":"Stage 3 · Grand Guardian","name":"Phantom Prism-Weaver Guardian","desc":"Cloaked in radiant amethyst runes and a crystalline storm-ribbon tail, proving even the shyest heart shines brightest."}],"imgCardS1":"assets/cards/CARD_12_ChongJingCheng_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_12_ChongJingCheng_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_12_ChongJingCheng_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_12_ChongJingCheng_MimikSpark_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_12_MimikSpark_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_12_ChongJingCheng_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_12_ChongJingCheng_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_12.jpg","imgFull":"assets/students/STUDENT_12_ChongJingCheng_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_12.jpg","imgSketch":"assets/sketches/sketch_12.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_12_ChongJingCheng_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_12_ChongJingCheng_TextFree_21x9.jpg"},{"id":"13","slug":"guardian-13-lee-ming-hui.html","en":"Lee Ming Hui","zh":"李明穗","pet":"Sylvan-Fox (Moss-Fox)","element":"Nature · Crystal Tail","icon":"🌱","realm":"verdant","habitat":"Whispering Emerald Orchard","virtue":"Love Earth","relicEn":"Emerald Root Seed-Satchel","relicZh":"翡翠根種囊","spell":"seeds = 17\nprint(\"Blooming:\", seeds)","ult":"Elder-Grove Verdant Bloom","power":"Regrows the withered Whispering Orchard in a single leap.","kaiNoteEn":"Dear Ming Hui, your Emerald-Root Fox listened quietly to the forest roots and helped every flower wake up again!","kaiNoteZh":"親愛的明穗，你的翡翠根晶狐靜靜傾聽森林的根脈，喚醒了山谷裡沉睡的每一朵花！","handDrawn":"Cute sitting Eevee-like fox creature with large ears, fluffy neck ruff, and floating diamond sparkles.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Moss-Gem Egg","desc":"A velvety forest-brown egg cradled by soft green moss and an emerald crystal sprout."},{"stage":"Stage 1 · Hatchling","name":"Dewdrop Fox-Cub","desc":"A fluffy little fox cub with big curious ears and a tiny green leaf perched on its ruff."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Emerald-Root Crystal Fox","desc":"The official San Jie Pet Gallery form: reddish-brown fox with cream ruff, leafy vines, and root-wrapped emerald crystal tail."},{"stage":"Stage 3 · Grand Guardian","name":"Elder Grove Sanctuary Fox","desc":"A serene woodland guardian with a blooming botanical mane whose emerald heart-crystal heals wounded trees."}],"imgCardS1":"assets/cards/CARD_13_LeeMingHui_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_13_LeeMingHui_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_13_LeeMingHui_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_13_LeeMingHui_SylvanFox_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_13_SylvanFox_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_13_LeeMingHui_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_13_LeeMingHui_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_13.jpg","imgFull":"assets/students/STUDENT_13_LeeMingHui_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_13.jpg","imgSketch":"assets/sketches/sketch_13.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_13_LeeMingHui_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_13_LeeMingHui_TextFree_21x9.jpg"},{"id":"14","slug":"guardian-14-lee-qiu-rong.html","en":"Lee Qiu Rong","zh":"李秋容","pet":"Miku","element":"Nature · Crystal Tail · Fox","icon":"🌙","realm":"celestial","habitat":"Moonlit Willow Silver Lake","virtue":"Love Self","relicEn":"Moon-Ribbon Chime Bow","relicZh":"月緞風鈴結","spell":"print(\"chime_\" + str(14))","ult":"Moonlit Silver Chime","power":"Rings soothing silver chimes that calm frightened forest creatures.","kaiNoteEn":"Dear Qiu Rong, Miku’s moonlit ribbons calmed the wild winds and brought gentle harmony to the whole valley!","kaiNoteZh":"親愛的秋容，Miku 的月光絲帶安撫了狂風，為整座山谷帶來了溫柔而寧靜的和諧！","handDrawn":"Graceful Sylveon-like fox with flowing ribbons under a crescent moon and sparkling stars.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Mint-Moon Egg","desc":"A cool cream-and-mint egg glowing gently beneath a painted crescent moon."},{"stage":"Stage 1 · Hatchling","name":"Moon-Ribbon Kit","desc":"A dainty mint-and-cream fox kit twirling glowing ribbons under the evening stars."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Moonlit Mint-Crystal Miku","desc":"The official San Jie Pet Gallery form: cream-mint fox with mint bows, translucent ribbons, and shimmering emerald crystal tail."},{"stage":"Stage 3 · Grand Guardian","name":"Lunar Blossom Sovereign Miku","desc":"Floating twin crescent-moon halos and aurora mint ribbons that weave peaceful night breezes over Pythonia."}],"imgCardS1":"assets/cards/CARD_14_LeeQiuRong_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_14_LeeQiuRong_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_14_LeeQiuRong_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_14_LeeQiuRong_Miku_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_14_Miku_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_14_LeeQiuRong_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_14_LeeQiuRong_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_14.jpg","imgFull":"assets/students/STUDENT_14_LeeQiuRong_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_14.jpg","imgSketch":"assets/sketches/sketch_14.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_14_LeeQiuRong_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_14_LeeQiuRong_TextFree_21x9.jpg"},{"id":"15","slug":"guardian-15-cheah-hao-fung.html","en":"Cheah Hao Fung","zh":"谢昊峰","pet":"Emerald-X Mecha","element":"Cosmic · Green Flame Mecha","icon":"🤖","realm":"verdant","habitat":"Briar-Root Forest Canyon","virtue":"Love Earth","relicEn":"Eco-Rune Greatsword","relicZh":"生態符文巨劍","spell":"eco = \"MAX\"\nprint(\"Eco Shield:\", eco)","ult":"Eco-Rune Emerald Pulse","power":"Clears thorny glitch brambles while keeping every sapling safe.","kaiNoteEn":"Dear Hao Fung, your Emerald-X Mecha used its mighty energy wings to lift fallen saplings and protect everyone: true heroic engineering!","kaiNoteZh":"親愛的昊峰，你的翡翠 X 機甲用強大的能量之翼扶起倒下的樹苗並守護大家: : 這就是真正的英雄工程師精神！","handDrawn":"Colored-pencil armored mecha with red X-visor, red wing/cape on the left, green lightning on the right, labeled 'green'.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Chrono-Gear Egg","desc":"A metallic-grey and crimson core egg etched with glowing emerald-green runes."},{"stage":"Stage 1 · Hatchling","name":"Mini X-Bot Sprout","desc":"A super-cute boxy chibi robot with a glowing red X-visor, mini red cape, and a sprouting green leaf antenna."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Emerald-Flame Winged Mecha","desc":"The official San Jie Pet Gallery form: armored chibi mecha with red X-visor, energy wings, green-rune greatsword, and emerald flames."},{"stage":"Stage 3 · Grand Guardian","name":"Aegis Eco-Titan Prime","desc":"Sweeping crimson-and-emerald crystal wings and a solar-restoration resonance aura that lifts fallen trees and shields every friend."}],"imgCardS1":"assets/cards/CARD_15_CheahHaoFung_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_15_CheahHaoFung_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_15_CheahHaoFung_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_15_CheahHaoFung_EmeraldXMecha_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_15_EmeraldXMecha_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_15_CheahHaoFung_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_15_CheahHaoFung_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_15.jpg","imgFull":"assets/students/STUDENT_15_CheahHaoFung_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_15.jpg","imgSketch":"assets/sketches/sketch_15.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_15_CheahHaoFung_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_15_CheahHaoFung_TextFree_21x9.jpg"},{"id":"16","slug":"guardian-16-chan-shi-ye.html","en":"Chan Shi Ye","zh":"陈施晔","pet":"Star-Yarn Caticorn","element":"Cosmic · Dream · Unicorn Horn","icon":"🦄","realm":"celestial","habitat":"Twilight Sky Chasm","virtue":"Love Others","relicEn":"Rainbow Nebula Yarn Ball","relicZh":"彩虹星雲毛線球","spell":"print(\"star_bridge\".upper())","ult":"Nebula Rainbow Weave","power":"Weaves luminous rainbow bridges across the Twilight Sky Chasm.","kaiNoteEn":"Dear Shi Ye, your Star-Yarn Caticorn spun a rainbow thread that connected all sixteen friends together: never lose your gentle wonder!","kaiNoteZh":"親愛的施曄，你的星紗獨角貓織出一條彩虹絲線，把十六位好朋友緊緊相連: : 永遠保持這份溫柔的想像力吧！","handDrawn":"Cute wide-eyed kitten with a striped unicorn horn on its forehead, perched on a ball of yarn with whiskers.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Pastel-Yarn Egg","desc":"A cozy egg wrapped in soft pastel rainbow yarn topped with a twinkling star charm."},{"stage":"Stage 1 · Hatchling","name":"Teardrop Yarn-Kitten","desc":"A tender wide-eyed pastel kitten with a tiny striped horn nub hugging its favorite yarn ball."},{"stage":"Stage 2 · Mid-Evolution (Site Anchor)","name":"Rainbow-Horn Yarn Caticorn","desc":"The official San Jie Pet Gallery form: pastel caticorn with rainbow unicorn horn, starry eyes, and rainbow yarn ball."},{"stage":"Stage 3 · Grand Guardian","name":"Nebula Loom Celestial Caticorn","desc":"A crystalline rainbow unicorn horn and a flowing comet-ribbon tail woven with glowing constellations that stitch broken dreams back together."}],"imgCardS1":"assets/cards/CARD_16_ChanShiYe_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_16_ChanShiYe_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_16_ChanShiYe_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_16_ChanShiYe_StarYarnCaticorn_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_16_StarYarnCaticorn_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_16_ChanShiYe_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_16_ChanShiYe_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_16.jpg","imgFull":"assets/students/STUDENT_16_ChanShiYe_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_16.jpg","imgSketch":"assets/sketches/sketch_16.jpg","imgBannerPersonalised":"assets/banners/personalised/BANNER_16_ChanShiYe_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_16_ChanShiYe_TextFree_21x9.jpg"},{"id":"17","slug":"guardian-17-uvincc-long.html","en":"Uvincc Long Chieh Eik","zh":"龙学议","pet":"曜風天犬 (Solar-Breeze Sky-Pup)","element":"Wind · Sky · Star Compass","icon":"🐕","realm":"frost","habitat":"Golden Cumulus Sky-Ridge","virtue":"Love Earth","relicEn":"Solar-Wind Star Compass","relicZh":"曜風星羅盤","spell":"print(\"Solar Wind, guide us home!\")","ult":"Solar-Wind Horizon Gale","power":"Guides all 17 Guardians back together above the clouds.","kaiNoteEn":"Dear Uvincc, your Solar-Breeze Sky-Pup guided our entire class through the clouds with a bright heart and steady compass!","kaiNoteZh":"親愛的學議，你的曜風天犬帶著閃耀的星羅盤，溫柔地引領全班穿越雲霧，永遠指引正確的方向！","handDrawn":"Custom original San Jie Class familiar created specially for Uvincc Long Chieh Eik.","stages":[{"stage":"Stage 0 · Spirit Egg","name":"Cloud-Compass Egg","desc":"A sky-blue and warm golden egg patterned with swirling white wind clouds and a golden star compass emblem."},{"stage":"Stage 1 · Hatchling","name":"Breeze-Tuft Pup","desc":"An adorable golden-and-sky-blue fluffy baby puppy with cloud-tuft ears and a little sky-blue scarf."},{"stage":"Stage 2 · Mid-Evolution","name":"Solar-Breeze Sky-Pup","desc":"A cheerful winged-ear sky puppy wearing a gleaming star-compass collar with swirling turquoise wind ribbons."},{"stage":"Stage 3 · Grand Guardian","name":"Solar-Breeze Celestial Hound","desc":"Sweeping white-and-gold feathered wind wings and a glowing star-compass chest crest that guides every lost friend home."}],"imgCardS1":"assets/cards/CARD_17_UvinccLongChiehEik_S1_Baby_3x4.jpg","imgCardS2":"assets/cards/CARD_17_UvinccLongChiehEik_S2_Site_3x4.jpg","imgCardS3":"assets/cards/CARD_17_UvinccLongChiehEik_S3_Grand_3x4.jpg","imgProfileBg":"assets/profile_backdrops/BG_17_UvinccLong_SolarBreezeSkyPup_Action_16x9.jpg","imgUltimateBg":"assets/ultimate_backdrops/ULT_17_SolarBreezeSkyPup_16x9.jpg","imgPosterA":"assets/posters/series_a/SERIES_A_17_UvinccLongChiehEik_Editorial_A4.jpg","imgPosterB":"assets/posters/series_b/SERIES_B_17_UvinccLongChiehEik_Cinema_A4.jpg","imgAvatar":"assets/students/avatars/student_17.jpg","imgFull":"assets/students/STUDENT_17_UvinccLongChiehEik_Turnaround.jpg","imgPetEvo":"assets/pet_evo/pet_evo_17.jpg","imgSketch":"","imgBannerPersonalised":"assets/banners/personalised/BANNER_17_UvinccLong_Personalised_21x9.jpg","imgBannerTextFree":"assets/banners/textfree/BANNER_17_UvinccLong_TextFree_21x9.jpg"}],"aphorisms":[{"zh":"不要小看自己，因為人有無限的可能。","en":"Never doubt the vastness within you; the human spirit is an ocean of infinite shores."},{"zh":"有心就有福，有願就有力。","en":"A mindful heart invites profound blessings; a pure vow awakens boundless strength."},{"zh":"真正的愛心，是照顧好自己的這顆心。","en":"The most profound act of love begins with tending gently to your own heart."},{"zh":"信心、毅力、勇氣三者具備，則天下沒有做不成的事。","en":"Anchor yourself in faith, walk with endurance, and breathe in courage: no mountain is too high."},{"zh":"水滴雖微，漸盈大氣。","en":"A single drop of water whispers of the ocean; gather enough, and they will fill the deepest chalice."},{"zh":"願要大，志要堅，氣要柔，心要細。","en":"Let your vision be vast and your resolve unyielding, yet keep your spirit gentle as a breeze."}],"spellPresets":["print(\"San Jie Guardians, stay together!\")","print(\"Hero Kai\" + \" + 17 Guardians\")","print(\"kindness\".upper())","stars = 17\nprint(\"Shining Stars:\", stars)","charge = 50 * 2\nprint(\"Beacon Power:\", charge)"]}</script>
+
+  <script>
+    (function () {
+      const state = {
+        world: null,
+        lessons: [],
+        activeNum: null,
+        wideMode: false,
+        lastSavedNum: null
+      };
+
+      try {
+        const saved = localStorage.getItem("sanjie_manga_last_ep");
+        if (saved !== null && saved !== "") state.lastSavedNum = Number(saved);
+      } catch (_) {}
+
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function updateProgressBar() {
+        const bar = document.getElementById("reading-progress");
+        if (!bar) return;
+        const maxY = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        const pct = state.activeNum === null ? 0 : Math.min(100, Math.max(0, (window.scrollY / maxY) * 100));
+        bar.style.width = pct.toFixed(1) + "%";
+      }
+
+      function renderShelf() {
+        const container = document.getElementById("shelf-arcs-container");
+        if (!container || !state.world) return;
+        container.innerHTML = state.world.chapters.map(arc => `
+          <div class="arc-section">
+            <div>
+              <div class="font-code" style="font-size:0.72rem;color:#ffd285;font-weight:700;">${arc.focus}</div>
+              <h2 class="font-display" style="margin:4px 0 0;font-size:1.65rem;color:#fbf7ef;">${arc.title}</h2>
+            </div>
+            <div class="arc-grid">
+              ${(arc.lessons || []).map(ep => `
+                <article class="ch-card">
+                  <div class="ch-cover" data-open-ep="${ep.num}">
+                    <img src="${ep.cover}" alt="${ep.ep}: ${ep.title}" loading="lazy" />
+                  </div>
+                  <div class="ch-body">
+                    <div class="ch-meta-row">
+                      <span class="ch-badge">${ep.ep} · ${ep.status}</span>
+                      <span class="font-code" style="font-size:0.68rem;color:#ffd285;">${ep.pages} pages</span>
+                    </div>
+                    <h3 class="font-display" style="margin:0;font-size:1.18rem;line-height:1.2;color:#fbf7ef;">${ep.title}</h3>
+                    <p style="margin:0;font-size:0.76rem;line-height:1.45;color:#c0d3c8;">${ep.subtitle || ""}</p>
+                    <div style="font-size:0.74rem;color:#79d8e6;">Spell: ${ep.spell}</div>
+                    <div style="font-size:0.72rem;color:#8cf0bd;">${ep.cast}</div>
+                    <div style="margin-top:auto;padding-top:6px;">
+                      <button type="button" data-open-ep="${ep.num}" class="kc-btn-gold" style="width:100%;">📖 Read ${ep.ep}</button>
+                    </div>
+                  </div>
+                </article>`).join("")}
+            </div>
+          </div>`).join("");
+      }
+
+      function syncControls() {
+        const idx = state.lessons.findIndex(x => x.num === state.activeNum);
+        const sel = document.getElementById("chapter-select");
+        if (sel) sel.value = state.activeNum !== null ? pad2(state.activeNum) : "";
+
+        const hasPrev = idx > 0;
+        const hasNext = idx >= 0 && idx < state.lessons.length - 1;
+        ["prev-ch-btn", "foot-prev-btn"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.disabled = !hasPrev;
+        });
+        ["next-ch-btn", "foot-next-btn"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.disabled = !hasNext;
+        });
+      }
+
+      function showShelf() {
+        state.activeNum = null;
+        document.getElementById("manga-shelf-view").classList.remove("hidden");
+        document.getElementById("manga-reader-view").classList.add("hidden");
+        syncControls();
+        updateProgressBar();
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("ep");
+          history.replaceState(null, "", url.pathname + url.search);
+        } catch (_) {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openChapter(num) {
+        const ep = state.lessons.find(x => x.num === num) || state.lessons[0];
+        if (!ep) return;
+        state.activeNum = ep.num;
+        state.lastSavedNum = ep.num;
+        try {
+          localStorage.setItem("sanjie_manga_last_ep", String(ep.num));
+        } catch (_) {}
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("ep", pad2(ep.num));
+          history.replaceState(null, "", url.pathname + url.search);
+        } catch (_) {}
+
+        document.getElementById("manga-shelf-view").classList.add("hidden");
+        document.getElementById("manga-reader-view").classList.remove("hidden");
+        document.getElementById("reader-ep-badge").textContent = `${ep.ep} · ${ep.status}`;
+        document.getElementById("reader-page-info").textContent = `${ep.pages} VERTICAL STRIP PAGES`;
+        document.getElementById("reader-title").textContent = ep.title;
+        document.getElementById("reader-subtitle").textContent = ep.subtitle || "";
+        document.getElementById("reader-spell").textContent = ep.spell;
+        document.getElementById("reader-cast").textContent = ep.cast;
+
+        const strip = document.getElementById("webtoon-pages");
+        const imgs = [];
+        for (let i = 1; i <= ep.pages; i++) {
+          const pStr = pad2(i);
+          const loading = i <= 2 ? "eager" : "lazy";
+          imgs.push(
+            `<img src="assets/manga/${ep.slug}/page_${pStr}.webp" alt="${ep.ep} Page ${i} of ${ep.pages}" loading="${loading}" />`
+          );
+        }
+        strip.innerHTML = imgs.join("");
+
+        const resumeBtn = document.getElementById("resume-last-btn");
+        if (resumeBtn) {
+          resumeBtn.textContent = `↻ Resume ${ep.ep}`;
+          resumeBtn.classList.remove("hidden");
+        }
+
+        syncControls();
+        window.scrollTo({ top: 0, behavior: "instant" });
+        updateProgressBar();
+      }
+
+      function hydrate(world) {
+        state.world = world;
+        state.lessons = (world.chapters || []).flatMap(c => c.lessons || []);
+        const sel = document.getElementById("chapter-select");
+        sel.innerHTML = `<option value="">📚 Choose Chapter (EP 00 – EP 12)...</option>` +
+          state.lessons.map(ep => `<option value="${pad2(ep.num)}">${ep.ep} · ${ep.title} (${ep.pages}p)</option>`).join("");
+
+        renderShelf();
+
+        const resumeBtn = document.getElementById("resume-last-btn");
+        if (state.lastSavedNum !== null && state.lessons.some(x => x.num === state.lastSavedNum)) {
+          const lastEp = state.lessons.find(x => x.num === state.lastSavedNum);
+          resumeBtn.textContent = `↻ Resume ${lastEp.ep}`;
+          resumeBtn.classList.remove("hidden");
+        }
+
+        let epParam = null;
+        try {
+          epParam = new URLSearchParams(window.location.search).get("ep");
+        } catch (_) {}
+
+        if (epParam !== null && epParam !== "") {
+          const parsed = Number(epParam);
+          if (state.lessons.some(x => x.num === parsed)) {
+            openChapter(parsed);
+            return;
+          }
+        }
+        syncControls();
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("chapter-select").addEventListener("change", (e) => {
+          if (e.target.value === "") showShelf();
+          else openChapter(Number(e.target.value));
+        });
+
+        document.getElementById("toggle-shelf-btn").addEventListener("click", showShelf);
+        document.getElementById("foot-shelf-btn").addEventListener("click", showShelf);
+        document.getElementById("foot-top-btn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        document.getElementById("start-ep00-btn").addEventListener("click", () => openChapter(0));
+        document.getElementById("resume-last-btn").addEventListener("click", () => {
+          openChapter(state.lastSavedNum !== null ? state.lastSavedNum : 0);
+        });
+
+        function stepChapter(delta) {
+          if (state.activeNum === null) {
+            openChapter(0);
+            return;
+          }
+          const idx = state.lessons.findIndex(x => x.num === state.activeNum);
+          const next = state.lessons[idx + delta];
+          if (next) openChapter(next.num);
+        }
+
+        document.getElementById("prev-ch-btn").addEventListener("click", () => stepChapter(-1));
+        document.getElementById("next-ch-btn").addEventListener("click", () => stepChapter(1));
+        document.getElementById("foot-prev-btn").addEventListener("click", () => stepChapter(-1));
+        document.getElementById("foot-next-btn").addEventListener("click", () => stepChapter(1));
+
+        document.getElementById("width-toggle-btn").addEventListener("click", (e) => {
+          state.wideMode = !state.wideMode;
+          document.documentElement.style.setProperty("--reader-width", state.wideMode ? "960px" : "760px");
+          e.currentTarget.textContent = state.wideMode ? "↔ 960px" : "↔ 760px";
+          e.currentTarget.setAttribute("aria-pressed", String(state.wideMode));
+        });
+
+        document.body.addEventListener("click", (e) => {
+          const opener = e.target.closest("[data-open-ep]");
+          if (opener) openChapter(Number(opener.dataset.openEp));
+        });
+
+        window.addEventListener("scroll", updateProgressBar, { passive: true });
+        window.addEventListener("resize", updateProgressBar);
+
+        let fallbackData = {};
+        try { fallbackData = JSON.parse(document.getElementById("kc-curriculum-fallback").textContent || "{}"); } catch (_) {}
+        fetch("data/world.json")
+          .then(r => (r.ok ? r.json() : Promise.reject(new Error("fetch failed"))))
+          .then(hydrate)
+          .catch(() => hydrate(fallbackData));
+      });
+    })();
+  </script>
+</body>
+</html>

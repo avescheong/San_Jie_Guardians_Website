@@ -147,121 +147,199 @@
   "chapters": [
     {
       "id": "ep-arc-1",
-      "focus": "ACT I–III · LIVE EPISODES (EP 00 – EP 06)",
-      "title": "Published Kindness & Python Foundations",
-      "summary": "Read the live story chapters pairing San Jie Guardians with foundational Python spells.",
+      "focus": "ACT I · AWAKENING & PYTHON FOUNDATIONS (EP 00 – EP 06)",
+      "title": "Kindness & Python Foundations (CH 00 – CH 06)",
+      "summary": "Read the complete vertical Webtoon chapters pairing San Jie Guardians with foundational Python spells.",
       "lessons": [
         {
           "num": 0,
           "ep": "EP 00",
-          "title": "Prologue: The Night Before Holiday",
+          "slug": "ch00",
+          "pages": 20,
+          "title": "Prologue: The 17 Summoning Scrolls",
+          "subtitle": "Complete 38-Panel Director's Cut · With Inline Python Spellbook Trays",
           "spell": "Story Awakening",
           "cast": "All 17 Guardians",
-          "status": "LIVE"
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch00.webp",
+          "readerUrl": "manga.html?ep=00",
+          "pdfLocal": "assets/manga/pdfs/CH00PrologueWebtoonv5Full38EN.pdf"
         },
         {
           "num": 1,
           "ep": "EP 01",
-          "title": "Static Storm on Alpine Peak",
+          "slug": "ch01",
+          "pages": 22,
+          "title": "Frost-Peak Signals & The First Squad",
+          "subtitle": "Complete 44-Panel Director's Cut · With Inline Python Spellbook Trays",
           "spell": "print()",
           "cast": "#01 Ng Shuang, #17 Uvincc",
-          "status": "LIVE"
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch01.webp",
+          "readerUrl": "manga.html?ep=01",
+          "pdfLocal": "assets/manga/pdfs/CH01FrostPeakSignalsWebtoonv5EN.pdf"
         },
         {
           "num": 2,
           "ep": "EP 02",
-          "title": "Lanterns of the Twin Canyon",
+          "slug": "ch02",
+          "pages": 14,
+          "title": "Glacier-Ember Canyon & The Broken Bridge",
+          "subtitle": "Complete 26-Panel Director's Cut · With Inline Python Spellbook Trays",
           "spell": "Commas & +",
           "cast": "#04 Yu Chen, #02 Dao Yang",
-          "status": "LIVE"
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch02.webp",
+          "readerUrl": "manga.html?ep=02",
+          "pdfLocal": "assets/manga/pdfs/CH02GlacierEmberWebtoonv5EN.pdf"
         },
         {
           "num": 3,
           "ep": "EP 03",
-          "title": "The Waterfall That Listens",
+          "slug": "ch03",
+          "pages": 14,
+          "title": "The Waterfall Sanctuary",
+          "subtitle": "Four Guardians, Four Relics, and the Infinite Loop Trap",
           "spell": "input()",
           "cast": "#03 Carlzen, #09 Gisele",
-          "status": "LIVE"
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch03.webp",
+          "readerUrl": "manga.html?ep=03",
+          "pdfLocal": "assets/manga/pdfs/CH03WaterfallSanctuaryWebtoonv5EN.pdf"
         },
         {
           "num": 4,
           "ep": "EP 04",
-          "title": "Seeds of the Emerald Vault",
+          "slug": "ch04",
+          "pages": 14,
+          "title": "The Bamboo Lotus Barrier",
+          "subtitle": "Whispering Bamboo Sanctuary · Five Guardians, One Synchronized Shield",
           "spell": "Variables (=)",
           "cast": "#05 Jun Ming, #13 Ming Hui, #15 Hao Fung",
-          "status": "LIVE"
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch04.webp",
+          "readerUrl": "manga.html?ep=04",
+          "pdfLocal": "assets/manga/pdfs/CH04BambooLotusBarrierWebtoonv5EN.pdf"
         },
         {
           "num": 5,
           "ep": "EP 05",
-          "title": "Cipher of the Floating Library",
+          "slug": "ch05",
+          "pages": 14,
+          "title": "The Aurora Spire & Fourfold Awakening",
+          "subtitle": "Four Guardians unite beneath a glitch-locked alpine peak to awaken Stage 2 partners",
           "spell": ".upper() & str()",
           "cast": "#11 Kai Xiang, #14 Qiu Rong, #16 Shi Ye",
-          "status": "LIVE"
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch05.webp",
+          "readerUrl": "manga.html?ep=05",
+          "pdfLocal": "assets/manga/pdfs/CH05AuroraSpireFourfoldAwakeningWebtoonv5EN.pdf"
         },
         {
           "num": 6,
           "ep": "EP 06",
-          "title": "Compass, Teacup & Sky-Cliff",
+          "slug": "ch06",
+          "pages": 14,
+          "title": "The Magma-Glitch Titan & Fourfold Balance",
+          "subtitle": "Four Guardians unite across the frost-and-lava chasm to purify the molten colossus",
           "spell": "Math Operators",
           "cast": "#06 Yu Bhor, #07 Yi Ren, #08 Khang Kok",
-          "status": "LIVE"
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch06.webp",
+          "readerUrl": "manga.html?ep=06",
+          "pdfLocal": "assets/manga/pdfs/CH06MagmaGlitchTitanFourfoldBalanceWebtoonv5EN.pdf"
         }
       ]
     },
     {
       "id": "ep-arc-2",
-      "focus": "ACT IV–V · UPCOMING CAPSTONE (EP 07 – EP 12)",
-      "title": "Evolution Trials & Dawn Sanctuary Finale",
-      "summary": "Upcoming chapters guiding Stage 2 Teen and Stage 3 Grand Evolutions to the finale.",
+      "focus": "ACT II–III · EVOLUTION TRIALS & GRAND FINALE (EP 07 – EP 12)",
+      "title": "Stage 2–3 Awakenings & Seventeen Hearts Finale (CH 07 – CH 12)",
+      "summary": "Stage 2–3 evolutions, the Sky-Bridge siege, and the Seventeen Hearts Grand Finale.",
       "lessons": [
         {
           "num": 7,
           "ep": "EP 07",
-          "title": "Scales of the Sketchbook Phantom",
+          "slug": "ch07",
+          "pages": 15,
+          "title": "The Briar Hydra & Fivefold Evolution",
+          "subtitle": "Act 2: Emerald Waterfall Gorge — Carlzen, Jun Ming, Gisele, Ming Hui & Hao Fung Awaken!",
           "spell": "Comparisons (==, >)",
-          "cast": "#12 Jing Cheng, #10 Eg Siu",
-          "status": "NEXT"
+          "cast": "#03 Carlzen, #05 Jun Ming, #09 Gisele, #13 Ming Hui, #15 Hao Fung",
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch07.webp",
+          "readerUrl": "manga.html?ep=07",
+          "pdfLocal": "assets/manga/pdfs/CH07TheBriarHydraAndFivefoldEvolutionWebtoonv5EN.pdf"
         },
         {
           "num": 8,
           "ep": "EP 08",
-          "title": "Crossroads of Kind Choices",
+          "slug": "ch08",
+          "pages": 15,
+          "title": "The Floating Rune Library",
+          "subtitle": "Act 2 Finale — Four Scholars Awaken above the Moonlit Clouds",
           "spell": "if / elif / else",
-          "cast": "Stage 2 Teen Evolution",
-          "status": "PLANNED"
+          "cast": "#11 Kai Xiang, #12 Jing Cheng, #14 Qiu Rong, #16 Shi Ye",
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch08.webp",
+          "readerUrl": "manga.html?ep=08",
+          "pdfLocal": "assets/manga/pdfs/CH08TheFloatingRuneLibraryWebtoonv5EN.pdf"
         },
         {
           "num": 9,
           "ep": "EP 09",
-          "title": "Rhythm of the Seventeen Stars",
+          "slug": "ch09",
+          "pages": 13,
+          "title": "The Sky-Bridge Siege",
+          "subtitle": "Act 3 Opening — Fourfold Grand Ascendance on the Sky-Bridge",
           "spell": "for Loops",
-          "cast": "Act 3 Reunion",
-          "status": "PLANNED"
+          "cast": "#01 Ng Shuang, #08 Khang Kok, #10 Eg Siu, #17 Uvincc",
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch09.webp",
+          "readerUrl": "manga.html?ep=09",
+          "pdfLocal": "assets/manga/pdfs/CH09TheSkyBridgeSiegeWebtoonv5EN.pdf"
         },
         {
           "num": 10,
           "ep": "EP 10",
-          "title": "The Guardian Roster List",
+          "slug": "ch10",
+          "pages": 15,
+          "title": "Twin Spires & Grand Ascension",
+          "subtitle": "Nine Guardians awaken Stage 3 Grand Evolution across the Twin Spires",
           "spell": "Lists & Indexing",
-          "cast": "17-Guardian Formation",
-          "status": "PLANNED"
+          "cast": "Stage 3 Grand Evolution (9 Guardians)",
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch10.webp",
+          "readerUrl": "manga.html?ep=10",
+          "pdfLocal": "assets/manga/pdfs/CH10TwinSpiresAndGrandAscensionWebtoonv5EN.pdf"
         },
         {
           "num": 11,
           "ep": "EP 11",
-          "title": "Citadel of Bug King II",
+          "slug": "ch11",
+          "pages": 17,
+          "title": "The Hall of Echoing Mirrors",
+          "subtitle": "Squad 4's Fourfold Awakening & The 17 Guardians United",
           "spell": "Functions (def)",
-          "cast": "Stage 3 Grand Evolution",
-          "status": "PLANNED"
+          "cast": "Squad 4 & All 17 Guardians",
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch11.webp",
+          "readerUrl": "manga.html?ep=11",
+          "pdfLocal": "assets/manga/pdfs/CH11HallofEchoingMirrorsWebtoonv5EN.pdf"
         },
         {
           "num": 12,
           "ep": "EP 12",
-          "title": "Dawn Over Penang & Pythonia",
+          "slug": "ch12",
+          "pages": 20,
+          "title": "The Grand Finale — Seventeen Hearts, One Scroll",
+          "subtitle": "Act 3 Grand Finale — All 17 San Jie Guardians Unite with Hero Kai to Restore Pythonia Forever",
           "spell": "Master Capstone",
           "cast": "All 17 Guardians + Hero Kai",
-          "status": "PLANNED"
+          "status": "LIVE",
+          "cover": "assets/manga/covers/ch12.webp",
+          "readerUrl": "manga.html?ep=12",
+          "pdfLocal": "assets/manga/pdfs/CH12TheGrandFinaleWebtoonv5EN.pdf"
         }
       ]
     }
@@ -313,12 +391,14 @@
       "imgCardS3": "assets/cards/CARD_01_NgShuang_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_01_NgShuang_TempestStag_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_01_TempestStag_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_01.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_01.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_01.jpg",
-      "imgFull": "assets/assets/student_full/student_01_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_01.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_01.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_01_NgShuang_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_01_NgShuang_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_01.jpg",
+      "imgFull": "assets/students/STUDENT_01_NgShuang_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_01.jpg",
+      "imgSketch": "assets/sketches/sketch_01.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_01_NgShuang_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_01_NgShuang_TextFree_21x9.jpg"
     },
     {
       "id": "02",
@@ -366,12 +446,14 @@
       "imgCardS3": "assets/cards/CARD_02_LimDaoYang_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_02_LimDaoYang_Barkley_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_02_Barkley_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_02.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_02.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_02.jpg",
-      "imgFull": "assets/assets/student_full/student_02_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_02.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_02.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_02_LimDaoYang_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_02_LimDaoYang_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_02.jpg",
+      "imgFull": "assets/students/STUDENT_02_LimDaoYang_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_02.jpg",
+      "imgSketch": "assets/sketches/sketch_02.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_02_LimDaoYang_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_02_LimDaoYang_TextFree_21x9.jpg"
     },
     {
       "id": "03",
@@ -419,12 +501,14 @@
       "imgCardS3": "assets/cards/CARD_03_CarlzenLimJiaTzen_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_03_CarlzenLim_Sticky_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_03_Sticky_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_03.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_03.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_03.jpg",
-      "imgFull": "assets/assets/student_full/student_03_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_03.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_03.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_03_LimJiaTzenCarlzen_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_03_LimJiaTzenCarlzen_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_03.jpg",
+      "imgFull": "assets/students/STUDENT_03_CarlzenLimJiaTzen_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_03.jpg",
+      "imgSketch": "assets/sketches/sketch_03.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_03_CarlzenLim_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_03_CarlzenLim_TextFree_21x9.jpg"
     },
     {
       "id": "04",
@@ -472,12 +556,14 @@
       "imgCardS3": "assets/cards/CARD_04_OngYuChen_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_04_OngYuChen_IgnisFrostPup_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_04_IgnisFrostPup_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_04.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_04.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_04.jpg",
-      "imgFull": "assets/assets/student_full/student_04_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_04.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_04.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_04_OngYuChen_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_04_OngYuChen_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_04.jpg",
+      "imgFull": "assets/students/STUDENT_04_OngYuChen_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_04.jpg",
+      "imgSketch": "assets/sketches/sketch_04.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_04_OngYuChen_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_04_OngYuChen_TextFree_21x9.jpg"
     },
     {
       "id": "05",
@@ -525,12 +611,14 @@
       "imgCardS3": "assets/cards/CARD_05_KuaJunMing_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_05_KuaJunMing_JavinJr_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_05_JavinJr_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_05.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_05.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_05.jpg",
-      "imgFull": "assets/assets/student_full/student_05_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_05.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_05.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_05_KuaJunMing_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_05_KuaJunMing_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_05.jpg",
+      "imgFull": "assets/students/STUDENT_05_KuaJunMing_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_05.jpg",
+      "imgSketch": "assets/sketches/sketch_05.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_05_KuaJunMing_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_05_KuaJunMing_TextFree_21x9.jpg"
     },
     {
       "id": "06",
@@ -578,12 +666,14 @@
       "imgCardS3": "assets/cards/CARD_06_OoiYuBhor_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_06_OoiYuBhor_DOYB_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_06_DOYB_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_06.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_06.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_06.jpg",
-      "imgFull": "assets/assets/student_full/student_06_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_06.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_06.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_06_OoiYuBhor_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_06_OoiYuBhor_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_06.jpg",
+      "imgFull": "assets/students/STUDENT_06_OoiYuBhor_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_06.jpg",
+      "imgSketch": "assets/sketches/sketch_06.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_06_OoiYuBhor_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_06_OoiYuBhor_TextFree_21x9.jpg"
     },
     {
       "id": "07",
@@ -631,12 +721,14 @@
       "imgCardS3": "assets/cards/CARD_07_BoeyYiRen_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_07_BoeyYiRen_Poppy_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_07_Poppy_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_07.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_07.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_07.jpg",
-      "imgFull": "assets/assets/student_full/student_07_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_07.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_07.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_07_BoeyYiRen_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_07_BoeyYiRen_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_07.jpg",
+      "imgFull": "assets/students/STUDENT_07_BoeyYiRen_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_07.jpg",
+      "imgSketch": "assets/sketches/sketch_07.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_07_BoeyYiRen_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_07_BoeyYiRen_TextFree_21x9.jpg"
     },
     {
       "id": "08",
@@ -684,12 +776,14 @@
       "imgCardS3": "assets/cards/CARD_08_LeeKhangKok_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_08_LeeKhangKok_Bro_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_08_Bro_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_08.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_08.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_08.jpg",
-      "imgFull": "assets/assets/student_full/student_08_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_08.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_08.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_08_LeeKhangKok_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_08_LeeKhangKok_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_08.jpg",
+      "imgFull": "assets/students/STUDENT_08_LeeKhangKok_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_08.jpg",
+      "imgSketch": "assets/sketches/sketch_08.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_08_LeeKhangKok_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_08_LeeKhangKok_TextFree_21x9.jpg"
     },
     {
       "id": "09",
@@ -737,12 +831,14 @@
       "imgCardS3": "assets/cards/CARD_09_GiseleKhooKaiYin_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_09_GiseleKhoo_Berrie_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_09_Berrie_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_09.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_09.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_09.jpg",
-      "imgFull": "assets/assets/student_full/student_09_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_09.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_09.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_09_GiseleKhooKaiYin_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_09_GiseleKhooKaiYin_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_09.jpg",
+      "imgFull": "assets/students/STUDENT_09_GiseleKhooKaiYin_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_09.jpg",
+      "imgSketch": "assets/sketches/sketch_09.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_09_GiseleKhoo_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_09_GiseleKhoo_TextFree_21x9.jpg"
     },
     {
       "id": "10",
@@ -790,12 +886,14 @@
       "imgCardS3": "assets/cards/CARD_10_TanEgSiu_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_10_TanEgSiu_VoltDrake_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_10_VoltDrake_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_10.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_10.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_10.jpg",
-      "imgFull": "assets/assets/student_full/student_10_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_10.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_10.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_10_TanEgSiu_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_10_TanEgSiu_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_10.jpg",
+      "imgFull": "assets/students/STUDENT_10_TanEgSiu_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_10.jpg",
+      "imgSketch": "assets/sketches/sketch_10.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_10_TanEgSiu_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_10_TanEgSiu_TextFree_21x9.jpg"
     },
     {
       "id": "11",
@@ -843,12 +941,14 @@
       "imgCardS3": "assets/cards/CARD_11_OoiKaiXiang_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_11_OoiKaiXiang_OKX_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_11_OKX_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_11.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_11.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_11.jpg",
-      "imgFull": "assets/assets/student_full/student_11_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_11.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_11.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_11_OoiKaiXiang_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_11_OoiKaiXiang_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_11.jpg",
+      "imgFull": "assets/students/STUDENT_11_OoiKaiXiang_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_11.jpg",
+      "imgSketch": "assets/sketches/sketch_11.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_11_OoiKaiXiang_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_11_OoiKaiXiang_TextFree_21x9.jpg"
     },
     {
       "id": "12",
@@ -896,12 +996,14 @@
       "imgCardS3": "assets/cards/CARD_12_ChongJingCheng_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_12_ChongJingCheng_MimikSpark_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_12_MimikSpark_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_12.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_12.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_12.jpg",
-      "imgFull": "assets/assets/student_full/student_12_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_12.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_12.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_12_ChongJingCheng_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_12_ChongJingCheng_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_12.jpg",
+      "imgFull": "assets/students/STUDENT_12_ChongJingCheng_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_12.jpg",
+      "imgSketch": "assets/sketches/sketch_12.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_12_ChongJingCheng_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_12_ChongJingCheng_TextFree_21x9.jpg"
     },
     {
       "id": "13",
@@ -949,12 +1051,14 @@
       "imgCardS3": "assets/cards/CARD_13_LeeMingHui_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_13_LeeMingHui_SylvanFox_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_13_SylvanFox_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_13.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_13.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_13.jpg",
-      "imgFull": "assets/assets/student_full/student_13_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_13.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_13.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_13_LeeMingHui_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_13_LeeMingHui_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_13.jpg",
+      "imgFull": "assets/students/STUDENT_13_LeeMingHui_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_13.jpg",
+      "imgSketch": "assets/sketches/sketch_13.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_13_LeeMingHui_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_13_LeeMingHui_TextFree_21x9.jpg"
     },
     {
       "id": "14",
@@ -1002,12 +1106,14 @@
       "imgCardS3": "assets/cards/CARD_14_LeeQiuRong_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_14_LeeQiuRong_Miku_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_14_Miku_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_14.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_14.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_14.jpg",
-      "imgFull": "assets/assets/student_full/student_14_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_14.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_14.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_14_LeeQiuRong_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_14_LeeQiuRong_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_14.jpg",
+      "imgFull": "assets/students/STUDENT_14_LeeQiuRong_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_14.jpg",
+      "imgSketch": "assets/sketches/sketch_14.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_14_LeeQiuRong_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_14_LeeQiuRong_TextFree_21x9.jpg"
     },
     {
       "id": "15",
@@ -1055,12 +1161,14 @@
       "imgCardS3": "assets/cards/CARD_15_CheahHaoFung_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_15_CheahHaoFung_EmeraldXMecha_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_15_EmeraldXMecha_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_15.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_15.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_15.jpg",
-      "imgFull": "assets/assets/student_full/student_15_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_15.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_15.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_15_CheahHaoFung_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_15_CheahHaoFung_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_15.jpg",
+      "imgFull": "assets/students/STUDENT_15_CheahHaoFung_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_15.jpg",
+      "imgSketch": "assets/sketches/sketch_15.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_15_CheahHaoFung_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_15_CheahHaoFung_TextFree_21x9.jpg"
     },
     {
       "id": "16",
@@ -1108,12 +1216,14 @@
       "imgCardS3": "assets/cards/CARD_16_ChanShiYe_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_16_ChanShiYe_StarYarnCaticorn_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_16_StarYarnCaticorn_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_16.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_16.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_16.jpg",
-      "imgFull": "assets/assets/student_full/student_16_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_16.jpg",
-      "imgSketch": "assets/assets/sketches/sketch_16.jpg"
+      "imgPosterA": "assets/posters/series_a/SERIES_A_16_ChanShiYe_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_16_ChanShiYe_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_16.jpg",
+      "imgFull": "assets/students/STUDENT_16_ChanShiYe_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_16.jpg",
+      "imgSketch": "assets/sketches/sketch_16.jpg",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_16_ChanShiYe_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_16_ChanShiYe_TextFree_21x9.jpg"
     },
     {
       "id": "17",
@@ -1161,12 +1271,14 @@
       "imgCardS3": "assets/cards/CARD_17_UvinccLongChiehEik_S3_Grand_3x4.jpg",
       "imgProfileBg": "assets/profile_backdrops/BG_17_UvinccLong_SolarBreezeSkyPup_Action_16x9.jpg",
       "imgUltimateBg": "assets/ultimate_backdrops/ULT_17_SolarBreezeSkyPup_16x9.jpg",
-      "imgPosterA": "assets/assets/posters_a/SeriesA_17.jpg",
-      "imgPosterB": "assets/assets/posters_b/SeriesB_17.jpg",
-      "imgAvatar": "assets/assets/student_cards/student_17.jpg",
-      "imgFull": "assets/assets/student_full/student_17_full.jpg",
-      "imgPetEvo": "assets/assets/pet_evo/pet_evo_17.jpg",
-      "imgSketch": ""
+      "imgPosterA": "assets/posters/series_a/SERIES_A_17_UvinccLongChiehEik_Editorial_A4.jpg",
+      "imgPosterB": "assets/posters/series_b/SERIES_B_17_UvinccLongChiehEik_Cinema_A4.jpg",
+      "imgAvatar": "assets/students/avatars/student_17.jpg",
+      "imgFull": "assets/students/STUDENT_17_UvinccLongChiehEik_Turnaround.jpg",
+      "imgPetEvo": "assets/pet_evo/pet_evo_17.jpg",
+      "imgSketch": "",
+      "imgBannerPersonalised": "assets/banners/personalised/BANNER_17_UvinccLong_Personalised_21x9.jpg",
+      "imgBannerTextFree": "assets/banners/textfree/BANNER_17_UvinccLong_TextFree_21x9.jpg"
     }
   ],
   "aphorisms": [
