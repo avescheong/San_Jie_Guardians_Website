@@ -1,60 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>#15 Cheah Hao Fung (谢昊峰) · San Jie 17 Guardians Profile (v5 Complete)</title>
+  <title>#15 Cheah Hao Fung (谢昊峰) · 6-Frame Hyperframe &amp; Collector Grimoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/hyperframe.css" />
   <style>
-    body { margin:0; background:#0b1612; color:#f4efe4; font-family:'Inter','Microsoft JhengHei',sans-serif; }
-    .font-display { font-family:'Noto Serif TC',Georgia,serif; }
-    .glass { background:linear-gradient(160deg,rgba(18,36,28,.94),rgba(11,22,18,.98)); border:1px solid rgba(140,240,189,.24); border-radius:20px; }
+    :root { --hf-accent: #10b981; }
+    html, body { margin:0; background:#07120e; color:#f4efe4; font-family:'Inter','Microsoft JhengHei',sans-serif; overflow-x:clip; }
+    .font-display { font-family:'Cormorant Garamond','Noto Serif TC',Georgia,serif; }
+    .glass { background:linear-gradient(160deg,rgba(16,34,26,.92),rgba(8,19,14,.97)); border:1px solid rgba(140,240,189,.24); border-radius:22px; box-shadow:0 20px 50px rgba(0,0,0,.5); }
+    .glass-gold { background:linear-gradient(160deg,rgba(20,38,28,.92),rgba(8,18,13,.97)); border:1px solid rgba(255,210,133,.38); border-radius:22px; box-shadow:0 22px 54px rgba(0,0,0,.55); }
     .evo-scene { perspective: 1200px; }
     .evo-inner { position: relative; width: 100%; aspect-ratio: 3 / 4; transform-style: preserve-3d; transition: transform 680ms cubic-bezier(0.22,1,0.36,1); cursor: pointer; }
     .evo-face { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 2px solid rgba(255,210,133,.7); background:#08130e; box-shadow: 0 20px 44px rgba(0,0,0,.6); }
     .evo-face img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
     .evo-face img.hidden { display:none !important; }
     .evo-back { transform: rotateY(180deg); border-color: rgba(121,216,230,.8); }
-    .stage-pill { cursor:pointer; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid rgba(140,240,189,.3); background:rgba(8,19,14,.9); color:#c0d3c8; transition:all .15s ease; }
-    .stage-pill[aria-pressed="true"] { background:#ffd285; color:#161005; border-color:#fff3da; }
-    .modal-backdrop { position:fixed; inset:0; z-index:90; background:rgba(4,10,8,.92); backdrop-filter:blur(10px); display:none; align-items:center; justify-content:center; padding:16px; }
+    .stage-pill { cursor:pointer; padding:5px 11px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid rgba(140,240,189,.3); background:rgba(8,19,14,.92); color:#c0d3c8; transition:all .15s ease; }
+    .stage-pill:hover { border-color:#ffd285; color:#fbf7ef; }
+    .stage-pill[aria-pressed="true"], .stage-pill.active { background:#ffd285; color:#161005; border-color:#fff3da; }
+    .bg-mode-obsidian { background: radial-gradient(circle at 50% 45%, #123325 0%, #07140f 65%, #040a07 100%); }
+    .bg-mode-parchment { background: radial-gradient(circle at 50% 45%, #fbf8f1 0%, #f3efe6 70%, #e6dfd0 100%); }
+    .bg-mode-blueprint { background-color:#081c24; background-image:linear-gradient(rgba(110,231,183,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(110,231,183,.13) 1px,transparent 1px); background-size:28px 28px; }
+    .bg-mode-checker { background-color:#1c2420; background-image:linear-gradient(45deg,#2b3631 25%,transparent 25%),linear-gradient(-45deg,#2b3631 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#2b3631 75%),linear-gradient(-45deg,transparent 75%,#2b3631 75%); background-size:24px 24px; background-position:0 0,0 12px,12px -12px,-12px 0; }
+    .solo-cutout-img { transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); filter: drop-shadow(0 18px 32px rgba(0,0,0,.58)); }
+    .hotspot-dot { position:absolute; width:26px; height:26px; margin-left:-13px; margin-top:-13px; border-radius:9999px; background:rgba(16,185,129,.92); border:2px solid #ffd285; color:#04120c; font-weight:800; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 0 16px rgba(16,185,129,.75); transition:transform .2s ease,background .2s ease; z-index:15; }
+    .hotspot-dot:hover, .hotspot-dot.selected { transform:scale(1.22); background:#ffd285; color:#06100c; }
+    .modal-backdrop { position:fixed; inset:0; z-index:95; background:rgba(4,10,8,.92); backdrop-filter:blur(10px); display:none; align-items:center; justify-content:center; padding:16px; }
     .modal-backdrop.open { display:flex; }
   </style>
 </head>
 <body class="min-h-screen">
-  <header class="sticky top-0 z-40 border-b border-emerald-400/20 bg-[#08130e]/92 backdrop-blur-md">
-    <div class="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-      <div class="flex items-center gap-3">
-        <a href="../index.html" class="rounded-full border border-emerald-400/35 bg-[#10231b] px-3.5 py-1.5 text-xs font-bold text-[#8cf0bd] hover:border-[#ffd285]">← Main Hub</a>
-        <a href="../posters.html" class="rounded-full border border-amber-300/40 bg-[#182c21] px-3.5 py-1.5 text-xs font-bold text-[#ffd285]">🏆 Posters Hall</a>
-        <a href="../manga.html" class="rounded-full border border-cyan-300/40 bg-[#0f2220] px-3.5 py-1.5 text-xs font-bold text-[#79d8e6] hover:border-[#ffd285]">📖 Manga (13)</a>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-emerald-400/20 bg-[#06110d]/88 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="rounded-full border border-emerald-400/35 bg-[#10231b] px-3 py-1 text-xs font-bold text-[#8cf0bd] hover:border-[#ffd285]">← Main Hub</a>
+        <a href="../hyperframe.html?mode=guardian&amp;id=15" class="rounded-full border border-amber-300/50 bg-[#1a2e22] px-3 py-1 text-xs font-bold text-[#ffd285] hover:brightness-110">⚡ Odyssey</a>
+        <a href="../posters.html" class="rounded-full border border-emerald-400/25 bg-[#0f221b] px-3 py-1 text-xs font-bold text-[#f4efe4] hover:border-[#ffd285]">🏆 Posters</a>
+        <a href="../manga.html" class="rounded-full border border-cyan-300/35 bg-[#0e2222] px-3 py-1 text-xs font-bold text-[#79d8e6] hover:border-[#ffd285]">📖 Manga</a>
       </div>
-      <div class="font-mono text-xs text-[#ffd285] font-bold">GUARDIAN #15 / 17 · 🌿 VERDANT SANCTUARY</div>
-      <div class="flex items-center gap-2">
-        <a href="guardian-14-lee-qiu-rong.html" class="rounded-full border border-emerald-400/30 bg-[#0f2019] px-3 py-1.5 text-xs font-semibold text-[#f4efe4] hover:border-[#ffd285]">◀ #14</a>
-        <a href="guardian-16-chan-shi-ye.html" class="rounded-full bg-[#ffd285] px-3 py-1.5 text-xs font-bold text-[#161005]">#16 ▶</a>
+      <div class="hidden md:flex items-center gap-2 font-mono text-xs text-[#ffd285] font-bold">
+        <span>#15 / 17 · ✨ CELESTIAL VANGUARD</span>
+        <span id="nav-charge-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">FILM 0%</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <a href="#grimoire-start" class="rounded-full border border-emerald-400/35 bg-[#0d2219] px-3 py-1 text-xs font-bold text-[#8cf0bd] hover:border-[#ffd285]">↓ Grimoire</a>
+        <a href="guardian-14-lee-qiu-rong.html" class="rounded-full border border-emerald-400/30 bg-[#0f2019] px-2.5 py-1 text-xs font-semibold text-[#f4efe4] hover:border-[#ffd285]">◀ #14</a>
+        <a href="guardian-16-chan-shi-ye.html" class="rounded-full bg-[#ffd285] px-2.5 py-1 text-xs font-bold text-[#161005]">#16 ▶</a>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 py-8 space-y-8">
-    <!-- 1. Hero Profile Card -->
-    <section class="glass relative overflow-hidden p-6 sm:p-8 grid gap-6 lg:grid-cols-12 items-center border-amber-300/40">
-      <img src="../assets/profile_backdrops/BG_15_CheahHaoFung_EmeraldXMecha_Action_16x9.jpg" alt="#15 Cheah Hao Fung 16:9 Action Profile Backdrop" class="absolute inset-0 w-full h-full object-cover object-center opacity-50 pointer-events-none" />
-      <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(105deg, rgba(8,19,14,0.90) 0%, rgba(8,19,14,0.72) 52%, rgba(8,19,14,0.84) 100%);"></div>
+  <!-- ======================================================================= -->
+  <!-- ACT 1: CONTINUOUS 3-CHAPTER PERSONAL HYPERFRAME FILM (SCROLL-DRIVEN)    -->
+  <!-- Ch 1: Origin -> S3 Evo | Ch 2: 6-Frame KF0..KF5 | Ch 3: Realm Squad     -->
+  <!-- ======================================================================= -->
+  <section id="hyperframe-film" class="hf-runway" aria-label="Guardian #15 Continuous 3-Chapter Hyperframe Film">
+    <div class="hf-sticky">
+      <canvas id="g-hf-canvas" class="hf-canvas"></canvas>
+      <div class="hf-scrim-left" aria-hidden="true"></div>
+      <div class="hf-scrim-top" aria-hidden="true"></div>
+      <div class="hf-scrim-bottom" aria-hidden="true"></div>
+
+      <!-- HD Transparent Trainer Standing Heroically on Stage Left -->
+      <div id="g-trainer-dock" class="hf-trainer-dock is-visible" aria-hidden="true">
+        <img id="g-trainer-img" src="../assets/cutouts/trainers/tr_15.webp" alt="#15 Cheah Hao Fung Transparent Cutout" />
+        <div class="hf-trainer-tag">#15 Cheah (谢昊峰)</div>
+      </div>
+
+      <!-- Floating Story Beat Card -->
+      <div id="g-beat-wrap" class="hf-beat-wrap has-trainer">
+        <article class="hf-beat-card">
+          <div class="hf-beat-badges">
+            <span id="g-badge-main" class="hf-badge">CHAPTER I · ORIGIN SKETCH</span>
+            <span id="g-badge-sub" class="hf-badge hf-badge--gold">SAN JIE CLASS JULY 2026</span>
+          </div>
+          <h1 id="g-beat-title" class="hf-beat-title">Cheah Hao Fung <span style="color:#ffd285;">谢昊峰</span></h1>
+          <div id="g-beat-sub" class="hf-beat-sub">Aegis Eco-Titan Prime · Briar-Root Forest Canyon</div>
+          <p id="g-beat-desc" class="hf-beat-desc">Colored-pencil armored mecha with red X-visor, red wing/cape on the left, green lightning on the right, labeled &#x27;green&#x27;.</p>
+          <div id="g-beat-code" class="hf-beat-code"></div>
+          <div id="g-squad-chips" class="hf-squad-chips" style="display:none;"></div>
+        </article>
+      </div>
+
+      <!-- Bottom Interactive Film Control Dock -->
+      <div class="hf-dock-wrap">
+        <div class="hf-dock">
+          <div class="hf-dock-row">
+            <div id="g-jump-group" class="hf-dock-group">
+              <button type="button" class="hf-btn is-active" data-film-jump="0.00">Ch 1: Evolution</button>
+              <button type="button" class="hf-btn" data-film-jump="0.28">Ch 2: KF0 Arrival</button>
+              <button type="button" class="hf-btn" data-film-jump="0.46">KF2 Ignition</button>
+              <button type="button" class="hf-btn" data-film-jump="0.60">KF4 Apex</button>
+              <button type="button" class="hf-btn" data-film-jump="0.67">KF5 Dawn</button>
+              <button type="button" class="hf-btn" data-film-jump="0.74">Ch 3: ✨ Squad Finale</button>
+            </div>
+            <div class="hf-dock-group">
+              <button type="button" id="g-play-btn" class="hf-btn hf-btn--accent">▶ Auto-Cinema</button>
+              <button type="button" id="g-trainer-btn" class="hf-btn is-active" aria-pressed="true">🧑 Trainer</button>
+              <button type="button" id="g-fx-btn" class="hf-btn is-active" aria-pressed="true">✨ Live FX</button>
+              <button type="button" id="g-chime-btn" class="hf-btn" aria-pressed="false">🔇 Chimes</button>
+            </div>
+          </div>
+          <div class="hf-scrubber-row">
+            <span id="g-seg-label" class="hf-scrubber-label">CH 1 · EVOLUTION</span>
+            <input id="g-slider" type="range" min="0" max="1000" value="0" class="hf-slider" aria-label="Guardian Hyperframe Film Scrubber" />
+            <span id="g-pct" class="hf-pct">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- COLLECTOR'S GRIMOIRE & FULL ASSET SANCTUARY                             -->
+  <!-- ======================================================================= -->
+  <main id="grimoire-start" class="mx-auto max-w-6xl px-4 py-12 space-y-10">
+
+    <!-- ACT 2: HERO IDENTITY DOSSIER + 3D EVOLVING CARD -->
+    <section class="glass-gold relative overflow-hidden p-6 sm:p-8 grid gap-6 lg:grid-cols-12 items-center">
+      <img src="../assets/profile_backdrops/BG_15_CheahHaoFung_EmeraldXMecha_Action_16x9.jpg" alt="#15 Cheah Hao Fung 16:9 Action Profile Backdrop" class="absolute inset-0 w-full h-full object-cover object-center opacity-45 pointer-events-none" loading="lazy" />
+      <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(105deg, rgba(6,16,12,0.92) 0%, rgba(6,16,12,0.76) 54%, rgba(6,16,12,0.88) 100%);"></div>
 
       <div class="relative z-10 lg:col-span-5 space-y-3">
-        <div id="hero-evo-card" class="evo-scene" data-stage="1" title="Click to flip Stage 1 → Stage 2 → Stage 3">
+        <div id="hero-evo-card" class="evo-scene" data-stage="1" title="Click to flip Stage 1 -> Stage 2 -> Stage 3">
           <div id="hero-evo-inner" class="evo-inner">
             <div class="evo-face evo-front">
-              <img id="hero-img-s1" src="../assets/cards/CARD_15_CheahHaoFung_S1_Baby_3x4.jpg" alt="#15 Cheah Hao Fung Stage 1 Baby Card" />
-              <img id="hero-img-s3" src="../assets/cards/CARD_15_CheahHaoFung_S3_Grand_3x4.jpg" alt="#15 Cheah Hao Fung Stage 3 Grand Card" class="hidden" />
+              <img id="hero-img-s1" src="../assets/cards/CARD_15_CheahHaoFung_S1_Baby_3x4.jpg" alt="#15 Stage 1 Baby Card" />
+              <img id="hero-img-s3" src="../assets/cards/CARD_15_CheahHaoFung_S3_Grand_3x4.jpg" alt="#15 Stage 3 Grand Card" class="hidden" />
               <span id="hero-front-badge" class="absolute top-3 right-3 font-mono rounded-full bg-[#8cf0bd]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#08130e] shadow">🌱 STAGE 1 · BABY</span>
               <span id="hero-front-hint" class="absolute bottom-3 right-3 font-mono rounded-full bg-[#08130e]/85 border border-emerald-400/40 px-2.5 py-1 text-[10px] font-bold text-[#8cf0bd]">Click → Flip S2 ↻</span>
             </div>
             <div class="evo-face evo-back">
-              <img src="../assets/cards/CARD_15_CheahHaoFung_S2_Site_3x4.jpg" alt="#15 Cheah Hao Fung Stage 2 Site Anchor Card" />
+              <img src="../assets/cards/CARD_15_CheahHaoFung_S2_Site_3x4.jpg" alt="#15 Stage 2 Site Anchor Card" />
               <span class="absolute top-3 right-3 font-mono rounded-full bg-[#79d8e6]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#08130e] shadow">⚡ STAGE 2 · SITE</span>
               <span class="absolute bottom-3 right-3 font-mono rounded-full bg-[#08130e]/85 border border-cyan-300/40 px-2.5 py-1 text-[10px] font-bold text-[#79d8e6]">Click → Flip S3 ↻</span>
             </div>
@@ -66,34 +150,314 @@
             <button type="button" class="stage-pill" data-set-stage="2" aria-pressed="false">⚡ S2</button>
             <button type="button" class="stage-pill" data-set-stage="3" aria-pressed="false">👑 S3</button>
           </div>
-          <button type="button" id="open-bg-modal-btn" class="stage-pill !border-cyan-300/45 !text-[#79d8e6] hover:!border-[#ffd285]">🖼️ 16:9 Action Backdrop</button>
+          <button type="button" data-open-modal="bg" class="stage-pill !border-cyan-300/45 !text-[#79d8e6]">🖼️ Lightbox Gallery</button>
         </div>
       </div>
 
       <div class="relative z-10 lg:col-span-7 space-y-4">
-        <div class="inline-flex items-center gap-2 rounded-full border border-amber-300/45 bg-[#132920]/90 backdrop-blur-sm px-3 py-1 font-mono text-xs text-[#ffd285]">
-          ★ SAN JIE CLASS JULY 2026 · SEAT #15 · LOVE EARTH
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/45 bg-[#132920]/90 px-3 py-1 font-mono text-xs text-[#ffd285]">
+            ★ SEAT #15 · LOVE EARTH · TOTAL 450
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-[#0b1f17]/90 px-3 py-1 font-mono text-xs text-[#8cf0bd]">
+            ✨ Realm IV: Celestial Vanguard
+          </span>
         </div>
-        <h1 class="font-display text-4xl font-bold text-[#fbf7ef]">Cheah Hao Fung <span class="text-[#ffd285] text-3xl">谢昊峰</span></h1>
-        <div class="text-lg font-semibold text-[#79d8e6]">🐾 Partner Pet: Emerald-X Mecha · 🤖 Cosmic · Green Flame Mecha</div>
+        <h2 class="font-display text-4xl font-bold text-[#fbf7ef]">Cheah Hao Fung <span class="text-[#ffd285] text-3xl">谢昊峰</span></h2>
+        <div class="text-base sm:text-lg font-semibold text-[#79d8e6]">🐾 Aegis Eco-Titan Prime · 🤖 Cosmic · Green Flame Mecha</div>
         <div class="grid sm:grid-cols-2 gap-3 text-xs">
-          <div class="rounded-xl bg-[#0a1712]/85 backdrop-blur-sm border border-emerald-400/20 p-3"><strong class="text-[#8cf0bd]">Habitat:</strong> Briar-Root Forest Canyon</div>
-          <div class="rounded-xl bg-[#0a1712]/85 backdrop-blur-sm border border-amber-300/25 p-3"><strong class="text-[#ffd285]">Relic:</strong> ✨ Eco-Rune Greatsword (生態符文巨劍)</div>
+          <div class="rounded-xl bg-[#0a1712]/85 border border-emerald-400/20 p-3"><strong class="text-[#8cf0bd]">Habitat:</strong> Briar-Root Forest Canyon</div>
+          <div class="rounded-xl bg-[#0a1712]/85 border border-amber-300/25 p-3"><strong class="text-[#ffd285]">Sacred Relic:</strong> ✨ Eco-Rune Greatsword (生態符文巨劍)</div>
         </div>
-        <div class="rounded-2xl border border-amber-300/35 bg-[#0a1813]/85 backdrop-blur-sm p-4">
-          <div class="font-mono text-[11px] text-[#ffd285]">HERO KAI'S PERSONAL MESSAGE · 英雄凱的祝福</div>
-          <p class="mt-1.5 text-sm italic text-[#fbf7ef]">"Dear Hao Fung, your Emerald-X Mecha used its mighty energy wings to lift fallen saplings and protect everyone—true heroic engineering!"</p>
-          <p class="mt-1 text-xs text-[#ffd285]">親愛的昊峰，你的翡翠 X 機甲用強大的能量之翼扶起倒下的樹苗並守護大家——這就是真正的英雄工程師精神！</p>
+        <div class="rounded-2xl border border-amber-300/35 bg-[#0a1813]/88 p-4 space-y-1.5">
+          <div class="font-mono text-[11px] text-[#ffd285]">★ HERO KAI'S BLESSING · 英雄凱的祝福</div>
+          <p class="text-sm italic text-[#fbf7ef]">"Dear Hao Fung, your Emerald-X Mecha used its mighty energy wings to lift fallen saplings and protect everyone: true heroic engineering!"</p>
+          <p class="text-xs text-[#ffd285]">親愛的昊峰，你的翡翠 X 機甲用強大的能量之翼扶起倒下的樹苗並守護大家: : 這就是真正的英雄工程師精神！</p>
         </div>
-        <div class="rounded-xl border border-emerald-400/25 bg-[#091510]/85 backdrop-blur-sm p-3.5">
-          <div class="font-mono text-[11px] text-[#8cf0bd]">⚡ ULTIMATE RESONANCE: Eco-Rune Emerald Pulse</div>
-          <p class="text-xs text-[#dbe9e1] mt-1">Clears thorny glitch brambles while keeping every sapling safe.</p>
+        <div class="rounded-xl border border-emerald-400/25 bg-[#091510]/88 p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-mono text-[11px] text-[#8cf0bd]">⚡ ULTIMATE RESONANCE: EMERALD RESTORATION WAVE (生態符文翡翠淨化斬)</div>
+            <p class="text-xs text-[#dbe9e1] mt-0.5 italic">"True strength builds up and protects life!" · 「真正的力量，是用來建設與守護生命的！」</p>
+          </div>
+          <a href="../hyperframe.html?mode=guardian&amp;id=15" class="stage-pill active shrink-0">🎬 Fullscreen Odyssey ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- 1B. 21:9 Personalised Evolution Bond Banner -->
-    <section class="glass p-6 space-y-4">
+    <!-- ACT 3: ZERO-CLIP SOLO S3 CUTOUT & 4-VIEW SOLID-BODY RGBA TURNAROUND LAB -->
+    <section id="solo-s3-lab" class="glass-gold p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs text-emerald-300 font-bold">ACVE 7/7 ZERO-CLIP CUTOUT &amp; v4 SOLID-BODY 4-VIEW TURNAROUND LAB</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#fbf7ef] mt-1">Aegis Eco-Titan Prime — Interactive Alpha &amp; Turnaround Inspector</h2>
+          <p class="text-xs sm:text-sm text-emerald-100/75 mt-1">Switch between the unclipped Solo S3 Cutout and full 3-view/4-view transparent character sheets across 4 studio backdrops.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" class="stage-pill active" data-bg-mode="bg-mode-obsidian">Obsidian</button>
+          <button type="button" class="stage-pill" data-bg-mode="bg-mode-parchment">Parchment</button>
+          <button type="button" class="stage-pill" data-bg-mode="bg-mode-blueprint">Blueprint</button>
+          <button type="button" class="stage-pill" data-bg-mode="bg-mode-checker">Alpha Check</button>
+        </div>
+      </div>
+
+      <!-- Asset View Switcher (Solo S3 / Trainer 3-View / S1 / S2 / S3 4-View RGBA) -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" class="stage-pill active" data-lab-src="../assets/solo_s3/solo_15.webp" data-lab-mode="solo" data-lab-label="1024×1024 RGBA · ACVE 7/7 SOLO S3">👑 Solo S3 Cutout</button>
+        <button type="button" class="stage-pill" data-lab-src="../assets/turnarounds_rgba/trainers/trainer_15_3view.webp" data-lab-mode="sheet" data-lab-label="v4 SOLID-BODY RGBA · 3-VIEW TRAINER">🧑 Trainer 3-View RGBA</button>
+        <button type="button" class="stage-pill" data-lab-src="../assets/turnarounds_rgba/pets/pet_15_s1_4view.webp" data-lab-mode="sheet" data-lab-label="v4 SOLID-BODY RGBA · S1 BABY 4-VIEW">🌱 S1 4-View RGBA</button>
+        <button type="button" class="stage-pill" data-lab-src="../assets/turnarounds_rgba/pets/pet_15_s2_4view.webp" data-lab-mode="sheet" data-lab-label="v4 SOLID-BODY RGBA · S2 SITE 4-VIEW">⚡ S2 4-View RGBA</button>
+        <button type="button" class="stage-pill" data-lab-src="../assets/turnarounds_rgba/pets/pet_15_s3_4view.webp" data-lab-mode="sheet" data-lab-label="v4 SOLID-BODY RGBA · S3 GRAND 4-VIEW">✨ S3 4-View RGBA</button>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7">
+          <div id="solo-stage" class="bg-mode-obsidian relative rounded-2xl border border-emerald-400/30 overflow-hidden aspect-[4/3] sm:aspect-square max-h-[520px] mx-auto flex items-center justify-center p-4 select-none">
+            <img id="solo-cutout-img" src="../assets/solo_s3/solo_15.webp" alt="Aegis Eco-Titan Prime Unclipped Solo S3 Transparent Cutout" class="solo-cutout-img w-full h-full object-contain pointer-events-none" />
+            <button type="button" class="hotspot-dot selected" data-anatomy="0" style="left:51%;top:15%;" title="Eco-Scanner Optics">01</button>
+<button type="button" class="hotspot-dot " data-anatomy="1" style="left:48%;top:32%;" title="Solar-Bond Reactor">02</button>
+<button type="button" class="hotspot-dot " data-anatomy="2" style="left:33%;top:53%;" title="Feather-Touch Grip">03</button>
+<button type="button" class="hotspot-dot " data-anatomy="3" style="left:77%;top:20%;" title="Hex-Shield Projectors">04</button>
+<button type="button" class="hotspot-dot " data-anatomy="4" style="left:65%;top:38%;" title="Dual-Palm Sync Relay">05</button>
+<button type="button" class="hotspot-dot " data-anatomy="5" style="left:62%;top:68%;" title="Zero-Recoil Stabilizers">06</button>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+              <span id="lab-spec-pill" class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#06120d]/85 border border-emerald-400/35 text-emerald-300">1024×1024 RGBA · ACVE 7/7 SOLO S3</span>
+              <button type="button" id="btn-toggle-hotspots" class="pointer-events-auto stage-pill !text-[10px] !py-1">Hide Nodes</button>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          
+          <div id="anatomy-detail-card" class="rounded-2xl bg-[#071711] border border-amber-300/40 p-5 space-y-2">
+            <div id="anatomy-code" class="font-mono text-xs font-bold text-[#ffd285]">01 // FOREHEAD CREST</div>
+            <h3 id="anatomy-title" class="font-display text-xl font-bold text-[#fbf7ef]">Eco-Scanner Optics</h3>
+            <p id="anatomy-desc" class="text-sm text-emerald-100/85 leading-relaxed">Maps canyon terrain and locks onto leaning saplings so no living plant is ever harmed during high-power casts.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5" id="anatomy-selector-grid"><button type="button" class="text-left rounded-xl p-3 border border-amber-300/60 bg-emerald-500/15 transition" data-anatomy-card="0">
+              <div class="font-mono text-[10px] text-[#ffd285]">01 // FOREHEAD CREST</div>
+              <div class="text-xs font-bold text-[#fbf7ef] mt-0.5">Eco-Scanner Optics</div>
+            </button>
+<button type="button" class="text-left rounded-xl p-3 border border-emerald-400/20 bg-[#081812] hover:border-emerald-400/50 transition" data-anatomy-card="1">
+              <div class="font-mono text-[10px] text-emerald-300">02 // 8-POINT STAR CORE</div>
+              <div class="text-xs font-bold text-[#fbf7ef] mt-0.5">Solar-Bond Reactor</div>
+            </button>
+<button type="button" class="text-left rounded-xl p-3 border border-emerald-400/20 bg-[#081812] hover:border-emerald-400/50 transition" data-anatomy-card="2">
+              <div class="font-mono text-[10px] text-emerald-300">03 // SERVO GAUNTLETS</div>
+              <div class="text-xs font-bold text-[#fbf7ef] mt-0.5">Feather-Touch Grip</div>
+            </button>
+<button type="button" class="text-left rounded-xl p-3 border border-emerald-400/20 bg-[#081812] hover:border-emerald-400/50 transition" data-anatomy-card="3">
+              <div class="font-mono text-[10px] text-emerald-300">04 // X-WING ARRAY</div>
+              <div class="text-xs font-bold text-[#fbf7ef] mt-0.5">Hex-Shield Projectors</div>
+            </button>
+<button type="button" class="text-left rounded-xl p-3 border border-emerald-400/20 bg-[#081812] hover:border-emerald-400/50 transition" data-anatomy-card="4">
+              <div class="font-mono text-[10px] text-emerald-300">05 // DORSAL MANIFOLD</div>
+              <div class="text-xs font-bold text-[#fbf7ef] mt-0.5">Dual-Palm Sync Relay</div>
+            </button>
+<button type="button" class="text-left rounded-xl p-3 border border-emerald-400/20 bg-[#081812] hover:border-emerald-400/50 transition" data-anatomy-card="5">
+              <div class="font-mono text-[10px] text-emerald-300">06 // KNEE CONDUIT GEMS</div>
+              <div class="text-xs font-bold text-[#fbf7ef] mt-0.5">Zero-Recoil Stabilizers</div>
+            </button></div>
+        
+        </div>
+      </div>
+
+      <!-- True Metric Height Scale Comparison -->
+      <div class="rounded-2xl bg-[#07150f] border border-emerald-400/20 p-5 grid gap-6 md:grid-cols-12 items-center">
+        <div class="md:col-span-4 flex items-center gap-4">
+          <div class="w-24 h-28 rounded-xl bg-[#0d241b] border border-emerald-400/30 p-2 flex items-center justify-center shrink-0">
+            <img src="../assets/cutouts/trainers/tr_15.webp" alt="Trainer #15 Cheah Hao Fung Cutout" class="max-h-full max-w-full object-contain" loading="lazy" />
+          </div>
+          <div class="space-y-1">
+            <div class="font-mono text-[10px] text-[#ffd285]">WEAPON-FREE TRAINER · 1.45 m</div>
+            <div class="font-bold text-base text-[#fbf7ef]">Cheah Hao Fung (谢昊峰)</div>
+            <div class="text-[11px] text-emerald-300/90">🌱 Crispy seaweed-tofu rice triangles &amp; chilled honey-lime mint cooler.</div>
+          </div>
+        </div>
+        <div class="md:col-span-8 space-y-2.5">
+          <div class="font-mono text-[11px] text-emerald-300 font-bold">TRUE METRIC HEIGHT SCALE (0.0 m — 3.0 m)</div>
+          <div class="space-y-2 text-xs font-mono">
+            <div class="flex items-center gap-3">
+              <span class="w-28 text-emerald-200/80">S1 Hatchling</span>
+              <div class="flex-1 h-3 rounded-full bg-[#0d2219] overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:17%;"></div></div>
+              <span class="w-12 text-right text-emerald-300">0.5 m</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-28 text-emerald-200/80">Trainer #15</span>
+              <div class="flex-1 h-3 rounded-full bg-[#0d2219] overflow-hidden"><div class="h-full bg-cyan-400 rounded-full" style="width:48%;"></div></div>
+              <span class="w-12 text-right text-cyan-300">1.45 m</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-28 text-emerald-200/80">S2 Anchor</span>
+              <div class="flex-1 h-3 rounded-full bg-[#0d2219] overflow-hidden"><div class="h-full bg-emerald-300 rounded-full" style="width:53%;"></div></div>
+              <span class="w-12 text-right text-emerald-200">1.6 m</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-28 text-[#ffd285] font-bold">S3 Grand</span>
+              <div class="flex-1 h-3 rounded-full bg-[#0d2219] overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-400 to-[#ffd285] rounded-full" style="width:93%;"></div></div>
+              <span class="w-12 text-right text-[#ffd285] font-bold">2.8 m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: 5-STAT RADAR, 4-SKILL TACTICAL ARSENAL & PYTHON SPELLBOOK -->
+    <section id="combat-codex" class="grid gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-7 glass p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-mono text-xs text-emerald-300 font-bold">HEROIC 5-STAT RADAR &amp; BOOK COLLECTION 4-SKILL SUITE</div>
+            <h2 class="font-display text-2xl font-bold text-[#fbf7ef]">Total Power 450 · Tactical Arsenal</h2>
+          </div>
+          <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">PASSIVE + S1 + S2 + S3</span>
+        </div>
+        <div class="grid sm:grid-cols-12 gap-4 items-center">
+          <div class="sm:col-span-5 flex justify-center">
+            <svg id="stat-radar-svg" viewBox="0 0 260 250" class="w-full max-w-[240px]" aria-label="Guardian #15 5-Stat Radar Chart"></svg>
+          </div>
+          <div class="sm:col-span-7 space-y-2.5">
+            <div class="rounded-xl bg-[#071610] border border-emerald-400/20 p-3.5" style="border-left:3px solid #8cf0bd">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+            <span class="font-bold" style="color:#8cf0bd">PASSIVE · Eco-Engineer&#x27;s Shield (守護工程心)</span>
+            <span class="text-emerald-200/70 shrink-0">MP 0 · ALWAYS ON</span>
+          </div>
+          <p class="text-xs text-emerald-100/85 mt-1.5 leading-relaxed">Aegis Eco-Titan Prime automatically absorbs 25% of incoming impact aimed at nearby teammates and protects all saplings.</p>
+        </div>
+<div class="rounded-xl bg-[#071610] border border-emerald-400/20 p-3.5" style="border-left:3px solid #10b981">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+            <span class="font-bold" style="color:#10b981">S1 BASIC · Sprout-Servo Lift (嫩芽機臂舉)</span>
+            <span class="text-emerald-200/70 shrink-0">MP 14 · CD 1T</span>
+          </div>
+          <p class="text-xs text-emerald-100/85 mt-1.5 leading-relaxed">Uses precision emerald thrusters to clear fallen boulders and lift teammates safely out of thorny brambles.</p>
+        </div>
+<div class="rounded-xl bg-[#071610] border border-emerald-400/20 p-3.5" style="border-left:3px solid #34d399">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+            <span class="font-bold" style="color:#34d399">S2 ACTIVE · Emerald Wing Aegis (翡翠能翼盾)</span>
+            <span class="text-emerald-200/70 shrink-0">MP 26 · CD 2T</span>
+          </div>
+          <p class="text-xs text-emerald-100/85 mt-1.5 leading-relaxed">Sweeps its crimson-and-emerald crystal wings forward to form a wide energy barrier blocking Glitch shockwaves.</p>
+        </div>
+<div class="rounded-xl bg-[#071610] border border-emerald-400/20 p-3.5" style="border-left:3px solid #fbbf24">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+            <span class="font-bold" style="color:#fbbf24">S3 TACTIC · Solar-Sapling Overdrive (日光育林推進)</span>
+            <span class="text-emerald-200/70 shrink-0">MP 36 · CD 3T</span>
+          </div>
+          <p class="text-xs text-emerald-100/85 mt-1.5 leading-relaxed">Channels clean green-flame plasma into the ground, turning thorny briars into blooming moss and raising ATK/DEF +20%.</p>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 glass-gold p-6 flex flex-col justify-between space-y-4">
+        <div class="space-y-2">
+          <div class="font-mono text-xs text-[#ffd285] font-bold">🐍 SIGNATURE PYTHON SPELLBOOK</div>
+          <h2 class="font-display text-2xl font-bold text-[#fbf7ef]">EMERALD RESTORATION WAVE</h2>
+          <p class="text-xs text-emerald-100/80">Clears thorny glitch brambles while keeping every sapling safe.</p>
+        </div>
+        <pre class="rounded-2xl bg-[#040d0a] border border-emerald-400/30 p-4 font-mono text-xs text-emerald-300 overflow-x-auto leading-relaxed"><code>briars_cleared = 0
+for sector in canyon_sectors:
+    eco_titan.restore_saplings(sector)
+    briars_cleared += 1</code></pre>
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="btn-run-python" class="stage-pill active !px-4 !py-2">▶ Run Resonance Spell</button>
+          <span id="py-status-badge" class="font-mono text-[11px] text-emerald-300">READY</span>
+        </div>
+        <div id="py-console" class="rounded-2xl bg-[#040c09] border border-emerald-400/20 p-3.5 font-mono text-[11px] text-emerald-200/90 min-h-[108px] space-y-1">
+          <div class="text-emerald-400/70">&gt;&gt; Click "Run Resonance Spell" to execute #15 Cheah Hao Fung's Python spell...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: ORIGIN-TO-LEGEND STRIP (SKETCH -> EGG -> S1 -> S2 -> SOLO S3) -->
+    <section id="evolution-vault" class="glass p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="font-mono text-xs text-emerald-300 font-bold">ORIGIN VAULT &amp; COMPLETE EVOLUTION CODEX</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#fbf7ef] mt-1">From Classroom Pencil Sketch to 2.8m Grand Guardian</h2>
+        </div>
+        <span class="font-mono text-xs px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200">Click any stage to inspect fullscreen</span>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="rounded-2xl border border-amber-300/35 bg-[#081711] p-3.5 flex flex-col justify-between space-y-3">
+          <div class="font-mono text-[10px] text-[#ffd285] font-bold">ORIGIN · PENCIL SKETCH</div>
+          <div class="aspect-square rounded-xl bg-[#f3efe6] p-2 flex items-center justify-center overflow-hidden cursor-pointer" data-open-modal="sketch">
+            <img src="../assets/sketches/sketch_15.webp" alt="#15 Original Pencil Sketch" loading="lazy" class="w-full h-full object-contain" />
+          </div>
+          <div><div class="text-sm font-bold text-[#fbf7ef]">Familiar Scroll</div><div class="text-[11px] text-emerald-200/75">Hand-drawn in San Jie Class</div></div>
+        </div>
+        <div class="rounded-2xl border border-emerald-400/25 bg-[#081711] p-3.5 flex flex-col justify-between space-y-3">
+          <div class="font-mono text-[10px] text-emerald-300 font-bold">STAGE 0 · SPIRIT EGG</div>
+          <div class="aspect-square rounded-xl bg-[#05100c] p-2 flex items-center justify-center overflow-hidden cursor-pointer" data-open-modal="egg">
+            <img src="../assets/eggs/egg_15.webp" alt="Chrono-Gear Egg" loading="lazy" class="w-full h-full object-contain rounded-lg" />
+          </div>
+          <div><div class="text-sm font-bold text-[#fbf7ef]">Chrono-Gear Egg</div><div class="text-[11px] text-emerald-200/75">A metallic-grey and crimson core egg etched with glowing emerald-gre…</div></div>
+        </div>
+        <div class="rounded-2xl border border-emerald-400/25 bg-[#081711] p-3.5 flex flex-col justify-between space-y-3">
+          <div class="font-mono text-[10px] text-emerald-300 font-bold">STAGE 1 · BABY (0.5m)</div>
+          <div class="aspect-square rounded-xl bg-[#0b1f17] p-3 flex items-center justify-center overflow-hidden cursor-pointer" data-open-modal="turn-s1">
+            <img src="../assets/cutouts/pets/pet_15_s1.webp" alt="Mini X-Bot Sprout (迷你翠芽機)" loading="lazy" class="max-h-full max-w-full object-contain" />
+          </div>
+          <div><div class="text-sm font-bold text-[#fbf7ef]">Mini X-Bot Sprout (迷你翠芽機)</div><div class="text-[11px] text-emerald-200/75">v4 Solid-Body Cutout</div></div>
+        </div>
+        <div class="rounded-2xl border border-emerald-400/25 bg-[#081711] p-3.5 flex flex-col justify-between space-y-3">
+          <div class="font-mono text-[10px] text-emerald-300 font-bold">STAGE 2 · SITE (1.6m)</div>
+          <div class="aspect-square rounded-xl bg-[#0b1f17] p-3 flex items-center justify-center overflow-hidden cursor-pointer" data-open-modal="turn-s2">
+            <img src="../assets/cutouts/pets/pet_15_s2.webp" alt="Emerald-Flame Winged Mecha" loading="lazy" class="max-h-full max-w-full object-contain" />
+          </div>
+          <div><div class="text-sm font-bold text-[#fbf7ef]">Emerald-Flame Winged Mecha</div><div class="text-[11px] text-emerald-200/75">Site Anchor Evolution</div></div>
+        </div>
+        <div class="rounded-2xl border-2 border-amber-300/60 bg-gradient-to-b from-[#0f291e] to-[#081711] p-3.5 flex flex-col justify-between space-y-3">
+          <div class="font-mono text-[10px] text-[#ffd285] font-bold">STAGE 3 · APEX (2.8m)</div>
+          <div class="aspect-square rounded-xl bg-[#06120d] p-2 flex items-center justify-center overflow-hidden cursor-pointer" data-open-modal="solo">
+            <img src="../assets/solo_s3/solo_15.webp" alt="Aegis Eco-Titan Prime" loading="lazy" class="w-full h-full object-contain" />
+          </div>
+          <div><div class="text-sm font-bold text-[#ffd285]">Aegis Eco-Titan Prime</div><div class="text-[11px] text-emerald-100/85">ACVE 7/7 Solo Cutout</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 6: COLLECTOR'S FOLIO PLATES (HERO SPLASH · RUNE PLATE · P4 SAKUGA · P5 DUO BOND) -->
+    <section id="folio-plates" class="glass p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="font-mono text-xs text-[#ffd285] font-bold">COLLECTOR'S FOLIO ART PLATES · 4 BESPOKE EDITIONS</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#fbf7ef]">Hero Splash, Ultimate Rune Plate, P4 3-Beat Sakuga &amp; P5 Duo Bond</h2>
+        </div>
+        <span class="text-xs text-emerald-200/75">Click any plate to inspect fullscreen</span>
+      </div>
+      <div class="grid gap-3 md:grid-cols-3"><div class="rounded-xl bg-[#07150f] border border-amber-300/25 p-3">
+          <div class="font-mono text-[10px] font-bold text-[#ffd285]">BEAT 01 · SAKUGA FRAME</div>
+          <p class="text-xs text-emerald-100/85 mt-1 leading-relaxed">Forehead crystal &amp; 8-pointed emerald star core lock onto tangled dark briars; twin rune gears charge at 100%.</p>
+        </div>
+<div class="rounded-xl bg-[#07150f] border border-amber-300/25 p-3">
+          <div class="font-mono text-[10px] font-bold text-[#ffd285]">BEAT 02 · SAKUGA FRAME</div>
+          <p class="text-xs text-emerald-100/85 mt-1 leading-relaxed">Crystal X-wings flare wide mid-air, projecting a spiraling emerald wave through 3 concentric golden-emerald arcane rings.</p>
+        </div>
+<div class="rounded-xl bg-[#07150f] border border-amber-300/25 p-3">
+          <div class="font-mono text-[10px] font-bold text-[#ffd285]">BEAT 03 · SAKUGA FRAME</div>
+          <p class="text-xs text-emerald-100/85 mt-1 leading-relaxed">Zero-recoil landing in the restored sunlit ravine as every dark vine dissolves into glowing emerald stardust &amp; young saplings.</p>
+        </div></div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-amber-300/35 bg-[#07150f] overflow-hidden cursor-pointer" data-open-modal="splash">
+          <div class="px-3 py-2 border-b border-amber-300/15 font-mono text-[10px] font-bold text-[#ffd285]">HERO SPLASH · 3:4</div>
+          <img src="../assets/folio/hero_splash/splash_15.webp" alt="#15 Hero Splash" loading="lazy" class="w-full aspect-[3/4] object-cover hover:brightness-105 transition" />
+        </div>
+        <div class="rounded-2xl border border-emerald-400/30 bg-[#07150f] overflow-hidden cursor-pointer" data-open-modal="rune">
+          <div class="px-3 py-2 border-b border-emerald-400/15 font-mono text-[10px] font-bold text-emerald-300">ULTIMATE RUNE PLATE · 2:3</div>
+          <img src="../assets/folio/rune_plates/rune_15.webp" alt="#15 Ultimate Rune Plate" loading="lazy" class="w-full aspect-[3/4] object-cover hover:brightness-105 transition" />
+        </div>
+        <div class="rounded-2xl border border-cyan-300/30 bg-[#07150f] overflow-hidden cursor-pointer" data-open-modal="p4">
+          <div class="px-3 py-2 border-b border-cyan-300/15 font-mono text-[10px] font-bold text-[#79d8e6]">P4 · 3-BEAT SAKUGA</div>
+          <img src="../assets/folio/p4_action/p4_15.webp" alt="#15 P4 Action Sequence" loading="lazy" class="w-full aspect-[3/4] object-cover hover:brightness-105 transition" />
+        </div>
+        <div class="rounded-2xl border border-amber-300/35 bg-[#07150f] overflow-hidden cursor-pointer" data-open-modal="p5">
+          <div class="px-3 py-2 border-b border-amber-300/15 font-mono text-[10px] font-bold text-[#ffd285]">P5 · DUO BOND SYNERGY</div>
+          <img src="../assets/folio/p5_duobond/p5_15.webp" alt="#15 P5 Duo Bond" loading="lazy" class="w-full aspect-[3/4] object-cover hover:brightness-105 transition" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 7: 21:9 EVOLUTION BANNER & 16:9 CINEMA MP4 STAGE -->
+    <section class="glass p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div class="font-mono text-xs text-[#8cf0bd]">🖼️ 21:9 EVOLUTION BOND BANNER · TRAINER + S1 → S2 → S3</div>
@@ -102,37 +466,33 @@
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" class="stage-pill" data-banner-variant="personalised" aria-pressed="true">🏷️ Personalised</button>
           <button type="button" class="stage-pill" data-banner-variant="textfree" aria-pressed="false">🌄 Text-Free</button>
-          <button type="button" id="open-banner-modal-btn" class="stage-pill !border-cyan-300/45 !text-[#79d8e6] hover:!border-[#ffd285]">🔍 Fullscreen</button>
+          <button type="button" id="open-banner-modal-btn" class="stage-pill !border-cyan-300/45 !text-[#79d8e6]">🔍 Fullscreen</button>
         </div>
       </div>
       <div class="relative rounded-2xl overflow-hidden border border-amber-300/40 bg-[#060f0b] aspect-[21/9]">
-        <img id="evolution-banner-img" src="../assets/banners/personalised/BANNER_15_CheahHaoFung_Personalised_21x9.jpg" data-pers="../assets/banners/personalised/BANNER_15_CheahHaoFung_Personalised_21x9.jpg" data-clean="../assets/banners/textfree/BANNER_15_CheahHaoFung_TextFree_21x9.jpg" alt="#15 Cheah Hao Fung 21:9 Evolution Bond Banner" loading="lazy" class="w-full h-full object-cover cursor-pointer" />
+        <img id="evolution-banner-img" src="../assets/banners/personalised/BANNER_15_CheahHaoFung_Personalised_21x9.jpg" data-pers="../assets/banners/personalised/BANNER_15_CheahHaoFung_Personalised_21x9.jpg" data-clean="../assets/banners/textfree/BANNER_15_CheahHaoFung_TextFree_21x9.jpg" alt="#15 21:9 Evolution Bond Banner" loading="lazy" class="w-full h-full object-cover cursor-pointer" />
       </div>
     </section>
 
-    <!-- 2. 16:9 Grand Pet Ultimate Spell Cinema Stage & Plug-and-Play MP4 Slot -->
-    <section class="glass p-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <section class="glass p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div class="font-mono text-xs text-[#79d8e6]">⚡ 16:9 GRAND PET ULTIMATE SPELL STAGE &amp; ANIMATION CINEMA</div>
-          <h2 class="font-display text-2xl font-bold text-[#fbf7ef]">Eco-Rune Emerald Pulse — Emerald-X Mecha</h2>
+          <div class="font-mono text-xs text-[#79d8e6]">⚡ 16:9 GRAND PET ULTIMATE ANIMATION CINEMA</div>
+          <h2 class="font-display text-2xl font-bold text-[#fbf7ef]">Eco-Rune Emerald Pulse — Aegis Eco-Titan Prime</h2>
         </div>
-        <div class="flex flex-wrap items-center gap-2"><button type="button" id="toggle-ult-stage-btn" class="stage-pill !border-amber-300/50 !text-[#ffd285]">🖼️ View 16:9 Ultimate Backdrop</button><span class="font-mono text-xs rounded-full border border-cyan-300/40 bg-[#0b1d22] px-3 py-1 text-[#79d8e6]">MP4: ../assets/animations/guardian_15.mp4</span></div>
+        <button type="button" id="toggle-ult-stage-btn" class="stage-pill !border-amber-300/50 !text-[#ffd285]">🖼️ View 16:9 Ultimate Backdrop</button>
       </div>
       <div class="relative rounded-2xl overflow-hidden border border-amber-300/45 bg-[#060f0b] aspect-video flex items-center justify-center">
         <video id="ult-video" autoplay muted loop controls playsinline class="w-full h-full object-cover" poster="../assets/ultimate_backdrops/ULT_15_EmeraldXMecha_16x9.jpg" onerror="this.style.display='none'; document.getElementById('ult-stage').classList.remove('hidden');">
           <source src="../assets/animations/guardian_15.mp4" type="video/mp4" />
         </video>
         <div id="ult-stage" class="hidden absolute inset-0">
-          <img src="../assets/ultimate_backdrops/ULT_15_EmeraldXMecha_16x9.jpg" alt="Eco-Rune Emerald Pulse 16:9 Ultimate Backdrop" class="w-full h-full object-cover" />
-          <div class="absolute bottom-3 left-3 right-3 rounded-xl bg-[#07130e]/85 border border-amber-300/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 backdrop-blur-sm">
-            <div><span class="font-mono text-[11px] text-[#ffd285] font-bold">⚡ Eco-Rune Emerald Pulse</span> <span class="text-xs text-[#c0d3c8] ml-2">Save <code class="text-[#8cf0bd]">assets/animations/guardian_15.mp4</code> to auto-play animation here!</span></div>
-          </div>
+          <img src="../assets/ultimate_backdrops/ULT_15_EmeraldXMecha_16x9.jpg" alt="Eco-Rune Emerald Pulse 16:9 Ultimate Backdrop" class="w-full h-full object-cover" loading="lazy" />
         </div>
       </div>
     </section>
 
-    <!-- 3. Dual-Edition Collector Posters (Series A & B) -->
+    <!-- ACT 8: DUAL-EDITION COLLECTOR POSTERS (SERIES A & B) -->
     <section class="glass p-6">
       <div class="font-mono text-xs text-[#ffd285] mb-1">🏆 DUAL-EDITION COLLECTOR POSTERS</div>
       <h2 class="font-display text-2xl font-bold text-[#fbf7ef] mb-4">Series A Editorial Champion &amp; Series B Cinematic Ultimate</h2>
@@ -142,32 +502,25 @@
       </div>
     </section>
 
-    <!-- 4. Partner Pet 4-Stage Evolution & Turnaround -->
-    <section class="glass p-6 space-y-5">
-      <div class="font-mono text-xs text-[#8cf0bd]">🐾 PARTNER PET 4-STAGE EVOLUTION &amp; CHARACTER TURNAROUND</div>
-      <div class="grid gap-4 lg:grid-cols-2">
-        <div class="rounded-2xl overflow-hidden bg-[#f6f3ec] p-1.5 border border-emerald-400/35"><img src="../assets/pet_evo/pet_evo_15.jpg" alt="4-Stage Evolution" loading="lazy" class="w-full rounded-xl" /></div>
-        <div class="rounded-2xl overflow-hidden bg-[#f6f3ec] p-1.5 border border-amber-300/35"><img src="../assets/students/STUDENT_15_CheahHaoFung_Turnaround.jpg" alt="3-View Turnaround" loading="lazy" class="w-full rounded-xl" /></div>
-      </div>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"><div class="rounded-xl border border-emerald-400/25 bg-[#0b1813] p-3.5"><div class="font-mono text-[10px] text-[#ffd285]">Stage 0 · Spirit Egg</div><div class="font-bold text-sm text-[#8cf0bd] mt-0.5">Chrono-Gear Egg</div><p class="text-xs text-[#c0d3c8] mt-1">A metallic-grey and crimson core egg etched with glowing emerald-green runes.</p></div><div class="rounded-xl border border-emerald-400/25 bg-[#0b1813] p-3.5"><div class="font-mono text-[10px] text-[#ffd285]">Stage 1 · Hatchling</div><div class="font-bold text-sm text-[#8cf0bd] mt-0.5">Mini X-Bot Sprout</div><p class="text-xs text-[#c0d3c8] mt-1">A super-cute boxy chibi robot with a glowing red X-visor, mini red cape, and a sprouting green leaf antenna.</p></div><div class="rounded-xl border border-emerald-400/25 bg-[#0b1813] p-3.5"><div class="font-mono text-[10px] text-[#ffd285]">Stage 2 · Mid-Evolution (Site Anchor)</div><div class="font-bold text-sm text-[#8cf0bd] mt-0.5">Emerald-Flame Winged Mecha</div><p class="text-xs text-[#c0d3c8] mt-1">The official San Jie Pet Gallery form: armored chibi mecha with red X-visor, energy wings, green-rune greatsword, and emerald flames.</p></div><div class="rounded-xl border border-emerald-400/25 bg-[#0b1813] p-3.5"><div class="font-mono text-[10px] text-[#ffd285]">Stage 3 · Grand Guardian</div><div class="font-bold text-sm text-[#8cf0bd] mt-0.5">Aegis Eco-Titan Prime</div><p class="text-xs text-[#c0d3c8] mt-1">Sweeping crimson-and-emerald crystal wings and a solar-restoration resonance aura that lifts fallen trees and shields every friend.</p></div></div>
-    </section>
-
-    <!-- 5. Interlinked Classmate Footer -->
+    <!-- INTERLINKED CLASSMATE & RECONCILED REALM SQUAD FOOTER -->
     <section class="glass p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <a href="guardian-14-lee-qiu-rong.html" class="rounded-2xl border border-emerald-400/30 bg-[#0c1b15] px-4 py-3 hover:border-[#ffd285]">
           <div class="font-mono text-[10px] text-[#8cf0bd]">◀ PREVIOUS GUARDIAN</div>
           <div class="font-display font-bold text-sm text-[#fbf7ef]">#14 Lee Qiu Rong (李秋容)</div>
         </a>
-        <a href="../index.html" class="rounded-full bg-[#152d23] border border-amber-300/40 px-5 py-2.5 text-xs font-bold text-[#ffd285]">🏰 Back to All 17 Guardians</a>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="../index.html" class="rounded-full bg-[#152d23] border border-amber-300/40 px-4 py-2 text-xs font-bold text-[#ffd285]">🏰 Main Hub</a>
+          <a href="../hyperframe.html?mode=realms&amp;realm=celestial" class="rounded-full bg-[#10261e] border border-emerald-400/40 px-4 py-2 text-xs font-bold text-[#8cf0bd]">⚡ Celestial Vanguard Squad Film</a>
+        </div>
         <a href="guardian-16-chan-shi-ye.html" class="rounded-2xl border border-amber-300/40 bg-[#14271f] px-4 py-3 text-right hover:brightness-110">
           <div class="font-mono text-[10px] text-[#ffd285]">NEXT GUARDIAN ▶</div>
           <div class="font-display font-bold text-sm text-[#fbf7ef]">#16 Chan Shi Ye (陈施晔)</div>
         </a>
       </div>
       <div class="pt-3 border-t border-emerald-400/15">
-        <div class="font-mono text-[11px] text-[#8cf0bd] mb-2">🌿 VERDANT SANCTUARY SQUADMATES</div>
-        <div class="flex flex-wrap gap-2"><a href="guardian-05-kua-jun-ming.html" class="flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#0c1b15] px-3 py-2 hover:border-[#ffd285]"><span class="font-mono text-xs text-[#ffd285] font-bold">#05</span><span class="text-xs font-semibold text-[#fbf7ef]">Kua Jun Ming (葛峻铭)</span></a><a href="guardian-07-boey-yi-ren.html" class="flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#0c1b15] px-3 py-2 hover:border-[#ffd285]"><span class="font-mono text-xs text-[#ffd285] font-bold">#07</span><span class="text-xs font-semibold text-[#fbf7ef]">Boey Yi Ren (梅译仁)</span></a><a href="guardian-09-gisele-khoo.html" class="flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#0c1b15] px-3 py-2 hover:border-[#ffd285]"><span class="font-mono text-xs text-[#ffd285] font-bold">#09</span><span class="text-xs font-semibold text-[#fbf7ef]">Gisele Khoo Kai Yin (邱恺音)</span></a><a href="guardian-13-lee-ming-hui.html" class="flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#0c1b15] px-3 py-2 hover:border-[#ffd285]"><span class="font-mono text-xs text-[#ffd285] font-bold">#13</span><span class="text-xs font-semibold text-[#fbf7ef]">Lee Ming Hui (李明穗)</span></a></div>
+        <div class="font-mono text-[11px] text-[#8cf0bd] mb-2">✨ CELESTIAL VANGUARD SQUADMATES · Celestial Vanguard Starlight Chorus</div>
+        <div class="flex flex-wrap gap-2"><a href="guardian-08-lee-khang-kok.html" class="flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#0c1b15] px-3 py-2 hover:border-[#ffd285] transition"><img src="../assets/cutouts/trainers/tr_08.webp" alt="Lee Khang Kok" class="w-7 h-7 rounded-full object-cover object-top bg-[#06120d] border border-amber-300/35" loading="lazy" /><span class="font-mono text-xs text-[#ffd285] font-bold">#08</span><span class="text-xs font-semibold text-[#fbf7ef]">Lee Khang Kok (李强国)</span></a><a href="guardian-09-gisele-khoo.html" class="flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#0c1b15] px-3 py-2 hover:border-[#ffd285] transition"><img src="../assets/cutouts/trainers/tr_09.webp" alt="Gisele Khoo Kai Yin" class="w-7 h-7 rounded-full object-cover object-top bg-[#06120d] border border-amber-300/35" loading="lazy" /><span class="font-mono text-xs text-[#ffd285] font-bold">#09</span><span class="text-xs font-semibold text-[#fbf7ef]">Gisele Khoo Kai Yin (邱恺音)</span></a><a href="guardian-12-chong-jing-cheng.html" class="flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#0c1b15] px-3 py-2 hover:border-[#ffd285] transition"><img src="../assets/cutouts/trainers/tr_12.webp" alt="Chong Jing Cheng" class="w-7 h-7 rounded-full object-cover object-top bg-[#06120d] border border-amber-300/35" loading="lazy" /><span class="font-mono text-xs text-[#ffd285] font-bold">#12</span><span class="text-xs font-semibold text-[#fbf7ef]">Chong Jing Cheng (张敬诚)</span></a><a href="guardian-16-chan-shi-ye.html" class="flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#0c1b15] px-3 py-2 hover:border-[#ffd285] transition"><img src="../assets/cutouts/trainers/tr_16.webp" alt="Chan Shi Ye" class="w-7 h-7 rounded-full object-cover object-top bg-[#06120d] border border-amber-300/35" loading="lazy" /><span class="font-mono text-xs text-[#ffd285] font-bold">#16</span><span class="text-xs font-semibold text-[#fbf7ef]">Chan Shi Ye (陈施晔)</span></a></div>
       </div>
       <div class="pt-3 border-t border-emerald-400/15">
         <div class="font-mono text-[11px] text-[#ffd285] mb-2">JUMP TO ANY SAN JIE GUARDIAN (#01–#17)</div>
@@ -175,29 +528,190 @@
       </div>
     </section>
   </main>
-  <div id="bg-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="glass max-w-5xl w-full p-4 sm:p-5 border-amber-300/50">
+
+  <!-- Unified Fullscreen Artwork Lightbox -->
+  <div id="bg-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Artwork Preview Lightbox">
+    <div class="glass-gold max-w-5xl w-full p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div id="bg-modal-title" class="font-display text-lg font-bold text-[#ffd285]">#15 Cheah Hao Fung (谢昊峰) · 16:9 Action Profile Backdrop</div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-modal-key="banner-pers" data-modal-src="../assets/banners/personalised/BANNER_15_CheahHaoFung_Personalised_21x9.jpg" data-modal-label="21:9 Personalised Evolution Bond Banner" class="stage-pill" aria-pressed="false">21:9 Banner</button>
-          <button type="button" data-modal-key="banner-clean" data-modal-src="../assets/banners/textfree/BANNER_15_CheahHaoFung_TextFree_21x9.jpg" data-modal-label="21:9 Text-Free Panoramic Banner" class="stage-pill" aria-pressed="false">21:9 Text-Free</button>
-          <button type="button" data-modal-key="bg" data-modal-src="../assets/profile_backdrops/BG_15_CheahHaoFung_EmeraldXMecha_Action_16x9.jpg" data-modal-label="16:9 Action Profile Backdrop" class="stage-pill" aria-pressed="true">Profile Backdrop</button>
-          <button type="button" data-modal-key="ult" data-modal-src="../assets/ultimate_backdrops/ULT_15_EmeraldXMecha_16x9.jpg" data-modal-label="16:9 Ultimate Spell Backdrop" class="stage-pill" aria-pressed="false">Ultimate Backdrop</button>
-          <button type="button" data-modal-key="poster-a" data-modal-src="../assets/posters/series_a/SERIES_A_15_CheahHaoFung_Editorial_A4.jpg" data-modal-label="Series A Editorial Champion Poster" class="stage-pill" aria-pressed="false">Series A</button>
-          <button type="button" data-modal-key="poster-b" data-modal-src="../assets/posters/series_b/SERIES_B_15_CheahHaoFung_Cinema_A4.jpg" data-modal-label="Series B Cinematic Ultimate Poster" class="stage-pill" aria-pressed="false">Series B</button>
+        <div id="bg-modal-title" class="font-display text-lg font-bold text-[#ffd285]">#15 Cheah Hao Fung · Preview</div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-modal-key="splash" data-modal-src="../assets/folio/hero_splash/splash_15.webp" data-modal-label="Hero Splash Art (3:4)" class="stage-pill" aria-pressed="false">Hero Splash</button>
+          <button type="button" data-modal-key="rune" data-modal-src="../assets/folio/rune_plates/rune_15.webp" data-modal-label="Ultimate Rune Plate (2:3)" class="stage-pill" aria-pressed="false">Rune Plate</button>
+          <button type="button" data-modal-key="p4" data-modal-src="../assets/folio/p4_action/p4_15.webp" data-modal-label="P4 3-Beat Sakuga Action Sequence" class="stage-pill" aria-pressed="false">P4 Sakuga</button>
+          <button type="button" data-modal-key="p5" data-modal-src="../assets/folio/p5_duobond/p5_15.webp" data-modal-label="P5 Duo Bond Synergy" class="stage-pill" aria-pressed="false">P5 Duo Bond</button>
+          <button type="button" data-modal-key="solo" data-modal-src="../assets/solo_s3/solo_15.webp" data-modal-label="Solo S3 Unclipped Cutout" class="stage-pill" aria-pressed="false">Solo S3</button>
+          <button type="button" data-modal-key="egg" data-modal-src="../assets/eggs/egg_15.webp" data-modal-label="Stage 0 Spirit Egg — Chrono-Gear Egg" class="stage-pill" aria-pressed="false">Spirit Egg</button>
+          <button type="button" data-modal-key="sketch" data-modal-src="../assets/sketches/sketch_15.webp" data-modal-label="Original Classroom Pencil Sketch" class="stage-pill" aria-pressed="false">Sketch</button>
+          <button type="button" data-modal-key="turn-s1" data-modal-src="../assets/turnarounds_rgba/pets/pet_15_s1_4view.webp" data-modal-label="Stage 1 4-View Transparent Turnaround" class="stage-pill" aria-pressed="false">S1 4-View</button>
+          <button type="button" data-modal-key="turn-s2" data-modal-src="../assets/turnarounds_rgba/pets/pet_15_s2_4view.webp" data-modal-label="Stage 2 4-View Transparent Turnaround" class="stage-pill" aria-pressed="false">S2 4-View</button>
+          <button type="button" data-modal-key="banner-pers" data-modal-src="../assets/banners/personalised/BANNER_15_CheahHaoFung_Personalised_21x9.jpg" data-modal-label="21:9 Personalised Banner" class="stage-pill" aria-pressed="false">21:9 Banner</button>
+          <button type="button" data-modal-key="banner-clean" data-modal-src="../assets/banners/textfree/BANNER_15_CheahHaoFung_TextFree_21x9.jpg" data-modal-label="21:9 Text-Free Banner" class="stage-pill" aria-pressed="false">21:9 Clean</button>
+          <button type="button" data-modal-key="bg" data-modal-src="../assets/profile_backdrops/BG_15_CheahHaoFung_EmeraldXMecha_Action_16x9.jpg" data-modal-label="16:9 Action Profile Backdrop" class="stage-pill" aria-pressed="true">Backdrop</button>
+          <button type="button" data-modal-key="ult" data-modal-src="../assets/ultimate_backdrops/ULT_15_EmeraldXMecha_16x9.jpg" data-modal-label="16:9 Ultimate Backdrop" class="stage-pill" aria-pressed="false">Ultimate</button>
+          <button type="button" data-modal-key="poster-a" data-modal-src="../assets/posters/series_a/SERIES_A_15_CheahHaoFung_Editorial_A4.jpg" data-modal-label="Series A Editorial Poster" class="stage-pill" aria-pressed="false">Series A</button>
+          <button type="button" data-modal-key="poster-b" data-modal-src="../assets/posters/series_b/SERIES_B_15_CheahHaoFung_Cinema_A4.jpg" data-modal-label="Series B Cinema Poster" class="stage-pill" aria-pressed="false">Series B</button>
           <button type="button" id="close-bg-modal-btn" class="stage-pill !text-[#ffd285]">✕ Close</button>
         </div>
       </div>
       <div class="bg-[#060f0b] rounded-xl p-2 border border-emerald-400/20 flex justify-center">
-        <img id="bg-modal-img" src="../assets/profile_backdrops/BG_15_CheahHaoFung_EmeraldXMecha_Action_16x9.jpg" alt="16:9 Backdrop Preview" class="max-h-[76vh] w-auto rounded-lg shadow-2xl" />
+        <img id="bg-modal-img" src="../assets/profile_backdrops/BG_15_CheahHaoFung_EmeraldXMecha_Action_16x9.jpg" alt="Preview" class="max-h-[75vh] w-auto rounded-lg object-contain shadow-2xl" />
       </div>
     </div>
   </div>
 
+  <script id="guardian-film-data" type="application/json">{"guardian": {"id": "15", "slug": "guardian-15-cheah-hao-fung.html", "en": "Cheah Hao Fung", "zh": "谢昊峰", "pet": "Emerald-X Mecha", "s3Name": "Aegis Eco-Titan Prime", "eggName": "Chrono-Gear Egg", "s1Name": "Mini X-Bot Sprout (迷你翠芽機)", "s2Name": "Emerald-Flame Winged Mecha", "habitat": "Briar-Root Forest Canyon", "virtue": "Love Earth", "relicEn": "Eco-Rune Greatsword", "relicZh": "生態符文巨劍", "realm": "celestial", "realmLabel": "Realm IV: Celestial Vanguard", "accent": "#10b981", "heights": {"s1": 0.5, "trainer": 1.45, "s2": 1.6, "s3": 2.8}, "motto": "True strength builds up and protects life!", "mottoZh": "「真正的力量，是用來建設與守護生命的！」", "ult": "Eco-Rune Emerald Pulse", "ultTitle": "EMERALD RESTORATION WAVE", "ultZh": "生態符文翡翠淨化斬", "ultRange": "CANYON-WIDE", "evoTrig": "Protecting a sapling grove through a Glitch storm.", "power": "Clears thorny glitch brambles while keeping every sapling safe.", "handDrawn": "Colored-pencil armored mecha with red X-visor, red wing/cape on the left, green lightning on the right, labeled 'green'.", "kaiNoteEn": "Dear Hao Fung, your Emerald-X Mecha used its mighty energy wings to lift fallen saplings and protect everyone: true heroic engineering!", "kaiNoteZh": "親愛的昊峰，你的翡翠 X 機甲用強大的能量之翼扶起倒下的樹苗並守護大家: : 這就是真正的英雄工程師精神！", "totalPower": 450, "stats": {"ATK": 96, "DEF": 94, "SPD": 84, "MAG": 86, "BND": 90}, "beats": ["Forehead crystal & 8-pointed emerald star core lock onto tangled dark briars; twin rune gears charge at 100%.", "Crystal X-wings flare wide mid-air, projecting a spiraling emerald wave through 3 concentric golden-emerald arcane rings.", "Zero-recoil landing in the restored sunlit ravine as every dark vine dissolves into glowing emerald stardust & young saplings."], "pyCode": "briars_cleared = 0\nfor sector in canyon_sectors:\n    eco_titan.restore_saplings(sector)\n    briars_cleared += 1", "stages": [{"stage": "Stage 0 · Spirit Egg", "name": "Chrono-Gear Egg", "desc": "A metallic-grey and crimson core egg etched with glowing emerald-green runes."}, {"stage": "Stage 1 · Hatchling", "name": "Mini X-Bot Sprout", "desc": "A super-cute boxy chibi robot with a glowing red X-visor, mini red cape, and a sprouting green leaf antenna."}, {"stage": "Stage 2 · Mid-Evolution (Site Anchor)", "name": "Emerald-Flame Winged Mecha", "desc": "The official San Jie Pet Gallery form: armored chibi mecha with red X-visor, energy wings, green-rune greatsword, and emerald flames."}, {"stage": "Stage 3 · Grand Guardian", "name": "Aegis Eco-Titan Prime", "desc": "Sweeping crimson-and-emerald crystal wings and a solar-restoration resonance aura that lifts fallen trees and shields every friend."}], "hyperframes": ["../assets/hyperframes/guardians/hf_15_kf0.webp", "../assets/hyperframes/guardians/hf_15_kf1.webp", "../assets/hyperframes/guardians/hf_15_kf2.webp", "../assets/hyperframes/guardians/hf_15_kf3.webp", "../assets/hyperframes/guardians/hf_15_kf4.webp", "../assets/hyperframes/guardians/hf_15_kf5.webp"], "imgHabitat": "../assets/habitats/hab_15.webp", "imgSketch": "../assets/sketches/sketch_15.webp", "imgEgg": "../assets/eggs/egg_15.webp", "imgPetS1Cutout": "../assets/cutouts/pets/pet_15_s1.webp", "imgPetS2Cutout": "../assets/cutouts/pets/pet_15_s2.webp", "imgSoloS3": "../assets/solo_s3/solo_15.webp", "imgTrainerCutout": "../assets/cutouts/trainers/tr_15.webp"}, "realm": {"id": "celestial", "num": 4, "name": "Celestial Vanguard", "zh": "星穹先鋒與彩虹星雲", "elev": "1,050m", "icon": "✨", "accent": "#c084fc", "ids": ["08", "09", "12", "15", "16"], "descEn": "Five sky-chasm champions unite dawn-fire dragons, fairy orchards, stitch-light runes, emerald eco-titans, and nebula star-yarn bridges across all four realms.", "descZh": "五位星穹先鋒匯聚赤龍、星莓仙狐、縫光精靈、翡翠機甲與星紗獨角貓，織就跨越四境的彩虹星橋。", "comboTitle": "Celestial Vanguard Starlight Chorus", "comboZh": "星穹先鋒極光大合唱", "comboTrigger": "Iron-Heart Rope, Star-Berry Basket, Stitch-Light Sketchbook, Eco-Rune Core, and Nebula Yarn sync above the Twilight Sky-Chasm.", "comboEffect": "Weaves a five-color constellation spiral uniting dawn-fire, fairy petals, amethyst stitch-prisms, emerald hex-shields, and rainbow sky-bridges across all four realms.", "comboPy": "chorus = ['Bro','Berrie','MimikSpark','EmeraldX','Caticorn']; unite_all_realms(chorus, bond=100)", "comboPyOut": ">> [REALM IV SYNC] 5-Guardian Starlight Chorus united! Rainbow Sky-Bridge spans all 4 Realms.", "hyperframes": ["../assets/hyperframes/squads/realm4_kf0.webp", "../assets/hyperframes/squads/realm4_kf1.webp", "../assets/hyperframes/squads/realm4_kf2.webp", "../assets/hyperframes/squads/realm4_kf3.webp", "../assets/hyperframes/squads/realm4_kf4.webp", "../assets/hyperframes/squads/realm4_kf5.webp"]}, "squadLookup": [{"id": "08", "en": "Lee Khang Kok", "slug": "guardian-08-lee-khang-kok.html", "tr": "../assets/cutouts/trainers/tr_08.webp"}, {"id": "09", "en": "Gisele Khoo Kai Yin", "slug": "guardian-09-gisele-khoo.html", "tr": "../assets/cutouts/trainers/tr_09.webp"}, {"id": "12", "en": "Chong Jing Cheng", "slug": "guardian-12-chong-jing-cheng.html", "tr": "../assets/cutouts/trainers/tr_12.webp"}, {"id": "15", "en": "Cheah Hao Fung", "slug": "guardian-15-cheah-hao-fung.html", "tr": "../assets/cutouts/trainers/tr_15.webp"}, {"id": "16", "en": "Chan Shi Ye", "slug": "guardian-16-chan-shi-ye.html", "tr": "../assets/cutouts/trainers/tr_16.webp"}], "anatomy": [{"code": "01 // FOREHEAD CREST", "title": "Eco-Scanner Optics", "x": 51, "y": 15, "desc": "Maps canyon terrain and locks onto leaning saplings so no living plant is ever harmed during high-power casts."}, {"code": "02 // 8-POINT STAR CORE", "title": "Solar-Bond Reactor", "x": 48, "y": 32, "desc": "Converts canopy sunlight and Trainer Hao Fung's bond resonance into clean emerald restoration energy."}, {"code": "03 // SERVO GAUNTLETS", "title": "Feather-Touch Grip", "x": 33, "y": 53, "desc": "Strong enough to lift canyon boulders, yet calibrated to prop up fragile young seedlings without bruising a leaf."}, {"code": "04 // X-WING ARRAY", "title": "Hex-Shield Projectors", "x": 77, "y": 20, "desc": "Six crimson-trimmed emerald blades flare into an X-frame for silent canyon flight and wide hexagonal Aegis domes."}, {"code": "05 // DORSAL MANIFOLD", "title": "Dual-Palm Sync Relay", "x": 65, "y": 38, "desc": "Rear diamond crystal links wirelessly to Hao Fung's palm runes for zero-lag co-op spellcasting."}, {"code": "06 // KNEE CONDUIT GEMS", "title": "Zero-Recoil Stabilizers", "x": 62, "y": 68, "desc": "Absorbs landing shock across mossy canyon floors while channeling purifying energy into the soil roots."}]}</script>
+  <script src="../js/hyperframe-engine.js"></script>
   <script>
     (function () {
-      let stage = 1;
+      const DATA = JSON.parse(document.getElementById("guardian-film-data").textContent);
+      const G = DATA.guardian;
+      const R = DATA.realm;
+      const SQ = DATA.squadLookup || [];
+
+      // ================================================================
+      // 1. CONTINUOUS 3-CHAPTER PERSONAL HYPERFRAME FILM
+      // ================================================================
+      const navPill = document.getElementById("nav-charge-pill");
+      const trainerDock = document.getElementById("g-trainer-dock");
+      const beatWrap = document.getElementById("g-beat-wrap");
+      const badgeMain = document.getElementById("g-badge-main");
+      const badgeSub = document.getElementById("g-badge-sub");
+      const beatTitle = document.getElementById("g-beat-title");
+      const beatSub = document.getElementById("g-beat-sub");
+      const beatDesc = document.getElementById("g-beat-desc");
+      const beatCode = document.getElementById("g-beat-code");
+      const squadChipsEl = document.getElementById("g-squad-chips");
+      const segLabel = document.getElementById("g-seg-label");
+      const slider = document.getElementById("g-slider");
+      const pctEl = document.getElementById("g-pct");
+      const playBtn = document.getElementById("g-play-btn");
+      const trBtn = document.getElementById("g-trainer-btn");
+      const fxBtn = document.getElementById("g-fx-btn");
+      const chimeBtn = document.getElementById("g-chime-btn");
+      const jumpBtns = Array.from(document.querySelectorAll("[data-film-jump]"));
+
+      const segments = [
+        {
+          id: "evo",
+          label: "CH 1 · ORIGIN & EVOLUTION",
+          type: "evolution",
+          isSquad: false,
+          weight: 0.90,
+          realmKey: G.realm,
+          accent: G.accent,
+          habitat: G.imgHabitat,
+          sketch: G.imgSketch,
+          egg: G.imgEgg,
+          s1: G.imgPetS1Cutout,
+          s2: G.imgPetS2Cutout,
+          s3: G.imgSoloS3,
+          trainerSrc: G.imgTrainerCutout,
+          beats: SanJieHyperframe.buildEvolutionBeats(G),
+        },
+        {
+          id: "hf",
+          label: "CH 2 · 6-FRAME HYPERFRAME (KF0–KF5)",
+          type: "hyperframe6",
+          isSquad: false,
+          weight: 1.45,
+          realmKey: G.realm,
+          accent: G.accent,
+          frames: G.hyperframes,
+          trainerSrc: G.imgTrainerCutout,
+          beats: SanJieHyperframe.buildGuardianSixBeats(G, ""),
+        },
+        {
+          id: "squad",
+          label: `CH 3 · ${R.name.toUpperCase()} SQUAD FINALE`,
+          type: "hyperframe6",
+          isSquad: true,
+          weight: 1.05,
+          realmKey: R.id,
+          accent: R.accent,
+          frames: R.hyperframes,
+          trainerSrc: null,
+          isRealmFinale: true,
+          beats: SanJieHyperframe.buildRealmSquadBeats(R),
+        },
+      ];
+
+      const stage = new SanJieHyperframe.ContinuousHyperframeStage({
+        runwayEl: document.getElementById("hyperframe-film"),
+        canvas: document.getElementById("g-hf-canvas"),
+        scrollDriven: true,
+        vhPerUnit: 220,
+        trainerOn: true,
+        fxOn: true,
+        onStateChange(st) {
+          const pct = Math.round(st.progress * 100);
+          pctEl.textContent = pct + "%";
+          if (navPill) navPill.textContent = "FILM " + pct + "%";
+          if (!stage.manualLock) slider.value = String(Math.round(st.progress * 1000));
+          playBtn.textContent = stage.playing ? "⏸ Pause" : "▶ Auto-Cinema";
+          playBtn.classList.toggle("is-active", stage.playing);
+          document.documentElement.style.setProperty("--hf-accent", st.accent || G.accent);
+
+          if (!st.changed) return;
+          const seg = st.seg;
+          const beat = st.beat || {};
+          segLabel.textContent = seg.label;
+          badgeMain.textContent = beat.badge || "";
+          badgeSub.textContent = beat.subBadge || "";
+          beatTitle.textContent = beat.title || "";
+          beatSub.textContent = beat.sub || "";
+          beatDesc.textContent = beat.desc || "";
+          beatCode.textContent = beat.code || "";
+          beatCode.style.display = beat.code ? "block" : "none";
+
+          const showTr = stage.trainerOn && !!seg.trainerSrc;
+          trainerDock.classList.toggle("is-visible", showTr);
+          beatWrap.classList.toggle("has-trainer", showTr);
+
+          if (seg.isRealmFinale && SQ.length) {
+            squadChipsEl.innerHTML = SQ.map(
+              (m) => `<a class="hf-sq-chip" href="${m.slug}"><img src="${m.tr}" alt="${m.en}" />#${m.id} ${m.en.split(" ")[0]}</a>`
+            ).join("");
+            squadChipsEl.style.display = "flex";
+          } else {
+            squadChipsEl.style.display = "none";
+          }
+
+          // Highlight nearest jump button
+          let best = 0;
+          jumpBtns.forEach((b, i) => {
+            if (st.progress + 0.02 >= parseFloat(b.dataset.filmJump)) best = i;
+          });
+          jumpBtns.forEach((b, i) => b.classList.toggle("is-active", i === best));
+        },
+      });
+      stage.setSegments(segments, 220);
+
+      jumpBtns.forEach((b) => b.addEventListener("click", () => stage.jumpTo(parseFloat(b.dataset.filmJump), true)));
+      slider.addEventListener("input", () => stage.setManualProgress(Number(slider.value) / 1000));
+      playBtn.addEventListener("click", () => stage.togglePlay());
+      trBtn.addEventListener("click", () => {
+        stage.trainerOn = !stage.trainerOn;
+        stage.lastKey = "";
+        trBtn.classList.toggle("is-active", stage.trainerOn);
+        trBtn.setAttribute("aria-pressed", String(stage.trainerOn));
+      });
+      fxBtn.addEventListener("click", () => {
+        stage.fxOn = !stage.fxOn;
+        fxBtn.classList.toggle("is-active", stage.fxOn);
+        fxBtn.setAttribute("aria-pressed", String(stage.fxOn));
+      });
+      chimeBtn.addEventListener("click", () => {
+        const next = chimeBtn.getAttribute("aria-pressed") !== "true";
+        stage.setChimes(next);
+        chimeBtn.textContent = next ? "🔊 Chimes" : "🔇 Chimes";
+        chimeBtn.classList.toggle("is-active", next);
+        chimeBtn.setAttribute("aria-pressed", String(next));
+      });
+
+      // ================================================================
+      // 2. 3D EVOLVING CARD FLIP (S1 -> S2 -> S3)
+      // ================================================================
+      let cardStage = 1;
       const card = document.getElementById("hero-evo-card");
       const inner = document.getElementById("hero-evo-inner");
       const img1 = document.getElementById("hero-img-s1");
@@ -208,41 +722,151 @@
 
       function applyFront(s) {
         if (s === 3) {
-          img1.classList.add("hidden");
-          img3.classList.remove("hidden");
+          img1.classList.add("hidden"); img3.classList.remove("hidden");
           badge.textContent = "👑 STAGE 3 · GRAND";
           badge.className = "absolute top-3 right-3 font-mono rounded-full bg-[#ffd285]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#161005] shadow";
           hint.textContent = "Click → Reset S1 ↻";
-          hint.className = "absolute bottom-3 right-3 font-mono rounded-full bg-[#08130e]/85 border border-amber-300/45 px-2.5 py-1 text-[10px] font-bold text-[#ffd285]";
         } else {
-          img3.classList.add("hidden");
-          img1.classList.remove("hidden");
+          img3.classList.add("hidden"); img1.classList.remove("hidden");
           badge.textContent = "🌱 STAGE 1 · BABY";
           badge.className = "absolute top-3 right-3 font-mono rounded-full bg-[#8cf0bd]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#08130e] shadow";
           hint.textContent = "Click → Flip S2 ↻";
-          hint.className = "absolute bottom-3 right-3 font-mono rounded-full bg-[#08130e]/85 border border-emerald-400/40 px-2.5 py-1 text-[10px] font-bold text-[#8cf0bd]";
         }
       }
-
-      function setStage(target) {
-        const prev = stage;
-        stage = target;
+      function setCardStage(target) {
+        const prev = cardStage; cardStage = target;
         const rot = target === 1 ? 0 : target === 2 ? 180 : 360;
         if (target === 1 || target === 3) {
-          if (prev === 3 && target === 1) {
-            setTimeout(() => { if (stage === 1) applyFront(1); }, 300);
-          } else {
-            applyFront(target);
-          }
+          if (prev === 3 && target === 1) setTimeout(() => { if (cardStage === 1) applyFront(1); }, 300);
+          else applyFront(target);
         }
-        card.dataset.stage = String(target);
         inner.style.transform = "rotateY(" + rot + "deg)";
-        pills.forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.setStage) === target)));
+        pills.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.setStage) === target)));
+      }
+      card.addEventListener("click", () => setCardStage(cardStage === 1 ? 2 : cardStage === 2 ? 3 : 1));
+      pills.forEach((b) => b.addEventListener("click", () => setCardStage(Number(b.dataset.setStage))));
+
+      // ================================================================
+      // 3. SOLO S3 & 4-VIEW TURNAROUND LAB + ANATOMY HOTSPOTS
+      // ================================================================
+      const soloStage = document.getElementById("solo-stage");
+      const soloImg = document.getElementById("solo-cutout-img");
+      const labSpec = document.getElementById("lab-spec-pill");
+      const bgBtns = Array.from(document.querySelectorAll("[data-bg-mode]"));
+      const labBtns = Array.from(document.querySelectorAll("[data-lab-src]"));
+      const hotspotDots = Array.from(document.querySelectorAll("[data-anatomy]"));
+      const anatomyCards = Array.from(document.querySelectorAll("[data-anatomy-card]"));
+      let hotspotsVisible = true;
+
+      bgBtns.forEach((b) => b.addEventListener("click", () => {
+        soloStage.classList.remove("bg-mode-obsidian", "bg-mode-parchment", "bg-mode-blueprint", "bg-mode-checker");
+        soloStage.classList.add(b.dataset.bgMode);
+        bgBtns.forEach((x) => x.classList.toggle("active", x === b));
+      }));
+
+      labBtns.forEach((b) => b.addEventListener("click", () => {
+        soloImg.src = b.dataset.labSrc;
+        labSpec.textContent = b.dataset.labLabel;
+        labBtns.forEach((x) => x.classList.toggle("active", x === b));
+        const isSolo = b.dataset.labMode === "solo";
+        hotspotDots.forEach((d) => d.classList.toggle("hidden", !isSolo || !hotspotsVisible));
+      }));
+
+      if (DATA.anatomy && DATA.anatomy.length) {
+        const aCode = document.getElementById("anatomy-code");
+        const aTitle = document.getElementById("anatomy-title");
+        const aDesc = document.getElementById("anatomy-desc");
+        function pickAnatomy(i) {
+          const a = DATA.anatomy[i] || DATA.anatomy[0];
+          aCode.textContent = a.code; aTitle.textContent = a.title; aDesc.textContent = a.desc;
+          hotspotDots.forEach((d, idx) => d.classList.toggle("selected", idx === i));
+          anatomyCards.forEach((c, idx) => {
+            c.classList.toggle("border-amber-300/60", idx === i);
+            c.classList.toggle("bg-emerald-500/15", idx === i);
+          });
+        }
+        hotspotDots.forEach((d) => d.addEventListener("click", () => pickAnatomy(Number(d.dataset.anatomy))));
+        anatomyCards.forEach((c) => c.addEventListener("click", () => pickAnatomy(Number(c.dataset.anatomyCard))));
+        const tBtn = document.getElementById("btn-toggle-hotspots");
+        if (tBtn) tBtn.addEventListener("click", () => {
+          hotspotsVisible = !hotspotsVisible;
+          hotspotDots.forEach((d) => d.classList.toggle("hidden", !hotspotsVisible));
+          tBtn.textContent = hotspotsVisible ? "Hide Nodes" : "Show Nodes";
+        });
       }
 
-      card.addEventListener("click", () => setStage(stage === 1 ? 2 : stage === 2 ? 3 : 1));
-      pills.forEach(b => b.addEventListener("click", () => setStage(Number(b.dataset.setStage))));
+      if (!SanJieHyperframe.REDUCED_MOTION) {
+        soloStage.addEventListener("mousemove", (e) => {
+          const r = soloStage.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          soloImg.style.transform = `scale(1.03) translate(${nx * -10}px, ${ny * -10}px)`;
+        });
+        soloStage.addEventListener("mouseleave", () => {
+          soloImg.style.transform = "scale(1) translate(0px, 0px)";
+        });
+      }
 
+      // ================================================================
+      // 4. 5-STAT SVG RADAR & PYTHON SPELLBOOK RUNNER
+      // ================================================================
+      (function renderRadar() {
+        const keys = ["ATK", "DEF", "SPD", "MAG", "BND"];
+        const stats = keys.map((k) => ({ k, v: (G.stats && G.stats[k]) || 85 }));
+        const svg = document.getElementById("stat-radar-svg");
+        const cx = 130, cy = 128, rad = 84;
+        const pt = (i, val) => {
+          const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+          return [cx + Math.cos(a) * rad * (val / 100), cy + Math.sin(a) * rad * (val / 100)];
+        };
+        let out = "";
+        [25, 50, 75, 100].forEach((lvl) => {
+          out += `<polygon points="${stats.map((_, i) => pt(i, lvl).join(",")).join(" ")}" fill="none" stroke="rgba(140,240,189,0.18)" stroke-width="1" />`;
+        });
+        stats.forEach((s, i) => {
+          const [x2, y2] = pt(i, 100);
+          const [lx, ly] = pt(i, 121);
+          out += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="rgba(140,240,189,0.22)" stroke-width="1" />`;
+          out += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" fill="#ffd285" font-size="11" font-family="monospace" font-weight="700">${s.k} ${s.v}</text>`;
+        });
+        out += `<polygon points="${stats.map((s, i) => pt(i, s.v).join(",")).join(" ")}" fill="${G.accent}44" stroke="${G.accent}" stroke-width="2.5" />`;
+        stats.forEach((s, i) => {
+          const [dx, dy] = pt(i, s.v);
+          out += `<circle cx="${dx}" cy="${dy}" r="4" fill="#ffd285" stroke="#06100c" stroke-width="1.5" />`;
+        });
+        svg.innerHTML = out;
+      })();
+
+      const btnRunPy = document.getElementById("btn-run-python");
+      const pyConsole = document.getElementById("py-console");
+      const pyBadge = document.getElementById("py-status-badge");
+      let pyTimer = null;
+      btnRunPy.addEventListener("click", () => {
+        if (pyTimer) clearInterval(pyTimer);
+        const steps = [
+          `[1/3] Attuning Sacred Relic: ${G.relicEn} (${G.relicZh})`,
+          `[2/3] Channeling ${G.s3Name} in ${G.habitat}...`,
+          `[3/3] ✓ RESONANCE 100%: ${G.ultTitle} active! 0 plants harmed.`,
+        ];
+        let i = 0;
+        pyBadge.textContent = "RUNNING...";
+        pyConsole.innerHTML = `<div class="text-[#ffd285]">&gt;&gt; Executing #${G.id} ${G.en}'s Python spell...</div>`;
+        pyTimer = setInterval(() => {
+          if (i < steps.length) {
+            const div = document.createElement("div");
+            div.className = i === 2 ? "text-[#ffd285] font-bold pt-1" : "text-emerald-300";
+            div.textContent = steps[i++];
+            pyConsole.appendChild(div);
+          } else {
+            clearInterval(pyTimer);
+            pyBadge.textContent = "100% HARMONY";
+          }
+        }, 360);
+      });
+
+      // ================================================================
+      // 5. BANNER, MP4 TOGGLE & UNIFIED FULLSCREEN LIGHTBOX
+      // ================================================================
       const ultBtn = document.getElementById("toggle-ult-stage-btn");
       const ultVid = document.getElementById("ult-video");
       const ultStage = document.getElementById("ult-stage");
@@ -257,42 +881,37 @@
       const bannerImg = document.getElementById("evolution-banner-img");
       const bannerPills = document.querySelectorAll("[data-banner-variant]");
       let bannerVariant = "personalised";
-      bannerPills.forEach(btn => btn.addEventListener("click", () => {
+      bannerPills.forEach((btn) => btn.addEventListener("click", () => {
         bannerVariant = btn.dataset.bannerVariant;
-        if (bannerImg) {
-          bannerImg.src = bannerVariant === "textfree" ? bannerImg.dataset.clean : bannerImg.dataset.pers;
-        }
-        bannerPills.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        bannerImg.src = bannerVariant === "textfree" ? bannerImg.dataset.clean : bannerImg.dataset.pers;
+        bannerPills.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       }));
 
       const modal = document.getElementById("bg-modal");
       const modalImg = document.getElementById("bg-modal-img");
       const modalTitle = document.getElementById("bg-modal-title");
-      const modalTabs = document.querySelectorAll("[data-modal-src]");
+      const modalTabs = Array.from(document.querySelectorAll("[data-modal-src]"));
 
       function openModalByKey(key) {
-        const target = Array.from(modalTabs).find(t => t.dataset.modalKey === key) || modalTabs[0];
-        if (target) {
-          modalImg.src = target.dataset.modalSrc;
-          modalTitle.textContent = "#15 Cheah Hao Fung (谢昊峰) · " + target.dataset.modalLabel;
-          modalTabs.forEach(x => x.setAttribute("aria-pressed", String(x === target)));
+        const t = modalTabs.find((x) => x.dataset.modalKey === key) || modalTabs[0];
+        if (t) {
+          modalImg.src = t.dataset.modalSrc;
+          modalTitle.textContent = `#15 Cheah Hao Fung (谢昊峰) · ` + t.dataset.modalLabel;
+          modalTabs.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
         }
         modal.classList.add("open");
       }
 
-      document.getElementById("open-bg-modal-btn").addEventListener("click", () => openModalByKey("bg"));
-      const openBannerBtn = document.getElementById("open-banner-modal-btn");
-      if (openBannerBtn) openBannerBtn.addEventListener("click", () => openModalByKey(bannerVariant === "textfree" ? "banner-clean" : "banner-pers"));
-      if (bannerImg) bannerImg.addEventListener("click", () => openModalByKey(bannerVariant === "textfree" ? "banner-clean" : "banner-pers"));
-      document.querySelectorAll("[data-open-modal]").forEach(el => el.addEventListener("click", () => openModalByKey(el.dataset.openModal)));
-
+      document.querySelectorAll("[data-open-modal]").forEach((el) => el.addEventListener("click", () => openModalByKey(el.dataset.openModal)));
+      document.getElementById("open-banner-modal-btn").addEventListener("click", () => openModalByKey(bannerVariant === "textfree" ? "banner-clean" : "banner-pers"));
+      bannerImg.addEventListener("click", () => openModalByKey(bannerVariant === "textfree" ? "banner-clean" : "banner-pers"));
       document.getElementById("close-bg-modal-btn").addEventListener("click", () => modal.classList.remove("open"));
       modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) modal.classList.remove("open"); });
-      modalTabs.forEach(tab => tab.addEventListener("click", () => {
+      modalTabs.forEach((tab) => tab.addEventListener("click", () => {
         modalImg.src = tab.dataset.modalSrc;
-        modalTitle.textContent = "#15 Cheah Hao Fung (谢昊峰) · " + tab.dataset.modalLabel;
-        modalTabs.forEach(x => x.setAttribute("aria-pressed", String(x === tab)));
+        modalTitle.textContent = `#15 Cheah Hao Fung (谢昊峰) · ` + tab.dataset.modalLabel;
+        modalTabs.forEach((x) => x.setAttribute("aria-pressed", String(x === tab)));
       }));
     })();
   </script>

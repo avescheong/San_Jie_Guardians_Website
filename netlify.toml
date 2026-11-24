@@ -13,6 +13,11 @@
   status = 200
 
 [[redirects]]
+  from = "/hyperframe"
+  to = "/hyperframe.html"
+  status = 200
+
+[[redirects]]
   from = "/guardians/:slug"
   to = "/guardians/:slug.html"
   status = 200
