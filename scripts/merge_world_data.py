@@ -121,6 +121,33 @@ PILOT15_ANATOMY = [
     {"code": "06 // KNEE CONDUIT GEMS", "title": "Zero-Recoil Stabilizers", "x": 62, "y": 68, "desc": "Absorbs landing shock across mossy canyon floors while channeling purifying energy into the soil roots."},
 ]
 
+GUARDIAN_EPISODES = {
+    "01": [{"ep": "EP 01", "num": "01", "title": "Frost-Peak Signals & The First Squad"}, {"ep": "EP 09", "num": "09", "title": "The Sky-Bridge Siege"}],
+    "02": [{"ep": "EP 02", "num": "02", "title": "Glacier-Ember Canyon & The Broken Bridge"}, {"ep": "EP 10", "num": "10", "title": "Twin Spires & Grand Ascension"}],
+    "03": [{"ep": "EP 03", "num": "03", "title": "The Waterfall Sanctuary"}, {"ep": "EP 07", "num": "07", "title": "The Briar Hydra & Fivefold Evolution"}],
+    "04": [{"ep": "EP 02", "num": "02", "title": "Glacier-Ember Canyon & The Broken Bridge"}, {"ep": "EP 10", "num": "10", "title": "Twin Spires & Grand Ascension"}],
+    "05": [{"ep": "EP 04", "num": "04", "title": "The Bamboo Lotus Barrier"}, {"ep": "EP 07", "num": "07", "title": "The Briar Hydra & Fivefold Evolution"}],
+    "06": [{"ep": "EP 06", "num": "06", "title": "The Magma-Glitch Titan & Fourfold Balance"}, {"ep": "EP 10", "num": "10", "title": "Twin Spires & Grand Ascension"}],
+    "07": [{"ep": "EP 06", "num": "06", "title": "The Magma-Glitch Titan & Fourfold Balance"}, {"ep": "EP 10", "num": "10", "title": "Twin Spires & Grand Ascension"}],
+    "08": [{"ep": "EP 06", "num": "06", "title": "The Magma-Glitch Titan & Fourfold Balance"}, {"ep": "EP 09", "num": "09", "title": "The Sky-Bridge Siege"}],
+    "09": [{"ep": "EP 03", "num": "03", "title": "The Waterfall Sanctuary"}, {"ep": "EP 07", "num": "07", "title": "The Briar Hydra & Fivefold Evolution"}],
+    "10": [{"ep": "EP 09", "num": "09", "title": "The Sky-Bridge Siege"}, {"ep": "EP 12", "num": "12", "title": "The Grand Finale · Seventeen Hearts"}],
+    "11": [{"ep": "EP 05", "num": "05", "title": "The Aurora Spire & Fourfold Awakening"}, {"ep": "EP 08", "num": "08", "title": "The Floating Rune Library"}],
+    "12": [{"ep": "EP 08", "num": "08", "title": "The Floating Rune Library"}, {"ep": "EP 11", "num": "11", "title": "The Hall of Echoing Mirrors"}],
+    "13": [{"ep": "EP 04", "num": "04", "title": "The Bamboo Lotus Barrier"}, {"ep": "EP 07", "num": "07", "title": "The Briar Hydra & Fivefold Evolution"}],
+    "14": [{"ep": "EP 05", "num": "05", "title": "The Aurora Spire & Fourfold Awakening"}, {"ep": "EP 08", "num": "08", "title": "The Floating Rune Library"}],
+    "15": [{"ep": "EP 04", "num": "04", "title": "The Bamboo Lotus Barrier"}, {"ep": "EP 07", "num": "07", "title": "The Briar Hydra & Fivefold Evolution"}],
+    "16": [{"ep": "EP 05", "num": "05", "title": "The Aurora Spire & Fourfold Awakening"}, {"ep": "EP 08", "num": "08", "title": "The Floating Rune Library"}],
+    "17": [{"ep": "EP 01", "num": "01", "title": "Frost-Peak Signals & The First Squad"}, {"ep": "EP 09", "num": "09", "title": "The Sky-Bridge Siege"}],
+}
+
+REALM_EPISODES = {
+    "frost": {"ep": "EP 01 & EP 09", "num": "01", "questEn": "Bug King II's static blizzard froze the Summit Compass at 2,200m. Four Frost & Sky Guardians rise to weave the Aurora Mandala.", "questZh": "六足 Bug King II 的靜電暴風雪凍結了雪嶺羅盤，四位極光守護者挺身編織天穹法陣。"},
+    "forge": {"ep": "EP 02, EP 03 & EP 08", "num": "02", "questEn": "Shadow Fog and muddy Glitch Ink choke Crystal Waterfall Gorge at 1,650m. Four Forge & Tide Guardians ignite hearth-light and pure spring rain.", "questZh": "暗影迷霧與亂碼墨水封鎖了千尺飛瀑，四位熔爐與潮汐守護者聯手點亮淨化星火。"},
+    "verdant": {"ep": "EP 04 & EP 07", "num": "04", "questEn": "Thorny Glitch Briars entangle the ancient bamboo & sakura groves at 1,280m. Four Verdant Guardians harmonize a valley-wide Genesis Bloom.", "questZh": "荊棘亂碼纏繞著翡翠竹林與櫻花聖域，四位古林守護者奏響百花復甦交響曲。"},
+    "celestial": {"ep": "EP 06, EP 11 & EP 12", "num": "12", "questEn": "Above the 1,050m Twilight Sky-Chasm, five Celestial Vanguards unite all four realms into one rainbow starlight bridge toward Dawn Harbor.", "questZh": "在暮光天塹之上，五位星穹先鋒匯聚四境星光，架起通往黎明燈港的彩虹星橋。"},
+}
+
 
 def main():
     world = json.loads(WORLD_PATH.read_text(encoding="utf-8"))
@@ -142,6 +169,10 @@ def main():
             "comboEffect": vr["effect"],
             "comboPy": vr["py"],
             "comboPyOut": vr["pyOut"],
+            "featuredEp": REALM_EPISODES[r_id]["ep"],
+            "featuredEpNum": REALM_EPISODES[r_id]["num"],
+            "questEn": REALM_EPISODES[r_id]["questEn"],
+            "questZh": REALM_EPISODES[r_id]["questZh"],
         }
         new_realms[r_id] = merged_r
         for gid in meta["ids"]:
@@ -283,6 +314,9 @@ def main():
         g["imgP5"] = f"assets/folio/p5_duobond/p5_{gid}.webp"
         g["imgEgg"] = f"assets/eggs/egg_{gid}.webp"
         g["imgSketch"] = f"assets/sketches/sketch_{gid}.webp"
+        g["featuredEpisodes"] = GUARDIAN_EPISODES.get(gid, [])
+        if "kaiNoteZh" in g and ": :" in g["kaiNoteZh"]:
+            g["kaiNoteZh"] = g["kaiNoteZh"].replace(": : ", "，").replace(": :", "，")
 
         if gid == "15":
             g["anatomy"] = PILOT15_ANATOMY

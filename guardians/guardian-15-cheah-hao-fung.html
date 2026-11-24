@@ -78,15 +78,21 @@
       <div id="g-beat-wrap" class="hf-beat-wrap has-trainer">
         <article class="hf-beat-card">
           <div class="hf-beat-badges">
-            <span id="g-badge-main" class="hf-badge">CHAPTER I · ORIGIN SKETCH</span>
-            <span id="g-badge-sub" class="hf-badge hf-badge--gold">SAN JIE CLASS JULY 2026</span>
+            <span id="g-badge-main" class="hf-badge">Ⅰ · GLITCH BLIGHT &amp; SKETCH</span>
+            <span id="g-badge-sub" class="hf-badge hf-badge--gold">BRIAR-ROOT FOREST CANYON</span>
           </div>
-          <h1 id="g-beat-title" class="hf-beat-title">Cheah Hao Fung <span style="color:#ffd285;">谢昊峰</span></h1>
+          <h1 id="g-beat-title" class="hf-beat-title">#15 Cheah Hao Fung <span style="color:#ffd285;">谢昊峰</span></h1>
           <div id="g-beat-sub" class="hf-beat-sub">Aegis Eco-Titan Prime · Briar-Root Forest Canyon</div>
           <p id="g-beat-desc" class="hf-beat-desc">Colored-pencil armored mecha with red X-visor, red wing/cape on the left, green lightning on the right, labeled &#x27;green&#x27;.</p>
           <div id="g-beat-code" class="hf-beat-code"></div>
           <div id="g-squad-chips" class="hf-squad-chips" style="display:none;"></div>
+          <div id="g-beat-actions" class="hf-beat-actions"></div>
         </article>
+      </div>
+
+      <div class="hf-compare-tags" id="g-compare-tags" aria-hidden="true" style="bottom:118px;">
+        <span class="hf-badge" style="background:rgba(5,13,10,0.92);color:#f9a8d4;border-color:rgba(244,114,182,0.5);">🌑 BEFORE · GLITCH BLIGHT</span>
+        <span class="hf-badge hf-badge--gold" style="background:rgba(5,13,10,0.92);">🌅 AFTER · RESTORED DAWN (DRAG ◀▶)</span>
       </div>
 
       <!-- Bottom Interactive Film Control Dock -->
@@ -94,22 +100,23 @@
         <div class="hf-dock">
           <div class="hf-dock-row">
             <div id="g-jump-group" class="hf-dock-group">
-              <button type="button" class="hf-btn is-active" data-film-jump="0.00">Ch 1: Evolution</button>
-              <button type="button" class="hf-btn" data-film-jump="0.28">Ch 2: KF0 Arrival</button>
-              <button type="button" class="hf-btn" data-film-jump="0.46">KF2 Ignition</button>
-              <button type="button" class="hf-btn" data-film-jump="0.60">KF4 Apex</button>
-              <button type="button" class="hf-btn" data-film-jump="0.67">KF5 Dawn</button>
-              <button type="button" class="hf-btn" data-film-jump="0.74">Ch 3: ✨ Squad Finale</button>
+              <button type="button" class="hf-btn is-active" data-film-jump="0.00">Ⅰ Blight &amp; Sketch</button>
+              <button type="button" class="hf-btn" data-film-jump="0.19">Ⅱ Awaken S1→S3</button>
+              <button type="button" class="hf-btn" data-film-jump="0.31">Ⅲ Relic Slash</button>
+              <button type="button" class="hf-btn" data-film-jump="0.43">Ⅴ 100% Ultimate</button>
+              <button type="button" class="hf-btn" data-film-jump="0.51">Ⅵ Dawn Healed</button>
+              <button type="button" class="hf-btn" data-film-jump="0.70">Act II: ✨ Squad Finale</button>
             </div>
             <div class="hf-dock-group">
               <button type="button" id="g-play-btn" class="hf-btn hf-btn--accent">▶ Auto-Cinema</button>
+              <button type="button" id="g-compare-btn" class="hf-btn" aria-pressed="false">🌗 Curtain</button>
               <button type="button" id="g-trainer-btn" class="hf-btn is-active" aria-pressed="true">🧑 Trainer</button>
               <button type="button" id="g-fx-btn" class="hf-btn is-active" aria-pressed="true">✨ Live FX</button>
               <button type="button" id="g-chime-btn" class="hf-btn" aria-pressed="false">🔇 Chimes</button>
             </div>
           </div>
           <div class="hf-scrubber-row">
-            <span id="g-seg-label" class="hf-scrubber-label">CH 1 · EVOLUTION</span>
+            <span id="g-seg-label" class="hf-scrubber-label">ACT I · RESTORATION CHRONICLE</span>
             <input id="g-slider" type="range" min="0" max="1000" value="0" class="hf-slider" aria-label="Guardian Hyperframe Film Scrubber" />
             <span id="g-pct" class="hf-pct">0%</span>
           </div>
@@ -172,7 +179,7 @@
         <div class="rounded-2xl border border-amber-300/35 bg-[#0a1813]/88 p-4 space-y-1.5">
           <div class="font-mono text-[11px] text-[#ffd285]">★ HERO KAI'S BLESSING · 英雄凱的祝福</div>
           <p class="text-sm italic text-[#fbf7ef]">"Dear Hao Fung, your Emerald-X Mecha used its mighty energy wings to lift fallen saplings and protect everyone: true heroic engineering!"</p>
-          <p class="text-xs text-[#ffd285]">親愛的昊峰，你的翡翠 X 機甲用強大的能量之翼扶起倒下的樹苗並守護大家: : 這就是真正的英雄工程師精神！</p>
+          <p class="text-xs text-[#ffd285]">親愛的昊峰，你的翡翠 X 機甲用強大的能量之翼扶起倒下的樹苗並守護大家，這就是真正的英雄工程師精神！</p>
         </div>
         <div class="rounded-xl border border-emerald-400/25 bg-[#091510]/88 p-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -180,6 +187,10 @@
             <p class="text-xs text-[#dbe9e1] mt-0.5 italic">"True strength builds up and protects life!" · 「真正的力量，是用來建設與守護生命的！」</p>
           </div>
           <a href="../hyperframe.html?mode=guardian&amp;id=15" class="stage-pill active shrink-0">🎬 Fullscreen Odyssey ↗</a>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-mono text-[10px] text-[#79d8e6] font-bold">📖 STARRING WEBTOON STORY CHAPTERS</div>
+          <div class="flex flex-wrap gap-2"><a href="../manga.html?ep=04" class="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/40 bg-[#0b1f22] px-3 py-1 text-xs font-semibold text-[#79d8e6] hover:border-[#ffd285] hover:text-[#ffd285] transition">📖 EP 04: The Bamboo Lotus Barrier ↗</a><a href="../manga.html?ep=07" class="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/40 bg-[#0b1f22] px-3 py-1 text-xs font-semibold text-[#79d8e6] hover:border-[#ffd285] hover:text-[#ffd285] transition">📖 EP 07: The Briar Hydra &amp; Fivefold Evolution ↗</a></div>
         </div>
       </div>
     </section>
@@ -559,7 +570,7 @@ for sector in canyon_sectors:
     </div>
   </div>
 
-  <script id="guardian-film-data" type="application/json">{"guardian": {"id": "15", "slug": "guardian-15-cheah-hao-fung.html", "en": "Cheah Hao Fung", "zh": "谢昊峰", "pet": "Emerald-X Mecha", "s3Name": "Aegis Eco-Titan Prime", "eggName": "Chrono-Gear Egg", "s1Name": "Mini X-Bot Sprout (迷你翠芽機)", "s2Name": "Emerald-Flame Winged Mecha", "habitat": "Briar-Root Forest Canyon", "virtue": "Love Earth", "relicEn": "Eco-Rune Greatsword", "relicZh": "生態符文巨劍", "realm": "celestial", "realmLabel": "Realm IV: Celestial Vanguard", "accent": "#10b981", "heights": {"s1": 0.5, "trainer": 1.45, "s2": 1.6, "s3": 2.8}, "motto": "True strength builds up and protects life!", "mottoZh": "「真正的力量，是用來建設與守護生命的！」", "ult": "Eco-Rune Emerald Pulse", "ultTitle": "EMERALD RESTORATION WAVE", "ultZh": "生態符文翡翠淨化斬", "ultRange": "CANYON-WIDE", "evoTrig": "Protecting a sapling grove through a Glitch storm.", "power": "Clears thorny glitch brambles while keeping every sapling safe.", "handDrawn": "Colored-pencil armored mecha with red X-visor, red wing/cape on the left, green lightning on the right, labeled 'green'.", "kaiNoteEn": "Dear Hao Fung, your Emerald-X Mecha used its mighty energy wings to lift fallen saplings and protect everyone: true heroic engineering!", "kaiNoteZh": "親愛的昊峰，你的翡翠 X 機甲用強大的能量之翼扶起倒下的樹苗並守護大家: : 這就是真正的英雄工程師精神！", "totalPower": 450, "stats": {"ATK": 96, "DEF": 94, "SPD": 84, "MAG": 86, "BND": 90}, "beats": ["Forehead crystal & 8-pointed emerald star core lock onto tangled dark briars; twin rune gears charge at 100%.", "Crystal X-wings flare wide mid-air, projecting a spiraling emerald wave through 3 concentric golden-emerald arcane rings.", "Zero-recoil landing in the restored sunlit ravine as every dark vine dissolves into glowing emerald stardust & young saplings."], "pyCode": "briars_cleared = 0\nfor sector in canyon_sectors:\n    eco_titan.restore_saplings(sector)\n    briars_cleared += 1", "stages": [{"stage": "Stage 0 · Spirit Egg", "name": "Chrono-Gear Egg", "desc": "A metallic-grey and crimson core egg etched with glowing emerald-green runes."}, {"stage": "Stage 1 · Hatchling", "name": "Mini X-Bot Sprout", "desc": "A super-cute boxy chibi robot with a glowing red X-visor, mini red cape, and a sprouting green leaf antenna."}, {"stage": "Stage 2 · Mid-Evolution (Site Anchor)", "name": "Emerald-Flame Winged Mecha", "desc": "The official San Jie Pet Gallery form: armored chibi mecha with red X-visor, energy wings, green-rune greatsword, and emerald flames."}, {"stage": "Stage 3 · Grand Guardian", "name": "Aegis Eco-Titan Prime", "desc": "Sweeping crimson-and-emerald crystal wings and a solar-restoration resonance aura that lifts fallen trees and shields every friend."}], "hyperframes": ["../assets/hyperframes/guardians/hf_15_kf0.webp", "../assets/hyperframes/guardians/hf_15_kf1.webp", "../assets/hyperframes/guardians/hf_15_kf2.webp", "../assets/hyperframes/guardians/hf_15_kf3.webp", "../assets/hyperframes/guardians/hf_15_kf4.webp", "../assets/hyperframes/guardians/hf_15_kf5.webp"], "imgHabitat": "../assets/habitats/hab_15.webp", "imgSketch": "../assets/sketches/sketch_15.webp", "imgEgg": "../assets/eggs/egg_15.webp", "imgPetS1Cutout": "../assets/cutouts/pets/pet_15_s1.webp", "imgPetS2Cutout": "../assets/cutouts/pets/pet_15_s2.webp", "imgSoloS3": "../assets/solo_s3/solo_15.webp", "imgTrainerCutout": "../assets/cutouts/trainers/tr_15.webp"}, "realm": {"id": "celestial", "num": 4, "name": "Celestial Vanguard", "zh": "星穹先鋒與彩虹星雲", "elev": "1,050m", "icon": "✨", "accent": "#c084fc", "ids": ["08", "09", "12", "15", "16"], "descEn": "Five sky-chasm champions unite dawn-fire dragons, fairy orchards, stitch-light runes, emerald eco-titans, and nebula star-yarn bridges across all four realms.", "descZh": "五位星穹先鋒匯聚赤龍、星莓仙狐、縫光精靈、翡翠機甲與星紗獨角貓，織就跨越四境的彩虹星橋。", "comboTitle": "Celestial Vanguard Starlight Chorus", "comboZh": "星穹先鋒極光大合唱", "comboTrigger": "Iron-Heart Rope, Star-Berry Basket, Stitch-Light Sketchbook, Eco-Rune Core, and Nebula Yarn sync above the Twilight Sky-Chasm.", "comboEffect": "Weaves a five-color constellation spiral uniting dawn-fire, fairy petals, amethyst stitch-prisms, emerald hex-shields, and rainbow sky-bridges across all four realms.", "comboPy": "chorus = ['Bro','Berrie','MimikSpark','EmeraldX','Caticorn']; unite_all_realms(chorus, bond=100)", "comboPyOut": ">> [REALM IV SYNC] 5-Guardian Starlight Chorus united! Rainbow Sky-Bridge spans all 4 Realms.", "hyperframes": ["../assets/hyperframes/squads/realm4_kf0.webp", "../assets/hyperframes/squads/realm4_kf1.webp", "../assets/hyperframes/squads/realm4_kf2.webp", "../assets/hyperframes/squads/realm4_kf3.webp", "../assets/hyperframes/squads/realm4_kf4.webp", "../assets/hyperframes/squads/realm4_kf5.webp"]}, "squadLookup": [{"id": "08", "en": "Lee Khang Kok", "slug": "guardian-08-lee-khang-kok.html", "tr": "../assets/cutouts/trainers/tr_08.webp"}, {"id": "09", "en": "Gisele Khoo Kai Yin", "slug": "guardian-09-gisele-khoo.html", "tr": "../assets/cutouts/trainers/tr_09.webp"}, {"id": "12", "en": "Chong Jing Cheng", "slug": "guardian-12-chong-jing-cheng.html", "tr": "../assets/cutouts/trainers/tr_12.webp"}, {"id": "15", "en": "Cheah Hao Fung", "slug": "guardian-15-cheah-hao-fung.html", "tr": "../assets/cutouts/trainers/tr_15.webp"}, {"id": "16", "en": "Chan Shi Ye", "slug": "guardian-16-chan-shi-ye.html", "tr": "../assets/cutouts/trainers/tr_16.webp"}], "anatomy": [{"code": "01 // FOREHEAD CREST", "title": "Eco-Scanner Optics", "x": 51, "y": 15, "desc": "Maps canyon terrain and locks onto leaning saplings so no living plant is ever harmed during high-power casts."}, {"code": "02 // 8-POINT STAR CORE", "title": "Solar-Bond Reactor", "x": 48, "y": 32, "desc": "Converts canopy sunlight and Trainer Hao Fung's bond resonance into clean emerald restoration energy."}, {"code": "03 // SERVO GAUNTLETS", "title": "Feather-Touch Grip", "x": 33, "y": 53, "desc": "Strong enough to lift canyon boulders, yet calibrated to prop up fragile young seedlings without bruising a leaf."}, {"code": "04 // X-WING ARRAY", "title": "Hex-Shield Projectors", "x": 77, "y": 20, "desc": "Six crimson-trimmed emerald blades flare into an X-frame for silent canyon flight and wide hexagonal Aegis domes."}, {"code": "05 // DORSAL MANIFOLD", "title": "Dual-Palm Sync Relay", "x": 65, "y": 38, "desc": "Rear diamond crystal links wirelessly to Hao Fung's palm runes for zero-lag co-op spellcasting."}, {"code": "06 // KNEE CONDUIT GEMS", "title": "Zero-Recoil Stabilizers", "x": 62, "y": 68, "desc": "Absorbs landing shock across mossy canyon floors while channeling purifying energy into the soil roots."}]}</script>
+  <script id="guardian-film-data" type="application/json">{"guardian": {"id": "15", "slug": "guardian-15-cheah-hao-fung.html", "en": "Cheah Hao Fung", "zh": "谢昊峰", "pet": "Emerald-X Mecha", "s3Name": "Aegis Eco-Titan Prime", "eggName": "Chrono-Gear Egg", "s1Name": "Mini X-Bot Sprout (迷你翠芽機)", "s2Name": "Emerald-Flame Winged Mecha", "habitat": "Briar-Root Forest Canyon", "virtue": "Love Earth", "relicEn": "Eco-Rune Greatsword", "relicZh": "生態符文巨劍", "realm": "celestial", "realmLabel": "Realm IV: Celestial Vanguard", "accent": "#10b981", "heights": {"s1": 0.5, "trainer": 1.45, "s2": 1.6, "s3": 2.8}, "motto": "True strength builds up and protects life!", "mottoZh": "「真正的力量，是用來建設與守護生命的！」", "ult": "Eco-Rune Emerald Pulse", "ultTitle": "EMERALD RESTORATION WAVE", "ultZh": "生態符文翡翠淨化斬", "ultRange": "CANYON-WIDE", "evoTrig": "Protecting a sapling grove through a Glitch storm.", "power": "Clears thorny glitch brambles while keeping every sapling safe.", "handDrawn": "Colored-pencil armored mecha with red X-visor, red wing/cape on the left, green lightning on the right, labeled 'green'.", "kaiNoteEn": "Dear Hao Fung, your Emerald-X Mecha used its mighty energy wings to lift fallen saplings and protect everyone: true heroic engineering!", "kaiNoteZh": "親愛的昊峰，你的翡翠 X 機甲用強大的能量之翼扶起倒下的樹苗並守護大家，這就是真正的英雄工程師精神！", "totalPower": 450, "stats": {"ATK": 96, "DEF": 94, "SPD": 84, "MAG": 86, "BND": 90}, "beats": ["Forehead crystal & 8-pointed emerald star core lock onto tangled dark briars; twin rune gears charge at 100%.", "Crystal X-wings flare wide mid-air, projecting a spiraling emerald wave through 3 concentric golden-emerald arcane rings.", "Zero-recoil landing in the restored sunlit ravine as every dark vine dissolves into glowing emerald stardust & young saplings."], "pyCode": "briars_cleared = 0\nfor sector in canyon_sectors:\n    eco_titan.restore_saplings(sector)\n    briars_cleared += 1", "stages": [{"stage": "Stage 0 · Spirit Egg", "name": "Chrono-Gear Egg", "desc": "A metallic-grey and crimson core egg etched with glowing emerald-green runes."}, {"stage": "Stage 1 · Hatchling", "name": "Mini X-Bot Sprout", "desc": "A super-cute boxy chibi robot with a glowing red X-visor, mini red cape, and a sprouting green leaf antenna."}, {"stage": "Stage 2 · Mid-Evolution (Site Anchor)", "name": "Emerald-Flame Winged Mecha", "desc": "The official San Jie Pet Gallery form: armored chibi mecha with red X-visor, energy wings, green-rune greatsword, and emerald flames."}, {"stage": "Stage 3 · Grand Guardian", "name": "Aegis Eco-Titan Prime", "desc": "Sweeping crimson-and-emerald crystal wings and a solar-restoration resonance aura that lifts fallen trees and shields every friend."}], "featuredEpisodes": [{"ep": "EP 04", "num": "04", "title": "The Bamboo Lotus Barrier"}, {"ep": "EP 07", "num": "07", "title": "The Briar Hydra & Fivefold Evolution"}], "hyperframes": ["../assets/hyperframes/guardians/hf_15_kf0.webp", "../assets/hyperframes/guardians/hf_15_kf1.webp", "../assets/hyperframes/guardians/hf_15_kf2.webp", "../assets/hyperframes/guardians/hf_15_kf3.webp", "../assets/hyperframes/guardians/hf_15_kf4.webp", "../assets/hyperframes/guardians/hf_15_kf5.webp"], "imgHabitat": "../assets/habitats/hab_15.webp", "imgSketch": "../assets/sketches/sketch_15.webp", "imgEgg": "../assets/eggs/egg_15.webp", "imgPetS1Cutout": "../assets/cutouts/pets/pet_15_s1.webp", "imgPetS2Cutout": "../assets/cutouts/pets/pet_15_s2.webp", "imgSoloS3": "../assets/solo_s3/solo_15.webp", "imgTrainerCutout": "../assets/cutouts/trainers/tr_15.webp"}, "realm": {"id": "celestial", "num": 4, "name": "Celestial Vanguard", "zh": "星穹先鋒與彩虹星雲", "elev": "1,050m", "icon": "✨", "accent": "#c084fc", "ids": ["08", "09", "12", "15", "16"], "descEn": "Five sky-chasm champions unite dawn-fire dragons, fairy orchards, stitch-light runes, emerald eco-titans, and nebula star-yarn bridges across all four realms.", "descZh": "五位星穹先鋒匯聚赤龍、星莓仙狐、縫光精靈、翡翠機甲與星紗獨角貓，織就跨越四境的彩虹星橋。", "questEn": "Above the 1,050m Twilight Sky-Chasm, five Celestial Vanguards unite all four realms into one rainbow starlight bridge toward Dawn Harbor.", "questZh": "在暮光天塹之上，五位星穹先鋒匯聚四境星光，架起通往黎明燈港的彩虹星橋。", "featuredEp": "EP 06, EP 11 & EP 12", "featuredEpNum": "12", "comboTitle": "Celestial Vanguard Starlight Chorus", "comboZh": "星穹先鋒極光大合唱", "comboTrigger": "Iron-Heart Rope, Star-Berry Basket, Stitch-Light Sketchbook, Eco-Rune Core, and Nebula Yarn sync above the Twilight Sky-Chasm.", "comboEffect": "Weaves a five-color constellation spiral uniting dawn-fire, fairy petals, amethyst stitch-prisms, emerald hex-shields, and rainbow sky-bridges across all four realms.", "comboPy": "chorus = ['Bro','Berrie','MimikSpark','EmeraldX','Caticorn']; unite_all_realms(chorus, bond=100)", "comboPyOut": ">> [REALM IV SYNC] 5-Guardian Starlight Chorus united! Rainbow Sky-Bridge spans all 4 Realms.", "hyperframes": ["../assets/hyperframes/squads/realm4_kf0.webp", "../assets/hyperframes/squads/realm4_kf1.webp", "../assets/hyperframes/squads/realm4_kf2.webp", "../assets/hyperframes/squads/realm4_kf3.webp", "../assets/hyperframes/squads/realm4_kf4.webp", "../assets/hyperframes/squads/realm4_kf5.webp"]}, "squadLookup": [{"id": "08", "en": "Lee Khang Kok", "slug": "guardian-08-lee-khang-kok.html", "tr": "../assets/cutouts/trainers/tr_08.webp"}, {"id": "09", "en": "Gisele Khoo Kai Yin", "slug": "guardian-09-gisele-khoo.html", "tr": "../assets/cutouts/trainers/tr_09.webp"}, {"id": "12", "en": "Chong Jing Cheng", "slug": "guardian-12-chong-jing-cheng.html", "tr": "../assets/cutouts/trainers/tr_12.webp"}, {"id": "15", "en": "Cheah Hao Fung", "slug": "guardian-15-cheah-hao-fung.html", "tr": "../assets/cutouts/trainers/tr_15.webp"}, {"id": "16", "en": "Chan Shi Ye", "slug": "guardian-16-chan-shi-ye.html", "tr": "../assets/cutouts/trainers/tr_16.webp"}], "anatomy": [{"code": "01 // FOREHEAD CREST", "title": "Eco-Scanner Optics", "x": 51, "y": 15, "desc": "Maps canyon terrain and locks onto leaning saplings so no living plant is ever harmed during high-power casts."}, {"code": "02 // 8-POINT STAR CORE", "title": "Solar-Bond Reactor", "x": 48, "y": 32, "desc": "Converts canopy sunlight and Trainer Hao Fung's bond resonance into clean emerald restoration energy."}, {"code": "03 // SERVO GAUNTLETS", "title": "Feather-Touch Grip", "x": 33, "y": 53, "desc": "Strong enough to lift canyon boulders, yet calibrated to prop up fragile young seedlings without bruising a leaf."}, {"code": "04 // X-WING ARRAY", "title": "Hex-Shield Projectors", "x": 77, "y": 20, "desc": "Six crimson-trimmed emerald blades flare into an X-frame for silent canyon flight and wide hexagonal Aegis domes."}, {"code": "05 // DORSAL MANIFOLD", "title": "Dual-Palm Sync Relay", "x": 65, "y": 38, "desc": "Rear diamond crystal links wirelessly to Hao Fung's palm runes for zero-lag co-op spellcasting."}, {"code": "06 // KNEE CONDUIT GEMS", "title": "Zero-Recoil Stabilizers", "x": 62, "y": 68, "desc": "Absorbs landing shock across mossy canyon floors while channeling purifying energy into the soil roots."}]}</script>
   <script src="../js/hyperframe-engine.js"></script>
   <script>
     (function () {
@@ -581,57 +592,45 @@ for sector in canyon_sectors:
       const beatDesc = document.getElementById("g-beat-desc");
       const beatCode = document.getElementById("g-beat-code");
       const squadChipsEl = document.getElementById("g-squad-chips");
+      const beatActionsEl = document.getElementById("g-beat-actions");
       const segLabel = document.getElementById("g-seg-label");
       const slider = document.getElementById("g-slider");
       const pctEl = document.getElementById("g-pct");
       const playBtn = document.getElementById("g-play-btn");
+      const compareBtn = document.getElementById("g-compare-btn");
+      const compareTags = document.getElementById("g-compare-tags");
       const trBtn = document.getElementById("g-trainer-btn");
       const fxBtn = document.getElementById("g-fx-btn");
       const chimeBtn = document.getElementById("g-chime-btn");
       const jumpBtns = Array.from(document.querySelectorAll("[data-film-jump]"));
 
       const segments = [
-        {
-          id: "evo",
-          label: "CH 1 · ORIGIN & EVOLUTION",
-          type: "evolution",
-          isSquad: false,
-          weight: 0.90,
-          realmKey: G.realm,
-          accent: G.accent,
-          habitat: G.imgHabitat,
-          sketch: G.imgSketch,
-          egg: G.imgEgg,
-          s1: G.imgPetS1Cutout,
-          s2: G.imgPetS2Cutout,
-          s3: G.imgSoloS3,
-          trainerSrc: G.imgTrainerCutout,
-          beats: SanJieHyperframe.buildEvolutionBeats(G),
-        },
-        {
-          id: "hf",
-          label: "CH 2 · 6-FRAME HYPERFRAME (KF0–KF5)",
-          type: "hyperframe6",
-          isSquad: false,
-          weight: 1.45,
-          realmKey: G.realm,
-          accent: G.accent,
-          frames: G.hyperframes,
-          trainerSrc: G.imgTrainerCutout,
-          beats: SanJieHyperframe.buildGuardianSixBeats(G, ""),
-        },
+        SanJieHyperframe.createGuardianChronicleSegment(G, {
+          id: "chronicle",
+          shortLabel: "ACT I · SOLO CHRONICLE",
+          label: "ACT I · ORIGIN TO DAWN RESTORATION",
+          profilePrefix: "",
+          mangaPrefix: "../",
+          weight: 1.70,
+        }),
         {
           id: "squad",
-          label: `CH 3 · ${R.name.toUpperCase()} SQUAD FINALE`,
+          shortLabel: "ACT II · SQUAD",
+          label: `ACT II · ${R.name.toUpperCase()} CONVERGENCE`,
+          portalTitle: `${R.icon} ${R.name} Convergence`,
+          portalMeta: {
+            kicker: `Act II · ${R.elev} · ${R.ids.length} Classmates Unite`,
+            title: `${R.name} (${R.zh})`,
+          },
           type: "hyperframe6",
           isSquad: true,
-          weight: 1.05,
+          weight: 1.10,
           realmKey: R.id,
           accent: R.accent,
           frames: R.hyperframes,
           trainerSrc: null,
           isRealmFinale: true,
-          beats: SanJieHyperframe.buildRealmSquadBeats(R),
+          beats: SanJieHyperframe.buildRealmSquadBeats(R, "../"),
         },
       ];
 
@@ -639,20 +638,29 @@ for sector in canyon_sectors:
         runwayEl: document.getElementById("hyperframe-film"),
         canvas: document.getElementById("g-hf-canvas"),
         scrollDriven: true,
-        vhPerUnit: 220,
+        vhPerUnit: 250,
         trainerOn: true,
         fxOn: true,
         onStateChange(st) {
           const pct = Math.round(st.progress * 100);
           pctEl.textContent = pct + "%";
-          if (navPill) navPill.textContent = "FILM " + pct + "%";
+          if (navPill) navPill.textContent = "QUEST " + pct + "%";
           if (!stage.manualLock) slider.value = String(Math.round(st.progress * 1000));
           playBtn.textContent = stage.playing ? "⏸ Pause" : "▶ Auto-Cinema";
           playBtn.classList.toggle("is-active", stage.playing);
+          compareBtn.classList.toggle("is-active", st.compareMode);
+          compareBtn.setAttribute("aria-pressed", String(st.compareMode));
+          if (compareTags) compareTags.classList.toggle("is-visible", st.compareMode);
           document.documentElement.style.setProperty("--hf-accent", st.accent || G.accent);
 
-          if (!st.changed) return;
           const seg = st.seg;
+          const inPortal = !st.compareMode && st.portalCoverage > 0.46;
+          const showTr = !st.compareMode && !inPortal && stage.trainerOn && !!seg.trainerSrc;
+          trainerDock.classList.toggle("is-visible", showTr);
+          beatWrap.classList.toggle("has-trainer", showTr);
+          beatWrap.classList.toggle("hf-portal-dim", inPortal || st.compareMode);
+
+          if (!st.changed) return;
           const beat = st.beat || {};
           segLabel.textContent = seg.label;
           badgeMain.textContent = beat.badge || "";
@@ -663,10 +671,6 @@ for sector in canyon_sectors:
           beatCode.textContent = beat.code || "";
           beatCode.style.display = beat.code ? "block" : "none";
 
-          const showTr = stage.trainerOn && !!seg.trainerSrc;
-          trainerDock.classList.toggle("is-visible", showTr);
-          beatWrap.classList.toggle("has-trainer", showTr);
-
           if (seg.isRealmFinale && SQ.length) {
             squadChipsEl.innerHTML = SQ.map(
               (m) => `<a class="hf-sq-chip" href="${m.slug}"><img src="${m.tr}" alt="${m.en}" />#${m.id} ${m.en.split(" ")[0]}</a>`
@@ -676,6 +680,10 @@ for sector in canyon_sectors:
             squadChipsEl.style.display = "none";
           }
 
+          const epBtn = beat.mangaUrl ? `<a class="hf-btn is-active" href="${beat.mangaUrl}">📖 Read ${beat.mangaEp || "Manga"} ↗</a>` : "";
+          beatActionsEl.innerHTML = `${epBtn}<a class="hf-btn" href="#grimoire-start">↓ Collector Grimoire</a>`;
+          beatActionsEl.style.display = "flex";
+
           // Highlight nearest jump button
           let best = 0;
           jumpBtns.forEach((b, i) => {
@@ -684,11 +692,12 @@ for sector in canyon_sectors:
           jumpBtns.forEach((b, i) => b.classList.toggle("is-active", i === best));
         },
       });
-      stage.setSegments(segments, 220);
+      stage.setSegments(segments, 250);
 
       jumpBtns.forEach((b) => b.addEventListener("click", () => stage.jumpTo(parseFloat(b.dataset.filmJump), true)));
       slider.addEventListener("input", () => stage.setManualProgress(Number(slider.value) / 1000));
       playBtn.addEventListener("click", () => stage.togglePlay());
+      compareBtn.addEventListener("click", () => stage.setCompareMode(!stage.compareMode, 0.5));
       trBtn.addEventListener("click", () => {
         stage.trainerOn = !stage.trainerOn;
         stage.lastKey = "";

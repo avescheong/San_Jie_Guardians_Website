@@ -42,7 +42,11 @@
       "comboTrigger": "Aurora Bell, Twin-Balance Bandana, Dynamo Core, and Star Compass lock onto one altitude vector.",
       "comboEffect": "Weaves a realm-spanning 8-point aurora mandala that calms Glitch blizzards, stabilizes thermal canyons, lights coastal beacons, and grants +40% Squadron Speed.",
       "comboPy": "for g in ['TempestStag','IgnisFrost','VoltDrake','SkyPup']: g.sync_aurora_mandala(power=100)",
-      "comboPyOut": ">> [REALM I SYNC] 4/4 Frost & Sky Guardians locked! Aurora Mandala active (+40% Squadron Speed)."
+      "comboPyOut": ">> [REALM I SYNC] 4/4 Frost & Sky Guardians locked! Aurora Mandala active (+40% Squadron Speed).",
+      "featuredEp": "EP 01 & EP 09",
+      "featuredEpNum": "01",
+      "questEn": "Bug King II's static blizzard froze the Summit Compass at 2,200m. Four Frost & Sky Guardians rise to weave the Aurora Mandala.",
+      "questZh": "六足 Bug King II 的靜電暴風雪凍結了雪嶺羅盤，四位極光守護者挺身編織天穹法陣。"
     },
     "forge": {
       "num": 2,
@@ -78,7 +82,11 @@
       "comboTrigger": "Hearth Medallion, Tide-Ember Drop, Star-Chrono Compass, and Cipher Rune Cube align across Crystal Waterfall Gorge.",
       "comboEffect": "Fuses solar warmth, crystal purification rain, celestial starlight, and holographic debug matrices to dissolve every Glitch lock without scorching a single fern.",
       "comboPy": "matrix = [g.cast_forge_tide() for g in ['BARKLEY','Sticky','DOYB','OKX']]; purify_realm(matrix)",
-      "comboPyOut": ">> [REALM II SYNC] Sun-Forge Prism Matrix compiled! 0 ferns scorched, 100% Glitch locks debugged."
+      "comboPyOut": ">> [REALM II SYNC] Sun-Forge Prism Matrix compiled! 0 ferns scorched, 100% Glitch locks debugged.",
+      "featuredEp": "EP 02, EP 03 & EP 08",
+      "featuredEpNum": "02",
+      "questEn": "Shadow Fog and muddy Glitch Ink choke Crystal Waterfall Gorge at 1,650m. Four Forge & Tide Guardians ignite hearth-light and pure spring rain.",
+      "questZh": "暗影迷霧與亂碼墨水封鎖了千尺飛瀑，四位熔爐與潮汐守護者聯手點亮淨化星火。"
     },
     "verdant": {
       "num": 3,
@@ -114,7 +122,11 @@
       "comboTrigger": "Bamboo-Iron Scroll, Dewdrop Teacup, Emerald Seed-Satchel, and Moon-Ribbon Chime Bow harmonize beneath the ancient canopy.",
       "comboEffect": "Unleashes an unstoppable botanical bloom wave—regrowing withered orchards, healing every tired teammate, and turning panicked Glitch sprites into peaceful woodland friends.",
       "comboPy": "if all(g.harmony == 100 for g in ['JavinJr','Poppy','SylvanFox','Miku']): grove.genesis_bloom()",
-      "comboPyOut": ">> [REALM III SYNC] Genesis Bloom triggered! Whispering Orchard restored to 100% verdant radiance."
+      "comboPyOut": ">> [REALM III SYNC] Genesis Bloom triggered! Whispering Orchard restored to 100% verdant radiance.",
+      "featuredEp": "EP 04 & EP 07",
+      "featuredEpNum": "04",
+      "questEn": "Thorny Glitch Briars entangle the ancient bamboo & sakura groves at 1,280m. Four Verdant Guardians harmonize a valley-wide Genesis Bloom.",
+      "questZh": "荊棘亂碼纏繞著翡翠竹林與櫻花聖域，四位古林守護者奏響百花復甦交響曲。"
     },
     "celestial": {
       "num": 4,
@@ -151,7 +163,11 @@
       "comboTrigger": "Iron-Heart Rope, Star-Berry Basket, Stitch-Light Sketchbook, Eco-Rune Core, and Nebula Yarn sync above the Twilight Sky-Chasm.",
       "comboEffect": "Weaves a five-color constellation spiral uniting dawn-fire, fairy petals, amethyst stitch-prisms, emerald hex-shields, and rainbow sky-bridges across all four realms.",
       "comboPy": "chorus = ['Bro','Berrie','MimikSpark','EmeraldX','Caticorn']; unite_all_realms(chorus, bond=100)",
-      "comboPyOut": ">> [REALM IV SYNC] 5-Guardian Starlight Chorus united! Rainbow Sky-Bridge spans all 4 Realms."
+      "comboPyOut": ">> [REALM IV SYNC] 5-Guardian Starlight Chorus united! Rainbow Sky-Bridge spans all 4 Realms.",
+      "featuredEp": "EP 06, EP 11 & EP 12",
+      "featuredEpNum": "12",
+      "questEn": "Above the 1,050m Twilight Sky-Chasm, five Celestial Vanguards unite all four realms into one rainbow starlight bridge toward Dawn Harbor.",
+      "questZh": "在暮光天塹之上，五位星穹先鋒匯聚四境星光，架起通往黎明燈港的彩虹星橋。"
     }
   },
   "districts": [
@@ -565,7 +581,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_01.webp",
       "imgP4": "assets/folio/p4_action/p4_01.webp",
       "imgP5": "assets/folio/p5_duobond/p5_01.webp",
-      "imgEgg": "assets/eggs/egg_01.webp"
+      "imgEgg": "assets/eggs/egg_01.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 01",
+          "num": "01",
+          "title": "Frost-Peak Signals & The First Squad"
+        },
+        {
+          "ep": "EP 09",
+          "num": "09",
+          "title": "The Sky-Bridge Siege"
+        }
+      ]
     },
     {
       "id": "02",
@@ -715,7 +743,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_02.webp",
       "imgP4": "assets/folio/p4_action/p4_02.webp",
       "imgP5": "assets/folio/p5_duobond/p5_02.webp",
-      "imgEgg": "assets/eggs/egg_02.webp"
+      "imgEgg": "assets/eggs/egg_02.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 02",
+          "num": "02",
+          "title": "Glacier-Ember Canyon & The Broken Bridge"
+        },
+        {
+          "ep": "EP 10",
+          "num": "10",
+          "title": "Twin Spires & Grand Ascension"
+        }
+      ]
     },
     {
       "id": "03",
@@ -734,7 +774,7 @@
       "ult": "Tidal Prism Purification",
       "power": "Evaporates muddy Glitch Ink and rains clean crystal water over the valley.",
       "kaiNoteEn": "Dear Carlzen, Sticky proves you don’t need complicated armor to be a hero: a bright smile and an original idea can refill an entire river!",
-      "kaiNoteZh": "親愛的家誠，Sticky 證明了成為英雄不需要複雜的盔甲: : 一個燦爛的微笑和獨一無二的創意就能讓乾涸的河流重獲新生！",
+      "kaiNoteZh": "親愛的家誠，Sticky 證明了成為英雄不需要複雜的盔甲，一個燦爛的微笑和獨一無二的創意就能讓乾涸的河流重獲新生！",
       "handDrawn": "A joyful smiling stickman standing upright with a playful arrow pointing to its crystal tail.",
       "stages": [
         {
@@ -865,7 +905,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_03.webp",
       "imgP4": "assets/folio/p4_action/p4_03.webp",
       "imgP5": "assets/folio/p5_duobond/p5_03.webp",
-      "imgEgg": "assets/eggs/egg_03.webp"
+      "imgEgg": "assets/eggs/egg_03.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 03",
+          "num": "03",
+          "title": "The Waterfall Sanctuary"
+        },
+        {
+          "ep": "EP 07",
+          "num": "07",
+          "title": "The Briar Hydra & Fivefold Evolution"
+        }
+      ]
     },
     {
       "id": "04",
@@ -1015,7 +1067,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_04.webp",
       "imgP4": "assets/folio/p4_action/p4_04.webp",
       "imgP5": "assets/folio/p5_duobond/p5_04.webp",
-      "imgEgg": "assets/eggs/egg_04.webp"
+      "imgEgg": "assets/eggs/egg_04.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 02",
+          "num": "02",
+          "title": "Glacier-Ember Canyon & The Broken Bridge"
+        },
+        {
+          "ep": "EP 10",
+          "num": "10",
+          "title": "Twin Spires & Grand Ascension"
+        }
+      ]
     },
     {
       "id": "05",
@@ -1165,7 +1229,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_05.webp",
       "imgP4": "assets/folio/p4_action/p4_05.webp",
       "imgP5": "assets/folio/p5_duobond/p5_05.webp",
-      "imgEgg": "assets/eggs/egg_05.webp"
+      "imgEgg": "assets/eggs/egg_05.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 04",
+          "num": "04",
+          "title": "The Bamboo Lotus Barrier"
+        },
+        {
+          "ep": "EP 07",
+          "num": "07",
+          "title": "The Briar Hydra & Fivefold Evolution"
+        }
+      ]
     },
     {
       "id": "06",
@@ -1315,7 +1391,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_06.webp",
       "imgP4": "assets/folio/p4_action/p4_06.webp",
       "imgP5": "assets/folio/p5_duobond/p5_06.webp",
-      "imgEgg": "assets/eggs/egg_06.webp"
+      "imgEgg": "assets/eggs/egg_06.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 06",
+          "num": "06",
+          "title": "The Magma-Glitch Titan & Fourfold Balance"
+        },
+        {
+          "ep": "EP 10",
+          "num": "10",
+          "title": "Twin Spires & Grand Ascension"
+        }
+      ]
     },
     {
       "id": "07",
@@ -1465,7 +1553,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_07.webp",
       "imgP4": "assets/folio/p4_action/p4_07.webp",
       "imgP5": "assets/folio/p5_duobond/p5_07.webp",
-      "imgEgg": "assets/eggs/egg_07.webp"
+      "imgEgg": "assets/eggs/egg_07.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 06",
+          "num": "06",
+          "title": "The Magma-Glitch Titan & Fourfold Balance"
+        },
+        {
+          "ep": "EP 10",
+          "num": "10",
+          "title": "Twin Spires & Grand Ascension"
+        }
+      ]
     },
     {
       "id": "08",
@@ -1484,7 +1584,7 @@
       "ult": "Celestial Vanguard Gale",
       "power": "Pulls teammates safely up the Ink-Cliff during Act 2 rescue.",
       "kaiNoteEn": "Dear Khang Kok, Bro soared higher than anyone to lift the lanterns above the mist: what a loyal brother-in-arms!",
-      "kaiNoteZh": "親愛的強國，Bro 飛得比誰都高，把希望的燈籠送到雲霧之上: : 真是值得信賴的好夥伴！",
+      "kaiNoteZh": "親愛的強國，Bro 飛得比誰都高，把希望的燈籠送到雲霧之上，真是值得信賴的好夥伴！",
       "handDrawn": "Long serpentine Eastern dragon with whiskers, horns, four clawed legs, and small wings.",
       "stages": [
         {
@@ -1615,7 +1715,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_08.webp",
       "imgP4": "assets/folio/p4_action/p4_08.webp",
       "imgP5": "assets/folio/p5_duobond/p5_08.webp",
-      "imgEgg": "assets/eggs/egg_08.webp"
+      "imgEgg": "assets/eggs/egg_08.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 06",
+          "num": "06",
+          "title": "The Magma-Glitch Titan & Fourfold Balance"
+        },
+        {
+          "ep": "EP 09",
+          "num": "09",
+          "title": "The Sky-Bridge Siege"
+        }
+      ]
     },
     {
       "id": "09",
@@ -1765,7 +1877,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_09.webp",
       "imgP4": "assets/folio/p4_action/p4_09.webp",
       "imgP5": "assets/folio/p5_duobond/p5_09.webp",
-      "imgEgg": "assets/eggs/egg_09.webp"
+      "imgEgg": "assets/eggs/egg_09.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 03",
+          "num": "03",
+          "title": "The Waterfall Sanctuary"
+        },
+        {
+          "ep": "EP 07",
+          "num": "07",
+          "title": "The Briar Hydra & Fivefold Evolution"
+        }
+      ]
     },
     {
       "id": "10",
@@ -1915,7 +2039,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_10.webp",
       "imgP4": "assets/folio/p4_action/p4_10.webp",
       "imgP5": "assets/folio/p5_duobond/p5_10.webp",
-      "imgEgg": "assets/eggs/egg_10.webp"
+      "imgEgg": "assets/eggs/egg_10.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 09",
+          "num": "09",
+          "title": "The Sky-Bridge Siege"
+        },
+        {
+          "ep": "EP 12",
+          "num": "12",
+          "title": "The Grand Finale · Seventeen Hearts"
+        }
+      ]
     },
     {
       "id": "11",
@@ -2065,7 +2201,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_11.webp",
       "imgP4": "assets/folio/p4_action/p4_11.webp",
       "imgP5": "assets/folio/p5_duobond/p5_11.webp",
-      "imgEgg": "assets/eggs/egg_11.webp"
+      "imgEgg": "assets/eggs/egg_11.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 05",
+          "num": "05",
+          "title": "The Aurora Spire & Fourfold Awakening"
+        },
+        {
+          "ep": "EP 08",
+          "num": "08",
+          "title": "The Floating Rune Library"
+        }
+      ]
     },
     {
       "id": "12",
@@ -2215,7 +2363,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_12.webp",
       "imgP4": "assets/folio/p4_action/p4_12.webp",
       "imgP5": "assets/folio/p5_duobond/p5_12.webp",
-      "imgEgg": "assets/eggs/egg_12.webp"
+      "imgEgg": "assets/eggs/egg_12.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 08",
+          "num": "08",
+          "title": "The Floating Rune Library"
+        },
+        {
+          "ep": "EP 11",
+          "num": "11",
+          "title": "The Hall of Echoing Mirrors"
+        }
+      ]
     },
     {
       "id": "13",
@@ -2365,7 +2525,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_13.webp",
       "imgP4": "assets/folio/p4_action/p4_13.webp",
       "imgP5": "assets/folio/p5_duobond/p5_13.webp",
-      "imgEgg": "assets/eggs/egg_13.webp"
+      "imgEgg": "assets/eggs/egg_13.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 04",
+          "num": "04",
+          "title": "The Bamboo Lotus Barrier"
+        },
+        {
+          "ep": "EP 07",
+          "num": "07",
+          "title": "The Briar Hydra & Fivefold Evolution"
+        }
+      ]
     },
     {
       "id": "14",
@@ -2515,7 +2687,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_14.webp",
       "imgP4": "assets/folio/p4_action/p4_14.webp",
       "imgP5": "assets/folio/p5_duobond/p5_14.webp",
-      "imgEgg": "assets/eggs/egg_14.webp"
+      "imgEgg": "assets/eggs/egg_14.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 05",
+          "num": "05",
+          "title": "The Aurora Spire & Fourfold Awakening"
+        },
+        {
+          "ep": "EP 08",
+          "num": "08",
+          "title": "The Floating Rune Library"
+        }
+      ]
     },
     {
       "id": "15",
@@ -2534,7 +2718,7 @@
       "ult": "Eco-Rune Emerald Pulse",
       "power": "Clears thorny glitch brambles while keeping every sapling safe.",
       "kaiNoteEn": "Dear Hao Fung, your Emerald-X Mecha used its mighty energy wings to lift fallen saplings and protect everyone: true heroic engineering!",
-      "kaiNoteZh": "親愛的昊峰，你的翡翠 X 機甲用強大的能量之翼扶起倒下的樹苗並守護大家: : 這就是真正的英雄工程師精神！",
+      "kaiNoteZh": "親愛的昊峰，你的翡翠 X 機甲用強大的能量之翼扶起倒下的樹苗並守護大家，這就是真正的英雄工程師精神！",
       "handDrawn": "Colored-pencil armored mecha with red X-visor, red wing/cape on the left, green lightning on the right, labeled 'green'.",
       "stages": [
         {
@@ -2709,6 +2893,18 @@
           "y": 68,
           "desc": "Absorbs landing shock across mossy canyon floors while channeling purifying energy into the soil roots."
         }
+      ],
+      "featuredEpisodes": [
+        {
+          "ep": "EP 04",
+          "num": "04",
+          "title": "The Bamboo Lotus Barrier"
+        },
+        {
+          "ep": "EP 07",
+          "num": "07",
+          "title": "The Briar Hydra & Fivefold Evolution"
+        }
       ]
     },
     {
@@ -2728,7 +2924,7 @@
       "ult": "Nebula Rainbow Weave",
       "power": "Weaves luminous rainbow bridges across the Twilight Sky Chasm.",
       "kaiNoteEn": "Dear Shi Ye, your Star-Yarn Caticorn spun a rainbow thread that connected all sixteen friends together: never lose your gentle wonder!",
-      "kaiNoteZh": "親愛的施曄，你的星紗獨角貓織出一條彩虹絲線，把十六位好朋友緊緊相連: : 永遠保持這份溫柔的想像力吧！",
+      "kaiNoteZh": "親愛的施曄，你的星紗獨角貓織出一條彩虹絲線，把十六位好朋友緊緊相連，永遠保持這份溫柔的想像力吧！",
       "handDrawn": "Cute wide-eyed kitten with a striped unicorn horn on its forehead, perched on a ball of yarn with whiskers.",
       "stages": [
         {
@@ -2859,7 +3055,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_16.webp",
       "imgP4": "assets/folio/p4_action/p4_16.webp",
       "imgP5": "assets/folio/p5_duobond/p5_16.webp",
-      "imgEgg": "assets/eggs/egg_16.webp"
+      "imgEgg": "assets/eggs/egg_16.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 05",
+          "num": "05",
+          "title": "The Aurora Spire & Fourfold Awakening"
+        },
+        {
+          "ep": "EP 08",
+          "num": "08",
+          "title": "The Floating Rune Library"
+        }
+      ]
     },
     {
       "id": "17",
@@ -3009,7 +3217,19 @@
       "imgRunePlate": "assets/folio/rune_plates/rune_17.webp",
       "imgP4": "assets/folio/p4_action/p4_17.webp",
       "imgP5": "assets/folio/p5_duobond/p5_17.webp",
-      "imgEgg": "assets/eggs/egg_17.webp"
+      "imgEgg": "assets/eggs/egg_17.webp",
+      "featuredEpisodes": [
+        {
+          "ep": "EP 01",
+          "num": "01",
+          "title": "Frost-Peak Signals & The First Squad"
+        },
+        {
+          "ep": "EP 09",
+          "num": "09",
+          "title": "The Sky-Bridge Siege"
+        }
+      ]
     }
   ],
   "aphorisms": [

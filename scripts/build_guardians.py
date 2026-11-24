@@ -81,6 +81,7 @@ def build_guardian_page(g, idx, guardians, realms):
             "beats": g["beats"],
             "pyCode": g["pyCode"],
             "stages": g["stages"],
+            "featuredEpisodes": g.get("featuredEpisodes", []),
             "hyperframes": [rel(u) for u in g["hyperframes"]],
             "imgHabitat": rel(g["imgHabitat"]),
             "imgSketch": rel(g["imgSketch"]),
@@ -101,6 +102,10 @@ def build_guardian_page(g, idx, guardians, realms):
             "ids": realm["ids"],
             "descEn": realm["descEn"],
             "descZh": realm["descZh"],
+            "questEn": realm.get("questEn", realm["descEn"]),
+            "questZh": realm.get("questZh", realm["descZh"]),
+            "featuredEp": realm.get("featuredEp", "EP 00"),
+            "featuredEpNum": realm.get("featuredEpNum", "00"),
             "comboTitle": realm["comboTitle"],
             "comboZh": realm["comboZh"],
             "comboTrigger": realm["comboTrigger"],
@@ -199,6 +204,13 @@ def build_guardian_page(g, idx, guardians, realms):
         for sq in squadmates
     )
 
+    # Starring Webtoon Episodes pills
+    ep_pills_html = "".join(
+        f'<a href="../manga.html?ep={esc(ep["num"])}" class="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/40 bg-[#0b1f22] px-3 py-1 text-xs font-semibold text-[#79d8e6] hover:border-[#ffd285] hover:text-[#ffd285] transition">'
+        f'📖 {esc(ep["ep"])}: {esc(ep["title"])} ↗</a>'
+        for ep in g.get("featuredEpisodes", [])
+    )
+
     # All 17 Jump Bar
     jump_bar_html = "".join(
         f'<a href="{esc(x["slug"])}" class="px-2.5 py-1 rounded-full text-xs font-mono {"bg-[#ffd285] text-[#161005] font-bold" if x["id"] == gid else "bg-[#10221a] text-[#c0d3c8] hover:text-[#ffd285]"}">#{x["id"]}</a>'
@@ -287,15 +299,21 @@ def build_guardian_page(g, idx, guardians, realms):
       <div id="g-beat-wrap" class="hf-beat-wrap has-trainer">
         <article class="hf-beat-card">
           <div class="hf-beat-badges">
-            <span id="g-badge-main" class="hf-badge">CHAPTER I · ORIGIN SKETCH</span>
-            <span id="g-badge-sub" class="hf-badge hf-badge--gold">SAN JIE CLASS JULY 2026</span>
+            <span id="g-badge-main" class="hf-badge">Ⅰ · GLITCH BLIGHT &amp; SKETCH</span>
+            <span id="g-badge-sub" class="hf-badge hf-badge--gold">{esc(g['habitat'].upper())}</span>
           </div>
-          <h1 id="g-beat-title" class="hf-beat-title">{esc(g['en'])} <span style="color:#ffd285;">{esc(g['zh'])}</span></h1>
+          <h1 id="g-beat-title" class="hf-beat-title">#{gid} {esc(g['en'])} <span style="color:#ffd285;">{esc(g['zh'])}</span></h1>
           <div id="g-beat-sub" class="hf-beat-sub">{esc(g['s3Name'])} · {esc(g['habitat'])}</div>
           <p id="g-beat-desc" class="hf-beat-desc">{esc(g['handDrawn'])}</p>
           <div id="g-beat-code" class="hf-beat-code"></div>
           <div id="g-squad-chips" class="hf-squad-chips" style="display:none;"></div>
+          <div id="g-beat-actions" class="hf-beat-actions"></div>
         </article>
+      </div>
+
+      <div class="hf-compare-tags" id="g-compare-tags" aria-hidden="true" style="bottom:118px;">
+        <span class="hf-badge" style="background:rgba(5,13,10,0.92);color:#f9a8d4;border-color:rgba(244,114,182,0.5);">🌑 BEFORE · GLITCH BLIGHT</span>
+        <span class="hf-badge hf-badge--gold" style="background:rgba(5,13,10,0.92);">🌅 AFTER · RESTORED DAWN (DRAG ◀▶)</span>
       </div>
 
       <!-- Bottom Interactive Film Control Dock -->
@@ -303,22 +321,23 @@ def build_guardian_page(g, idx, guardians, realms):
         <div class="hf-dock">
           <div class="hf-dock-row">
             <div id="g-jump-group" class="hf-dock-group">
-              <button type="button" class="hf-btn is-active" data-film-jump="0.00">Ch 1: Evolution</button>
-              <button type="button" class="hf-btn" data-film-jump="0.28">Ch 2: KF0 Arrival</button>
-              <button type="button" class="hf-btn" data-film-jump="0.46">KF2 Ignition</button>
-              <button type="button" class="hf-btn" data-film-jump="0.60">KF4 Apex</button>
-              <button type="button" class="hf-btn" data-film-jump="0.67">KF5 Dawn</button>
-              <button type="button" class="hf-btn" data-film-jump="0.74">Ch 3: {realm['icon']} Squad Finale</button>
+              <button type="button" class="hf-btn is-active" data-film-jump="0.00">Ⅰ Blight &amp; Sketch</button>
+              <button type="button" class="hf-btn" data-film-jump="0.19">Ⅱ Awaken S1→S3</button>
+              <button type="button" class="hf-btn" data-film-jump="0.31">Ⅲ Relic Slash</button>
+              <button type="button" class="hf-btn" data-film-jump="0.43">Ⅴ 100% Ultimate</button>
+              <button type="button" class="hf-btn" data-film-jump="0.51">Ⅵ Dawn Healed</button>
+              <button type="button" class="hf-btn" data-film-jump="0.70">Act II: {realm['icon']} Squad Finale</button>
             </div>
             <div class="hf-dock-group">
               <button type="button" id="g-play-btn" class="hf-btn hf-btn--accent">▶ Auto-Cinema</button>
+              <button type="button" id="g-compare-btn" class="hf-btn" aria-pressed="false">🌗 Curtain</button>
               <button type="button" id="g-trainer-btn" class="hf-btn is-active" aria-pressed="true">🧑 Trainer</button>
               <button type="button" id="g-fx-btn" class="hf-btn is-active" aria-pressed="true">✨ Live FX</button>
               <button type="button" id="g-chime-btn" class="hf-btn" aria-pressed="false">🔇 Chimes</button>
             </div>
           </div>
           <div class="hf-scrubber-row">
-            <span id="g-seg-label" class="hf-scrubber-label">CH 1 · EVOLUTION</span>
+            <span id="g-seg-label" class="hf-scrubber-label">ACT I · RESTORATION CHRONICLE</span>
             <input id="g-slider" type="range" min="0" max="1000" value="0" class="hf-slider" aria-label="Guardian Hyperframe Film Scrubber" />
             <span id="g-pct" class="hf-pct">0%</span>
           </div>
@@ -389,6 +408,10 @@ def build_guardian_page(g, idx, guardians, realms):
             <p class="text-xs text-[#dbe9e1] mt-0.5 italic">"{esc(g['motto'])}" · {esc(g['mottoZh'])}</p>
           </div>
           <a href="../hyperframe.html?mode=guardian&amp;id={gid}" class="stage-pill active shrink-0">🎬 Fullscreen Odyssey ↗</a>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-mono text-[10px] text-[#79d8e6] font-bold">📖 STARRING WEBTOON STORY CHAPTERS</div>
+          <div class="flex flex-wrap gap-2">{ep_pills_html}</div>
         </div>
       </div>
     </section>
@@ -714,57 +737,45 @@ def build_guardian_page(g, idx, guardians, realms):
       const beatDesc = document.getElementById("g-beat-desc");
       const beatCode = document.getElementById("g-beat-code");
       const squadChipsEl = document.getElementById("g-squad-chips");
+      const beatActionsEl = document.getElementById("g-beat-actions");
       const segLabel = document.getElementById("g-seg-label");
       const slider = document.getElementById("g-slider");
       const pctEl = document.getElementById("g-pct");
       const playBtn = document.getElementById("g-play-btn");
+      const compareBtn = document.getElementById("g-compare-btn");
+      const compareTags = document.getElementById("g-compare-tags");
       const trBtn = document.getElementById("g-trainer-btn");
       const fxBtn = document.getElementById("g-fx-btn");
       const chimeBtn = document.getElementById("g-chime-btn");
       const jumpBtns = Array.from(document.querySelectorAll("[data-film-jump]"));
 
       const segments = [
-        {{
-          id: "evo",
-          label: "CH 1 · ORIGIN & EVOLUTION",
-          type: "evolution",
-          isSquad: false,
-          weight: 0.90,
-          realmKey: G.realm,
-          accent: G.accent,
-          habitat: G.imgHabitat,
-          sketch: G.imgSketch,
-          egg: G.imgEgg,
-          s1: G.imgPetS1Cutout,
-          s2: G.imgPetS2Cutout,
-          s3: G.imgSoloS3,
-          trainerSrc: G.imgTrainerCutout,
-          beats: SanJieHyperframe.buildEvolutionBeats(G),
-        }},
-        {{
-          id: "hf",
-          label: "CH 2 · 6-FRAME HYPERFRAME (KF0–KF5)",
-          type: "hyperframe6",
-          isSquad: false,
-          weight: 1.45,
-          realmKey: G.realm,
-          accent: G.accent,
-          frames: G.hyperframes,
-          trainerSrc: G.imgTrainerCutout,
-          beats: SanJieHyperframe.buildGuardianSixBeats(G, ""),
-        }},
+        SanJieHyperframe.createGuardianChronicleSegment(G, {{
+          id: "chronicle",
+          shortLabel: "ACT I · SOLO CHRONICLE",
+          label: "ACT I · ORIGIN TO DAWN RESTORATION",
+          profilePrefix: "",
+          mangaPrefix: "../",
+          weight: 1.70,
+        }}),
         {{
           id: "squad",
-          label: `CH 3 · ${{R.name.toUpperCase()}} SQUAD FINALE`,
+          shortLabel: "ACT II · SQUAD",
+          label: `ACT II · ${{R.name.toUpperCase()}} CONVERGENCE`,
+          portalTitle: `${{R.icon}} ${{R.name}} Convergence`,
+          portalMeta: {{
+            kicker: `Act II · ${{R.elev}} · ${{R.ids.length}} Classmates Unite`,
+            title: `${{R.name}} (${{R.zh}})`,
+          }},
           type: "hyperframe6",
           isSquad: true,
-          weight: 1.05,
+          weight: 1.10,
           realmKey: R.id,
           accent: R.accent,
           frames: R.hyperframes,
           trainerSrc: null,
           isRealmFinale: true,
-          beats: SanJieHyperframe.buildRealmSquadBeats(R),
+          beats: SanJieHyperframe.buildRealmSquadBeats(R, "../"),
         }},
       ];
 
@@ -772,20 +783,29 @@ def build_guardian_page(g, idx, guardians, realms):
         runwayEl: document.getElementById("hyperframe-film"),
         canvas: document.getElementById("g-hf-canvas"),
         scrollDriven: true,
-        vhPerUnit: 220,
+        vhPerUnit: 250,
         trainerOn: true,
         fxOn: true,
         onStateChange(st) {{
           const pct = Math.round(st.progress * 100);
           pctEl.textContent = pct + "%";
-          if (navPill) navPill.textContent = "FILM " + pct + "%";
+          if (navPill) navPill.textContent = "QUEST " + pct + "%";
           if (!stage.manualLock) slider.value = String(Math.round(st.progress * 1000));
           playBtn.textContent = stage.playing ? "⏸ Pause" : "▶ Auto-Cinema";
           playBtn.classList.toggle("is-active", stage.playing);
+          compareBtn.classList.toggle("is-active", st.compareMode);
+          compareBtn.setAttribute("aria-pressed", String(st.compareMode));
+          if (compareTags) compareTags.classList.toggle("is-visible", st.compareMode);
           document.documentElement.style.setProperty("--hf-accent", st.accent || G.accent);
 
-          if (!st.changed) return;
           const seg = st.seg;
+          const inPortal = !st.compareMode && st.portalCoverage > 0.46;
+          const showTr = !st.compareMode && !inPortal && stage.trainerOn && !!seg.trainerSrc;
+          trainerDock.classList.toggle("is-visible", showTr);
+          beatWrap.classList.toggle("has-trainer", showTr);
+          beatWrap.classList.toggle("hf-portal-dim", inPortal || st.compareMode);
+
+          if (!st.changed) return;
           const beat = st.beat || {{}};
           segLabel.textContent = seg.label;
           badgeMain.textContent = beat.badge || "";
@@ -796,10 +816,6 @@ def build_guardian_page(g, idx, guardians, realms):
           beatCode.textContent = beat.code || "";
           beatCode.style.display = beat.code ? "block" : "none";
 
-          const showTr = stage.trainerOn && !!seg.trainerSrc;
-          trainerDock.classList.toggle("is-visible", showTr);
-          beatWrap.classList.toggle("has-trainer", showTr);
-
           if (seg.isRealmFinale && SQ.length) {{
             squadChipsEl.innerHTML = SQ.map(
               (m) => `<a class="hf-sq-chip" href="${{m.slug}}"><img src="${{m.tr}}" alt="${{m.en}}" />#${{m.id}} ${{m.en.split(" ")[0]}}</a>`
@@ -809,6 +825,10 @@ def build_guardian_page(g, idx, guardians, realms):
             squadChipsEl.style.display = "none";
           }}
 
+          const epBtn = beat.mangaUrl ? `<a class="hf-btn is-active" href="${{beat.mangaUrl}}">📖 Read ${{beat.mangaEp || "Manga"}} ↗</a>` : "";
+          beatActionsEl.innerHTML = `${{epBtn}}<a class="hf-btn" href="#grimoire-start">↓ Collector Grimoire</a>`;
+          beatActionsEl.style.display = "flex";
+
           // Highlight nearest jump button
           let best = 0;
           jumpBtns.forEach((b, i) => {{
@@ -817,11 +837,12 @@ def build_guardian_page(g, idx, guardians, realms):
           jumpBtns.forEach((b, i) => b.classList.toggle("is-active", i === best));
         }},
       }});
-      stage.setSegments(segments, 220);
+      stage.setSegments(segments, 250);
 
       jumpBtns.forEach((b) => b.addEventListener("click", () => stage.jumpTo(parseFloat(b.dataset.filmJump), true)));
       slider.addEventListener("input", () => stage.setManualProgress(Number(slider.value) / 1000));
       playBtn.addEventListener("click", () => stage.togglePlay());
+      compareBtn.addEventListener("click", () => stage.setCompareMode(!stage.compareMode, 0.5));
       trBtn.addEventListener("click", () => {{
         stage.trainerOn = !stage.trainerOn;
         stage.lastKey = "";

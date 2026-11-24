@@ -461,7 +461,7 @@
   background: currentColor;
 }
 
-/* Embedded Theater Variant (for index.html Act III) */
+/* Embedded Theater Variant (for index.html Act III · Living Restoration Scroll) */
 .hf-theater {
   position: relative;
   width: 100%;
@@ -504,6 +504,67 @@
 
 .hf-theater-hud > * { pointer-events: auto; }
 
+.hf-theater-caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 11;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(95deg, rgba(5, 14, 10, 0.92), rgba(8, 22, 16, 0.84));
+  border: 1px solid rgba(255, 210, 133, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hf-compare-tags {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 11;
+  display: none;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hf-compare-tags.is-visible {
+  display: flex;
+}
+
+.hf-portal-dim {
+  opacity: 0.14 !important;
+  transform: translateY(-50%) scale(0.985);
+}
+
+.hf-cast-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1.5px solid #fff3d6;
+  background: linear-gradient(135deg, #ffd285 0%, #8cf0bd 100%);
+  color: #09150f;
+  font-family: var(--hf-text);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 0 22px rgba(140, 240, 189, 0.42), 0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.hf-cast-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  filter: brightness(1.06);
+}
+
 /* Responsive Adjustments */
 @media (max-width: 960px) {
   .hf-trainer-dock {
@@ -545,6 +606,29 @@
 @media (max-width: 640px) {
   .hf-trainer-dock {
     display: none;
+  }
+  .hf-theater-hud {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 4px;
+    align-items: center;
+  }
+  .hf-theater-hud #th-badge-name {
+    display: none;
+  }
+  .hf-theater-hud .hf-badge {
+    font-size: 9px;
+    padding: 3px 7px;
+  }
+  .hf-cast-btn {
+    padding: 4px 10px;
+    font-size: 10.5px;
+    gap: 4px;
+  }
+  .hf-compare-tags .hf-badge {
+    font-size: 8.5px;
+    padding: 2px 6px;
   }
   .hf-dock-wrap {
     left: 8px;
