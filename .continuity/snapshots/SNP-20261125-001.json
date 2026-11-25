@@ -1,0 +1,38 @@
+{
+  "checksum_sha256": "0fb8acaa9693e338479f2ae3bb1305065a941b50cb71dcb17fc2affb2f9e730a",
+  "created_at": "2026-11-25T01:57:32Z",
+  "id": "46d98d91340b4e50aa76929b4a7b0be0",
+  "label": "Initial Project Baseline Sealing",
+  "ledger_state": {
+    "artifacts": [],
+    "constraints": [],
+    "decisions": [],
+    "history_summary": {
+      "last_sealed_at": "2026-11-25T01:57:32Z",
+      "latest_snapshot_code": "SNP-20261125-001",
+      "latest_snapshot_sha256": "",
+      "total_archives": 0,
+      "total_sessions": 0
+    },
+    "project": {
+      "code": "SANJIE_WEBSITE",
+      "created_at": "2026-11-25T01:57:32Z",
+      "current_focus": "Project initialization and architecture baseline",
+      "description": "Continuity vault for Hero Kai San Jie Guardians Website",
+      "id": "167867acb8224d1fad343e8781b66e31",
+      "name": "Hero Kai San Jie Guardians Website",
+      "next_action": "Review kickoff blueprint and proceed with Phase 1",
+      "objective": "Execute and deliver Hero Kai San Jie Guardians Website",
+      "root_paths": [
+        "D:\\000. GITHUB\\Hero_Kai_San_Jie_Guardians_Website"
+      ],
+      "updated_at": "2026-11-25T01:57:32Z"
+    },
+    "rejected_options": [],
+    "schema_version": "scs-ledger/1.0",
+    "tasks": []
+  },
+  "project_code": "SANJIE_WEBSITE",
+  "project_id": "167867acb8224d1fad343e8781b66e31",
+  "snapshot_code": "SNP-20261125-001"
+}

@@ -292,12 +292,12 @@
     }
   </style>
 </head>
-<body data-lang="dual">
+<body data-lang="dual" data-bgm-track="sanctuary">
   <header class="hall-topbar">
     <div class="hall-topbar__inner">
       <div class="brand-group">
         <a href="index.html" class="kc-btn-ghost">← Main Scroll World</a>
-        <a href="hyperframe.html" class="kc-btn-gold" style="padding:7px 13px;font-size:0.74rem;">⚡ Hyperframe Odyssey</a>
+        <a href="hyperframe.html?realm=frost" class="kc-btn-gold" style="padding:7px 13px;font-size:0.74rem;">🌌 Realm Chapters</a>
         <a href="manga.html" class="kc-btn-ghost">📖 Manga (13)</a>
         <img src="assets/scroll/crest.webp" alt="San Jie Guardians Crest" class="brand-crest" />
         <div>
@@ -307,6 +307,7 @@
       </div>
 
       <div class="nav-controls">
+        <button type="button" class="pill-btn" data-bgm-toggle aria-pressed="false">🎵 Music</button>
         <select id="guardian-jump-select" class="kc-select" aria-label="Open Guardian Profile HTML">
           <option value="">🎯 Open Guardian Page (#01 – #17)...</option>
         </select>
@@ -721,5 +722,6 @@
       });
     })();
   </script>
+  <script src="js/sanjie-audio.js"></script>
 </body>
 </html>

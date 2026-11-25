@@ -256,15 +256,16 @@ def build_guardian_page(g, idx, guardians, realms):
     .modal-backdrop.open {{ display:flex; }}
   </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen" data-bgm-track="odyssey">
   <!-- Sticky Top Navigation Bar -->
   <header class="fixed top-0 left-0 right-0 z-50 border-b border-emerald-400/20 bg-[#06110d]/88 backdrop-blur-md">
     <div class="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
       <div class="flex flex-wrap items-center gap-2">
         <a href="../index.html" class="rounded-full border border-emerald-400/35 bg-[#10231b] px-3 py-1 text-xs font-bold text-[#8cf0bd] hover:border-[#ffd285]">← Main Hub</a>
-        <a href="../hyperframe.html?mode=guardian&amp;id={gid}" class="rounded-full border border-amber-300/50 bg-[#1a2e22] px-3 py-1 text-xs font-bold text-[#ffd285] hover:brightness-110">⚡ Odyssey</a>
+        <a href="../hyperframe.html?realm={esc(g['realm'])}&amp;id={gid}" class="rounded-full border border-amber-300/50 bg-[#1a2e22] px-3 py-1 text-xs font-bold text-[#ffd285] hover:brightness-110">🌌 {esc(realm['name'])} Chapter</a>
         <a href="../posters.html" class="rounded-full border border-emerald-400/25 bg-[#0f221b] px-3 py-1 text-xs font-bold text-[#f4efe4] hover:border-[#ffd285]">🏆 Posters</a>
         <a href="../manga.html" class="rounded-full border border-cyan-300/35 bg-[#0e2222] px-3 py-1 text-xs font-bold text-[#79d8e6] hover:border-[#ffd285]">📖 Manga</a>
+        <button type="button" data-bgm-toggle aria-pressed="false" class="rounded-full border border-emerald-400/35 bg-[#0f221b] px-3 py-1 text-xs font-bold text-[#8cf0bd] hover:border-[#ffd285]">🎵 Music</button>
       </div>
       <div class="hidden md:flex items-center gap-2 font-mono text-xs text-[#ffd285] font-bold">
         <span>#{gid} / 17 · {realm['icon']} {esc(realm['name'].upper())}</span>
@@ -407,7 +408,7 @@ def build_guardian_page(g, idx, guardians, realms):
             <div class="font-mono text-[11px] text-[#8cf0bd]">⚡ ULTIMATE RESONANCE: {esc(g['ultTitle'])} ({esc(g['ultZh'])})</div>
             <p class="text-xs text-[#dbe9e1] mt-0.5 italic">"{esc(g['motto'])}" · {esc(g['mottoZh'])}</p>
           </div>
-          <a href="../hyperframe.html?mode=guardian&amp;id={gid}" class="stage-pill active shrink-0">🎬 Fullscreen Odyssey ↗</a>
+          <a href="../hyperframe.html?realm={esc(g['realm'])}&amp;id={gid}" class="stage-pill active shrink-0">🌌 Fullscreen {esc(realm['name'])} Chapter ↗</a>
         </div>
         <div class="space-y-1.5">
           <div class="font-mono text-[10px] text-[#79d8e6] font-bold">📖 STARRING WEBTOON STORY CHAPTERS</div>
@@ -667,7 +668,7 @@ def build_guardian_page(g, idx, guardians, realms):
         </a>
         <div class="flex flex-wrap items-center gap-2">
           <a href="../index.html" class="rounded-full bg-[#152d23] border border-amber-300/40 px-4 py-2 text-xs font-bold text-[#ffd285]">🏰 Main Hub</a>
-          <a href="../hyperframe.html?mode=realms&amp;realm={realm['id']}" class="rounded-full bg-[#10261e] border border-emerald-400/40 px-4 py-2 text-xs font-bold text-[#8cf0bd]">⚡ {esc(realm['name'])} Squad Film</a>
+          <a href="../hyperframe.html?realm={realm['id']}" class="rounded-full bg-[#10261e] border border-emerald-400/40 px-4 py-2 text-xs font-bold text-[#8cf0bd]">🌌 {esc(realm['name'])} Chapter</a>
         </div>
         <a href="{esc(next_g['slug'])}" class="rounded-2xl border border-amber-300/40 bg-[#14271f] px-4 py-3 text-right hover:brightness-110">
           <div class="font-mono text-[10px] text-[#ffd285]">NEXT GUARDIAN ▶</div>
@@ -716,6 +717,7 @@ def build_guardian_page(g, idx, guardians, realms):
   </div>
 
   <script id="guardian-film-data" type="application/json">{payload_json}</script>
+  <script src="../js/sanjie-audio.js"></script>
   <script src="../js/hyperframe-engine.js"></script>
   <script>
     (function () {{

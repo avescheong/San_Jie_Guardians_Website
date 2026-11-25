@@ -298,14 +298,14 @@
     }
   </style>
 </head>
-<body>
+<body data-bgm-track="sanctuary">
   <div id="reading-progress" aria-hidden="true"></div>
 
   <header class="manga-topbar">
     <div class="manga-topbar__inner">
       <div class="brand-group">
         <a href="index.html" class="kc-btn-ghost">← Main Scroll World</a>
-        <a href="hyperframe.html" class="kc-btn-gold" style="padding:7px 13px;font-size:0.74rem;">⚡ Hyperframe Odyssey</a>
+        <a href="hyperframe.html?realm=frost" class="kc-btn-gold" style="padding:7px 13px;font-size:0.74rem;">🌌 Realm Chapters</a>
         <a href="posters.html" class="kc-btn-ghost">🏆 Art Hall (5 Wings)</a>
         <img src="assets/scroll/crest.webp" alt="San Jie Guardians Crest" class="brand-crest" />
         <div>
@@ -315,6 +315,7 @@
       </div>
 
       <div class="reader-controls">
+        <button type="button" class="pill-btn" data-bgm-toggle aria-pressed="false">🎵 Music</button>
         <select id="chapter-select" class="kc-select" aria-label="Select Webtoon Chapter"></select>
         <button type="button" id="prev-ch-btn" class="pill-btn">◀ Prev</button>
         <button type="button" id="next-ch-btn" class="pill-btn">Next ▶</button>
@@ -596,5 +597,6 @@
       });
     })();
   </script>
+  <script src="js/sanjie-audio.js"></script>
 </body>
 </html>

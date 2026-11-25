@@ -1,0 +1,14 @@
+# SCS Continuity Git Retention Policy (ADR-003)
+# Quarantine and raw forensic evidence remain project-local by default
+staging/
+evidence/raw_sessions/
+evidence/imports/
+*.tmp
+
+# Track canonical memory, deterministic snapshots, consolidated archives, and handover packages
+!BLUEPRINT.md
+!canonical/
+!snapshots/
+!evidence/MANIFEST.json
+!evidence/archives/
+!handover/
