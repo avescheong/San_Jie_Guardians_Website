@@ -446,6 +446,24 @@
       transition: border-color 160ms ease, color 160ms ease;
     }
     .kc-btn-ghost:hover { border-color: var(--kc-gold); color: #fbf7ef; }
+    .kc-btn-manga {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 17px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 210, 133, 0.72);
+      background: linear-gradient(135deg, rgba(18, 49, 37, 0.95), rgba(11, 28, 22, 0.96));
+      color: #ffd285;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+      transition: transform 160ms ease, border-color 160ms ease, filter 160ms ease;
+    }
+    .kc-btn-manga:hover { border-color: #fff0d0; filter: brightness(1.1); transform: translateY(-1px); color: #fff6e0; }
     .kc-select {
       width: 100%;
       min-width: 0;
@@ -1117,7 +1135,7 @@
     }
   </style>
 </head>
-<body data-lang="dual" data-bgm-track="starlight">
+<body data-lang="dual" data-bgm-track="breeze">
   <div data-sc-progress aria-hidden="true"></div>
 
   <!-- Top-Left Compact Identity Seal -->
@@ -1206,6 +1224,7 @@
             <div class="kc-cta-row">
               <button type="button" id="open-doc-modal-btn" class="kc-btn-gold" data-open-doc-modal data-sc-rise="0">🎬 Watch 69s World Intro</button>
               <button type="button" id="begin-scroll-btn" class="kc-btn-ghost" data-sc-rise="0">🎵 Play Music &amp; Scroll Down ↓</button>
+              <a href="manga.html" id="hero-webtoon-btn" class="kc-btn-manga" data-sc-rise="0">📖 Webtoon Manga · 雙語漫畫 →</a>
             </div>
             <details class="kc-quick-finder">
               <summary>🔍 Looking for a classmate seat (#01 to #17)?</summary>
@@ -2690,7 +2709,7 @@
         const beginScrollBtn = document.getElementById("begin-scroll-btn");
         if (beginScrollBtn) {
           beginScrollBtn.addEventListener("click", () => {
-            if (window.SanJieAudio) window.SanJieAudio.play("starlight");
+            if (window.SanJieAudio) window.SanJieAudio.play("breeze");
             const act2 = document.getElementById("act-realms");
             if (act2) act2.scrollIntoView({ behavior: "smooth" });
           });

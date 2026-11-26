@@ -12,11 +12,12 @@
 
   const STORAGE_KEY = "sanjie_bgm_v1";
   const TRACKS = {
+    breeze: { file: "whispers_in_the_breeze.mp3", label: "Whispers in the Breeze" },
     starlight: { file: "starlight_scroll.mp3", label: "Starlight Scroll" },
     odyssey: { file: "four_realms_odyssey.mp3", label: "Four Realms" },
     sanctuary: { file: "lantern_sanctuary.mp3", label: "Lantern Sanctuary" },
   };
-  const TRACK_KEYS = ["starlight", "odyssey", "sanctuary"];
+  const TRACK_KEYS = ["breeze", "starlight", "odyssey", "sanctuary"];
 
   function detectAudioBase() {
     const scripts = document.getElementsByTagName("script");
@@ -40,7 +41,7 @@
         if (typeof p.volume === "number") saved.volume = Math.max(0.25, Math.min(0.85, p.volume));
       }
     } catch (_) {}
-    if (!TRACKS[saved.track]) saved.track = "starlight";
+    if (!TRACKS[saved.track]) saved.track = "breeze";
     return saved;
   }
 
@@ -54,8 +55,8 @@
   }
 
   function initAudio() {
-    const bodyTrack = (document.body && document.body.getAttribute("data-bgm-track")) || "starlight";
-    const prefs = loadPrefs(TRACKS[bodyTrack] ? bodyTrack : "starlight");
+    const bodyTrack = (document.body && document.body.getAttribute("data-bgm-track")) || "breeze";
+    const prefs = loadPrefs(TRACKS[bodyTrack] ? bodyTrack : "breeze");
     const baseUrl = detectAudioBase();
 
     const state = {
@@ -76,7 +77,7 @@
     state.audio = audio;
 
     function resolveSrc(trackKey) {
-      const meta = TRACKS[trackKey] || TRACKS.starlight;
+      const meta = TRACKS[trackKey] || TRACKS.breeze;
       return baseUrl + meta.file;
     }
 
