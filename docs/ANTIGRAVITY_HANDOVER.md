@@ -1,10 +1,11 @@
 ANTIGRAVITY_HANDOVER.md — Hero Kai × San Jie 17 Guardians Website
-Target GitHub Repo: https://github.com/avescheong/Hero_Kai_San_Jie_Guardians.git
+Current Release Baseline: SANJIE-WEB-20261129-V6.0.0-LIVING-WEBTOON-STUDIO (MIT Licensed — see LICENSE & CHANGELOG.md)
+Target GitHub Repo: https://github.com/avescheong/San_Jie_Guardians_Website.git
 Google Drive Workspace Root (Hero_Kai_San_Jie_Guardians_Website): 1OnmkeGYKRhHH3azdGUmzRESTKt26X29a
 Upstream Character & Manga SSOT (Hero_Kai_San_Jie_Guardians): 1tyHf-nXF2-HcUMLD2comNcR1uupw8qQ9
 Reference Architecture (Hero-Kai-Pythonia-Adventures): https://github.com/avescheong/Hero-Kai-Pythonia-Adventures
-Handover Baseline: SANJIE-WEB-20261122-V5-ANTIGRAVITY-GITHUB-READY
-Date: 2026-11-22
+Historical Initial Baseline: SANJIE-WEB-20261122-V5-ANTIGRAVITY-GITHUB-READY
+Updated: 2026-11-29 (v6.0.0 Living Webtoon Studio, 606 Bilingual EN/ZH_TW Tiles, 71 Python Spells, Whispers in the Breeze BGM, MIT License & Release Packager)
 
 
 1. Zero-Friction Onboarding (Start Here!)

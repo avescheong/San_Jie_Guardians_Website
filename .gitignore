@@ -9,6 +9,7 @@
 *.zip.002
 *.zip.00*
 *.part_*
+*.sha256
 
 # Heavy A4 print PDFs (archived in Google Drive SSOT, not needed in web runtime)
 *.pdf
