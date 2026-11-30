@@ -1,5 +1,7 @@
 # Hero Kai × San Jie 17 Guardians Website (`v6.0.0`)
 
+> 🌐 **Part of the [avescheong Unified Ecosystem Hub](https://avescheong.github.io/GitHub_Aves_Cheong/)** — explore the live interactive map, 3D Cosmos, and all connected projects.
+
 Interactive 5-Act Scrollytelling Chronicle, **Living Webtoon Studio** (`CH 00–CH 12` bilingual EN + 繁體中文 Webtoon with **71 runnable Python Grimoire spells**), Continuous 6-Frame Hyperframe Odyssey (`KF0`–`KF5`, 126 locked-camera frames), 51 Evolving Guardian Cards, 5-Wing Collector Art Hall, *Whispers in the Breeze* cross-page BGM soundtrack, and 17 Personalized Cinematic Guardian Profile Pages for **San Jie Class (July 2026)**.
 
 Licensed under the [MIT License](LICENSE).
