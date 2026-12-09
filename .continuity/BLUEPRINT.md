@@ -1,5 +1,5 @@
 # 🧭 SCS Kickoff Blueprint — Hero Kai San Jie Guardians Website (SANJIE_WEBSITE)
-- **Snapshot Seal:** `SNP-20261125-002` (SHA: `SEALED`) | **Updated:** `2026-11-25T01:59:34Z`
+- **Snapshot Seal:** `SNP-20261129-001` (SHA: `SEALED`) | **Updated:** `2026-11-29T05:57:08Z`
 - **Primary Objective:** Execute and deliver Hero Kai San Jie Guardians Website
 - **Current Focus:** Project initialization and architecture baseline
 - **Immediate Next Action:** 👉 **Review kickoff blueprint and proceed with Phase 1**

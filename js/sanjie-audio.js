@@ -291,6 +291,13 @@
       attemptPlay();
     }
 
+    global.addEventListener("pagehide", () => {
+      clearInterval(state.fadeTimer);
+      try {
+        if (!audio.paused) audio.pause();
+      } catch (_) {}
+    });
+
     global.SanJieAudio = api;
   }
 

@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Hero Kai × San Jie 17 Guardians · Collector Posters &amp; Banners Hall</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
   <style>
     :root {
       --sc-canvas: #0b1612;
@@ -23,6 +24,10 @@
       --font-mono: "JetBrains Mono", Consolas, monospace;
     }
     * { box-sizing: border-box; }
+    :where(a:any-link, button, select, input):focus-visible {
+      outline: 2px solid #ffd285;
+      outline-offset: 2px;
+    }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;

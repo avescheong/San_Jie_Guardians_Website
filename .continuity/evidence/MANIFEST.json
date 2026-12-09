@@ -2,7 +2,7 @@
   "archives": [],
   "created_at": "2026-11-25T01:57:32Z",
   "next_archive_num": 1,
-  "next_session_num": 2,
+  "next_session_num": 3,
   "project_code": "SANJIE_WEBSITE",
   "project_name": "Hero Kai San Jie Guardians Website",
   "schema_version": "scs-manifest/1.0",
@@ -17,6 +17,17 @@
       "session_id": "SES001",
       "sha256": "266ac9d9b298bdfa68de415699764ddffb3ec5bcb89854df0a95e221dabfd8e5",
       "turn_count": 25
+    },
+    {
+      "captured_at": "2026-11-29T05:56:05Z",
+      "consolidated_in": null,
+      "conversation_id": "c7251974-fef9-4158-81e1-16e4fb2b35dc",
+      "file_path": "evidence/raw_sessions/SES002_20261129_0556.md",
+      "first_step_index": 0,
+      "last_step_index": 262,
+      "session_id": "SES002",
+      "sha256": "9435048a89385d467e3001a25e961a0d6135e50a678ea7d63fe87c69228b95a2",
+      "turn_count": 20
     }
   ],
   "watermarks_by_conversation": {
@@ -25,6 +36,12 @@
       "last_step_index": 683,
       "last_turn_hash": "16dc59b7a394686d12cb15f1ad3b31f29215b789dfb98b309671787ceef71d9b",
       "updated_at": "2026-11-25T01:58:19Z"
+    },
+    "c7251974-fef9-4158-81e1-16e4fb2b35dc": {
+      "last_session_id": "SES002",
+      "last_step_index": 262,
+      "last_turn_hash": "2dd0a92a94921b7e6c21037dff55482b6541ae894c5950a0806cfcf8afc0dc66",
+      "updated_at": "2026-11-29T05:56:05Z"
     }
   }
 }

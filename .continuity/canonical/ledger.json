@@ -34,13 +34,13 @@
       "created_at": "2026-11-25T01:59:34Z",
       "custody_state": "LOCAL_FILE_EXISTS",
       "id": "143021e4568b46748dfe5a5395253815",
-      "last_reconciled_at": "2026-11-25T01:59:34Z",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
       "missing_markers": [],
       "name": "world.json",
       "observed_sha256": null,
       "relative_path": "world.json",
       "required_markers": [],
-      "updated_at": "2026-11-25T01:59:34Z"
+      "updated_at": "2026-11-29T05:57:08Z"
     },
     {
       "artifact_type": "CODE_FILE",
@@ -48,13 +48,13 @@
       "created_at": "2026-11-25T01:59:34Z",
       "custody_state": "LOCAL_FILE_EXISTS",
       "id": "a17ba49c9e45420fa7091470b5e6ee4b",
-      "last_reconciled_at": "2026-11-25T01:59:34Z",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
       "missing_markers": [],
       "name": "hyperframe.html",
       "observed_sha256": null,
       "relative_path": "hyperframe.html",
       "required_markers": [],
-      "updated_at": "2026-11-25T01:59:34Z"
+      "updated_at": "2026-11-29T05:57:08Z"
     },
     {
       "artifact_type": "CODE_FILE",
@@ -76,13 +76,13 @@
       "created_at": "2026-11-25T01:59:34Z",
       "custody_state": "LOCAL_FILE_EXISTS",
       "id": "c99b99015e844481a7cd5e506ccad120",
-      "last_reconciled_at": "2026-11-25T01:59:34Z",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
       "missing_markers": [],
       "name": "index.html",
       "observed_sha256": null,
       "relative_path": "index.html",
       "required_markers": [],
-      "updated_at": "2026-11-25T01:59:34Z"
+      "updated_at": "2026-11-29T05:57:08Z"
     },
     {
       "artifact_type": "CODE_FILE",
@@ -90,13 +90,13 @@
       "created_at": "2026-11-25T01:59:34Z",
       "custody_state": "LOCAL_FILE_EXISTS",
       "id": "6f797668c0664c67bd853e01a3386959",
-      "last_reconciled_at": "2026-11-25T01:59:34Z",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
       "missing_markers": [],
       "name": "posters.html",
       "observed_sha256": null,
       "relative_path": "posters.html",
       "required_markers": [],
-      "updated_at": "2026-11-25T01:59:34Z"
+      "updated_at": "2026-11-29T05:57:08Z"
     },
     {
       "artifact_type": "CODE_FILE",
@@ -230,13 +230,13 @@
       "created_at": "2026-11-25T01:59:34Z",
       "custody_state": "LOCAL_FILE_EXISTS",
       "id": "e9c9ba9340554ba5a6d88c82f8074dfc",
-      "last_reconciled_at": "2026-11-25T01:59:34Z",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
       "missing_markers": [],
       "name": "manga.html",
       "observed_sha256": null,
       "relative_path": "manga.html",
       "required_markers": [],
-      "updated_at": "2026-11-25T01:59:34Z"
+      "updated_at": "2026-11-29T05:57:08Z"
     },
     {
       "artifact_type": "CODE_FILE",
@@ -244,13 +244,13 @@
       "created_at": "2026-11-25T01:59:34Z",
       "custody_state": "LOCAL_FILE_EXISTS",
       "id": "3b3924adf206477eb078b99871dc362f",
-      "last_reconciled_at": "2026-11-25T01:59:34Z",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
       "missing_markers": [],
       "name": "README.md",
       "observed_sha256": null,
       "relative_path": "README.md",
       "required_markers": [],
-      "updated_at": "2026-11-25T01:59:34Z"
+      "updated_at": "2026-11-29T05:57:08Z"
     },
     {
       "artifact_type": "CODE_FILE",
@@ -272,13 +272,13 @@
       "created_at": "2026-11-25T01:59:34Z",
       "custody_state": "LOCAL_FILE_EXISTS",
       "id": "73914250922b44a18e27e0a77aabf0a4",
-      "last_reconciled_at": "2026-11-25T01:59:34Z",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
       "missing_markers": [],
       "name": "sanjie-audio.js",
       "observed_sha256": null,
       "relative_path": "js/sanjie-audio.js",
       "required_markers": [],
-      "updated_at": "2026-11-25T01:59:34Z"
+      "updated_at": "2026-11-29T05:57:08Z"
     },
     {
       "artifact_type": "CODE_FILE",
@@ -363,6 +363,104 @@
       "relative_path": "GEMINI.md",
       "required_markers": [],
       "updated_at": "2026-11-25T01:59:34Z"
+    },
+    {
+      "artifact_type": "CODE_FILE",
+      "baseline_sha256": null,
+      "created_at": "2026-11-29T05:57:08Z",
+      "custody_state": "LOCAL_FILE_EXISTS",
+      "id": "823dfdb3772d44b2bbca7e15e60fd0e0",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
+      "missing_markers": [],
+      "name": "manga-companion-data.js",
+      "observed_sha256": null,
+      "relative_path": "js/manga-companion-data.js",
+      "required_markers": [],
+      "updated_at": "2026-11-29T05:57:08Z"
+    },
+    {
+      "artifact_type": "CODE_FILE",
+      "baseline_sha256": null,
+      "created_at": "2026-11-29T05:57:08Z",
+      "custody_state": "LOCAL_FILE_EXISTS",
+      "id": "adc448706ce94384949206762a38b49c",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
+      "missing_markers": [],
+      "name": "scrollcraft.css",
+      "observed_sha256": null,
+      "relative_path": "scrollcraft.css",
+      "required_markers": [],
+      "updated_at": "2026-11-29T05:57:08Z"
+    },
+    {
+      "artifact_type": "CODE_FILE",
+      "baseline_sha256": null,
+      "created_at": "2026-11-29T05:57:08Z",
+      "custody_state": "LOCAL_FILE_EXISTS",
+      "id": "ecbbadd2b64b4732aebc83b19b2a9e73",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
+      "missing_markers": [],
+      "name": "scrollcraft.js",
+      "observed_sha256": null,
+      "relative_path": "scrollcraft.js",
+      "required_markers": [],
+      "updated_at": "2026-11-29T05:57:08Z"
+    },
+    {
+      "artifact_type": "CODE_FILE",
+      "baseline_sha256": null,
+      "created_at": "2026-11-29T05:57:08Z",
+      "custody_state": "LOCAL_FILE_EXISTS",
+      "id": "9c9332a1df954a1d98153071b04beb8a",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
+      "missing_markers": [],
+      "name": "CHANGELOG.md",
+      "observed_sha256": null,
+      "relative_path": "CHANGELOG.md",
+      "required_markers": [],
+      "updated_at": "2026-11-29T05:57:08Z"
+    },
+    {
+      "artifact_type": "CODE_FILE",
+      "baseline_sha256": null,
+      "created_at": "2026-11-29T05:57:08Z",
+      "custody_state": "LOCAL_FILE_EXISTS",
+      "id": "d255b3579865497f824ed30a97169886",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
+      "missing_markers": [],
+      "name": "ANTIGRAVITY_HANDOVER.md",
+      "observed_sha256": null,
+      "relative_path": "docs/ANTIGRAVITY_HANDOVER.md",
+      "required_markers": [],
+      "updated_at": "2026-11-29T05:57:08Z"
+    },
+    {
+      "artifact_type": "CODE_FILE",
+      "baseline_sha256": null,
+      "created_at": "2026-11-29T05:57:08Z",
+      "custody_state": "LOCAL_FILE_EXISTS",
+      "id": "686451c892ad4f5cb7604d21fee203f9",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
+      "missing_markers": [],
+      "name": "package_release.py",
+      "observed_sha256": null,
+      "relative_path": "scripts/package_release.py",
+      "required_markers": [],
+      "updated_at": "2026-11-29T05:57:08Z"
+    },
+    {
+      "artifact_type": "CODE_FILE",
+      "baseline_sha256": null,
+      "created_at": "2026-11-29T05:57:08Z",
+      "custody_state": "LOCAL_FILE_EXISTS",
+      "id": "f996e66af4d2486f93a7a04ff0d6ba16",
+      "last_reconciled_at": "2026-11-29T05:57:08Z",
+      "missing_markers": [],
+      "name": "reassemble_v6.0.0.py",
+      "observed_sha256": null,
+      "relative_path": "reassemble_v6.0.0.py",
+      "required_markers": [],
+      "updated_at": "2026-11-29T05:57:08Z"
     }
   ],
   "constraints": [
@@ -378,16 +476,16 @@
       "record_kind": "CONSTRAINT",
       "source_excerpt": "",
       "statement": "Must ship a change every time. test it yourself, look at the results, and fix anything broken before you tell me you are done",
-      "updated_at": "2026-11-25T01:59:34Z"
+      "updated_at": "2026-11-29T05:57:08Z"
     }
   ],
   "decisions": [],
   "history_summary": {
-    "last_sealed_at": "2026-11-25T01:59:34Z",
-    "latest_snapshot_code": "SNP-20261125-002",
+    "last_sealed_at": "2026-11-29T05:57:08Z",
+    "latest_snapshot_code": "SNP-20261129-001",
     "latest_snapshot_sha256": "",
     "total_archives": 0,
-    "total_sessions": 1
+    "total_sessions": 2
   },
   "project": {
     "code": "SANJIE_WEBSITE",
@@ -401,7 +499,7 @@
     "root_paths": [
       "D:\\000. GITHUB\\Hero_Kai_San_Jie_Guardians_Website"
     ],
-    "updated_at": "2026-11-25T01:59:34Z"
+    "updated_at": "2026-11-29T05:57:08Z"
   },
   "rejected_options": [],
   "schema_version": "scs-ledger/1.0",

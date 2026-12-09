@@ -2,6 +2,18 @@
 
 All notable releases of **Hero Kai × San Jie 17 Guardians Website** are documented here.
 
+## [v6.1.0] — 2026-12-09
+
+### Added — Bilingual World Intro Documentary (`index.html`)
+- Renamed the hero & drawer button to **`🎬 Intro World Intro`**.
+- Added **`assets/animations/san_jie_17_guardians_documentary_zh.mp4`** alongside `san_jie_17_guardians_documentary.mp4`, with **`EN · English`** and **`中文 · 華語配音`** switching in both the Cinema Modal (`#doc-modal`) and the Act III Origin Documentary card (`#world-intro-doc-card`).
+
+### Fixed & Hardened — Security, Accessibility & Performance
+- **DOM XSS & HTML Escaping**: Replaced unsafe `innerHTML` rendering in `index.html`'s Kindness Spell console with safe text-node construction, and added `escHtml()` across `manga.html`'s Python Grimoire, shelf cards, and cliffhanger banners; removed an unused `reader-spell-count` DOM query.
+- **Security Headers & Subresource Policy**: Added global `netlify.toml` headers (`CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `COOP`, `CORP`, `Permissions-Policy`, `HSTS`) and `<meta name="referrer">` + `referrerpolicy="no-referrer"` on external Google Fonts links.
+- **LCP, Focus & Media Lifecycle**: Added `fetchpriority="high"` on hero/Tile-1 LCP images, `:focus-visible` focus rings across all 4 root HTML pages, modal/drawer scroll-lock + focus restoration, `html[lang]` sync (`en` ↔ `zh-Hant`), and `pagehide` audio/video teardown.
+- **GitHub Pages Hosting**: Documented live GitHub Pages deployment (`main` branch, `/ (root)`, `.nojekyll`).
+
 ## [v6.0.0] — 2026-11-29
 
 ### Added & Redesigned — Living Webtoon Studio (`manga.html`)

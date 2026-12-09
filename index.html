@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Hero Kai × San Jie 17 Guardians · Living Scroll World</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="scrollcraft.css" />
   <link rel="stylesheet" href="css/hyperframe.css" />
   <style>
@@ -491,6 +492,10 @@
     .kc-input:focus, .kc-select:focus {
       outline: none;
       border-color: var(--kc-gold);
+    }
+    :where(a:any-link, button, select, input, textarea, summary):focus-visible {
+      outline: 2px solid var(--kc-gold);
+      outline-offset: 2px;
     }
 
     /* Act II Horizontal Pan Rail (Pitfall Rule #2 compliant) */
@@ -1171,7 +1176,7 @@
     </div>
     <span class="kc-scrollmap__elev" id="kc-elev-readout">2,400m</span>
     <nav class="kc-scrollmap__drawer" aria-label="Jump to Act">
-      <button type="button" class="kc-drawer-link" data-open-doc-modal style="width:100%;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;"><span>🎬 69s World Intro</span><span>▶</span></button>
+      <button type="button" class="kc-drawer-link" data-open-doc-modal style="width:100%;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;"><span>🎬 Intro World Intro</span><span>▶</span></button>
       <a class="kc-drawer-link" href="#act-arrival"><span>Act I · Summit Arrival</span><span>2,400m</span></a>
       <a class="kc-drawer-link" href="#act-realms"><span>Act II · Realm Trail</span><span>1,650m</span></a>
       <a class="kc-drawer-link" href="#act-codex"><span>Act III · Documentary &amp; Codex</span><span>1,280m</span></a>
@@ -1188,7 +1193,7 @@
   <nav class="kc-mobile-nav" data-collapsed="true" aria-label="Mobile World Map">
     <button type="button" class="kc-mobile-nav__btn" id="kc-mobile-toggle" aria-expanded="false">🗺️ Map</button>
     <div class="kc-mobile-nav__panel" id="kc-mobile-panel">
-      <button type="button" class="kc-drawer-link" data-open-doc-modal style="width:100%;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;"><span>🎬 69s World Intro</span><span>▶</span></button>
+      <button type="button" class="kc-drawer-link" data-open-doc-modal style="width:100%;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;"><span>🎬 Intro World Intro</span><span>▶</span></button>
       <a class="kc-drawer-link" href="#act-arrival"><span>Act I · Arrival</span><span>2,400m</span></a>
       <a class="kc-drawer-link" href="#act-realms"><span>Act II · Realms</span><span>1,650m</span></a>
       <a class="kc-drawer-link" href="#act-codex"><span>Act III · 17 Cards</span><span>1,280m</span></a>
@@ -1205,7 +1210,7 @@
     <!-- ==================== ACT I: SCRUBBED STARLIGHT ARRIVAL ==================== -->
     <section id="act-arrival" data-sc-act="scrub" data-sc-span="2.6" data-sc-dwell="0.34" data-sc-drift="#0b1612">
       <div class="sc-stage" data-sc-stage>
-        <img class="sc-stage__poster" src="assets/scroll/01-arrival-poster.webp" alt="San Jie Class July 2026 in Penang with Hero Kai on the classroom screen" />
+        <img class="sc-stage__poster" src="assets/scroll/01-arrival-poster.webp" alt="San Jie Class July 2026 in Penang with Hero Kai on the classroom screen" fetchpriority="high" />
         <video data-sc-scrub data-sc-src="assets/scroll/01-arrival.mp4" data-sc-src-mobile="assets/scroll/01-arrival-m.mp4" muted playsinline></video>
         <canvas id="hero-star-canvas" class="kc-canvas-overlay" data-sc-parallax="-0.15" aria-hidden="true"></canvas>
         <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
@@ -1222,7 +1227,7 @@
               <span class="t-zh" style="display:block;font-size:0.86em;color:#c0d3c8;margin-top:4px;">十七張課堂手繪在純植奇幻山谷化為星光守護者。輕輕向下捲動，陪伴英雄凱走過四境、平息亂碼風暴。</span>
             </p>
             <div class="kc-cta-row">
-              <button type="button" id="open-doc-modal-btn" class="kc-btn-gold" data-open-doc-modal data-sc-rise="0">🎬 Watch 69s World Intro</button>
+              <button type="button" id="open-doc-modal-btn" class="kc-btn-gold" data-open-doc-modal data-sc-rise="0">🎬 Intro World Intro</button>
               <button type="button" id="begin-scroll-btn" class="kc-btn-ghost" data-sc-rise="0">🎵 Play Music &amp; Scroll Down ↓</button>
               <a href="manga.html" id="hero-webtoon-btn" class="kc-btn-manga" data-sc-rise="0">📖 Webtoon Manga · 雙語漫畫 →</a>
             </div>
@@ -1278,6 +1283,8 @@
               </h2>
             </div>
             <div class="kc-pill-row">
+              <button type="button" class="pill-btn" data-doc-lang="en" aria-pressed="true">EN · English</button>
+              <button type="button" class="pill-btn" data-doc-lang="zh" aria-pressed="false">中文 · 華語配音</button>
               <button type="button" class="kc-btn-ghost" data-open-doc-modal style="padding:7px 14px;font-size:0.75rem;">🔍 Fullscreen Theater</button>
               <a href="hyperframe.html?realm=frost" class="kc-btn-gold" style="padding:7px 14px;font-size:0.75rem;">🌌 Enter Realm I Chapter ↗</a>
             </div>
@@ -1285,7 +1292,10 @@
           <div class="kc-doc-shell">
             <video id="inline-doc-video" controls playsinline preload="metadata" poster="assets/scroll/doc-intro-poster.webp" src="assets/animations/san_jie_17_guardians_documentary.mp4"></video>
             <div id="inline-doc-cover" class="kc-doc-cover">
-              <button type="button" id="inline-doc-play-btn" class="kc-btn-gold" style="padding:12px 24px;font-size:0.9rem;box-shadow:0 0 32px rgba(255,210,133,0.45);">▶ Watch 69s World Intro (With Narration)</button>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:0 16px;">
+                <button type="button" id="inline-doc-play-en-btn" class="kc-btn-gold" data-inline-play-lang="en" style="padding:12px 20px;font-size:0.86rem;box-shadow:0 0 32px rgba(255,210,133,0.45);">▶ Play English Intro</button>
+                <button type="button" id="inline-doc-play-zh-btn" class="kc-btn-manga" data-inline-play-lang="zh" style="padding:12px 20px;font-size:0.86rem;">▶ 播放中文前導片</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1569,10 +1579,12 @@
     <div class="modal-card" style="max-width:60rem;">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
         <div>
-          <div class="font-code" style="font-size:0.68rem;color:#8cf0bd;font-weight:700;">PENANG · JULY 2026 · 69-SECOND NARRATED INTRO</div>
-          <div class="font-display" style="font-size:1.3rem;font-weight:700;color:#ffd285;">How 17 Sketches Became a Living Sanctuary</div>
+          <div id="doc-modal-eyebrow" class="font-code" style="font-size:0.68rem;color:#8cf0bd;font-weight:700;">PENANG · JULY 2026 · ENGLISH NARRATED INTRO</div>
+          <div id="doc-modal-title" class="font-display" style="font-size:1.3rem;font-weight:700;color:#ffd285;">How 17 Sketches Became a Living Sanctuary</div>
         </div>
         <div class="kc-pill-row">
+          <button type="button" class="pill-btn" data-doc-lang="en" aria-pressed="true">EN · English</button>
+          <button type="button" class="pill-btn" data-doc-lang="zh" aria-pressed="false">中文 · 華語配音</button>
           <button type="button" id="doc-continue-btn" class="kc-btn-gold" style="padding:7px 14px;font-size:0.76rem;">✨ Continue Scroll Journey ↓</button>
           <button type="button" id="doc-close-btn" class="pill-btn" style="color:#ffd285;">✕ Close</button>
         </div>
@@ -2644,7 +2656,9 @@
 
         document.querySelectorAll("[data-lang-btn]").forEach(btn => {
           btn.addEventListener("click", () => {
-            document.body.setAttribute("data-lang", btn.dataset.langBtn);
+            const nextLang = btn.dataset.langBtn;
+            document.body.setAttribute("data-lang", nextLang);
+            document.documentElement.lang = nextLang === "zh" ? "zh-Hant" : "en";
             document.querySelectorAll("[data-lang-btn]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
           });
         });
@@ -2653,11 +2667,71 @@
         const modalDocVid = document.getElementById("modal-doc-video");
         const inlineDocVid = document.getElementById("inline-doc-video");
         const inlineDocCover = document.getElementById("inline-doc-cover");
-        const inlineDocBtn = document.getElementById("inline-doc-play-btn");
+        const docModalEyebrow = document.getElementById("doc-modal-eyebrow");
+        const docModalTitle = document.getElementById("doc-modal-title");
 
+        const DOC_SOURCES = {
+          en: "assets/animations/san_jie_17_guardians_documentary.mp4",
+          zh: "assets/animations/san_jie_17_guardians_documentary_zh.mp4"
+        };
+        const DOC_META = {
+          en: {
+            eyebrow: "PENANG · JULY 2026 · ENGLISH NARRATED INTRO",
+            title: "How 17 Sketches Became a Living Sanctuary"
+          },
+          zh: {
+            eyebrow: "檳城 · 2026年7月 · 中文配音前導片",
+            title: "十七張課堂手繪如何化為奇幻三界"
+          }
+        };
+        let activeDocLang = "en";
+        let docLangChosen = false;
+
+        function setDocLang(lang, autoplayTarget) {
+          const safeLang = DOC_SOURCES[lang] ? lang : "en";
+          activeDocLang = safeLang;
+          docLangChosen = true;
+
+          document.querySelectorAll("[data-doc-lang]").forEach(btn => {
+            btn.setAttribute("aria-pressed", String(btn.getAttribute("data-doc-lang") === safeLang));
+          });
+          if (docModalEyebrow) docModalEyebrow.textContent = DOC_META[safeLang].eyebrow;
+          if (docModalTitle) docModalTitle.textContent = DOC_META[safeLang].title;
+
+          const targetSrc = DOC_SOURCES[safeLang];
+          [modalDocVid, inlineDocVid].forEach(vid => {
+            if (!vid) return;
+            const cur = vid.getAttribute("src") || "";
+            if (cur !== targetSrc) {
+              if (!vid.paused) vid.pause();
+              vid.setAttribute("src", targetSrc);
+              vid.load();
+            }
+          });
+
+          if (autoplayTarget === "modal" && modalDocVid) {
+            if (inlineDocVid && !inlineDocVid.paused) inlineDocVid.pause();
+            modalDocVid.muted = false;
+            modalDocVid.play().catch(() => {});
+          } else if (autoplayTarget === "inline" && inlineDocVid) {
+            if (modalDocVid && !modalDocVid.paused) modalDocVid.pause();
+            if (inlineDocCover) inlineDocCover.classList.add("is-hidden");
+            inlineDocVid.muted = false;
+            inlineDocVid.play().catch(() => {});
+          }
+        }
+
+        let lastDocFocus = null;
         function openDocModal() {
+          lastDocFocus = document.activeElement;
+          if (!docLangChosen && document.body && document.body.getAttribute("data-lang") === "zh") {
+            setDocLang("zh", null);
+          }
           if (inlineDocVid && !inlineDocVid.paused) inlineDocVid.pause();
           if (docModal) docModal.classList.add("open");
+          document.body.style.overflow = "hidden";
+          const closeBtn = document.getElementById("doc-close-btn");
+          if (closeBtn) closeBtn.focus();
           if (modalDocVid) {
             modalDocVid.muted = false;
             modalDocVid.play().catch(() => {});
@@ -2666,7 +2740,32 @@
         function closeDocModal() {
           if (modalDocVid && !modalDocVid.paused) modalDocVid.pause();
           if (docModal) docModal.classList.remove("open");
+          document.body.style.overflow = "";
+          if (lastDocFocus && typeof lastDocFocus.focus === "function") {
+            lastDocFocus.focus();
+            lastDocFocus = null;
+          }
         }
+        window.addEventListener("pagehide", () => {
+          try { if (modalDocVid && !modalDocVid.paused) modalDocVid.pause(); } catch (_) {}
+          try { if (inlineDocVid && !inlineDocVid.paused) inlineDocVid.pause(); } catch (_) {}
+        });
+
+        document.querySelectorAll("[data-doc-lang]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const lang = btn.getAttribute("data-doc-lang");
+            const inModal = !!(docModal && docModal.classList.contains("open"));
+            const inlineActive = !!(inlineDocCover && inlineDocCover.classList.contains("is-hidden"));
+            setDocLang(lang, inModal ? "modal" : (inlineActive ? "inline" : null));
+          });
+        });
+
+        document.querySelectorAll("[data-inline-play-lang]").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            setDocLang(btn.getAttribute("data-inline-play-lang"), "inline");
+          });
+        });
 
         document.querySelectorAll("[data-open-doc-modal]").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -2683,7 +2782,7 @@
         if (document.getElementById("doc-continue-btn")) {
           document.getElementById("doc-continue-btn").addEventListener("click", () => {
             closeDocModal();
-            if (window.SanJieAudio) window.SanJieAudio.play("starlight");
+            if (window.SanJieAudio) window.SanJieAudio.play("breeze");
             const act2 = document.getElementById("act-realms");
             if (act2) act2.scrollIntoView({ behavior: "smooth" });
           });
@@ -2695,14 +2794,8 @@
           });
         }
 
-        if (inlineDocBtn && inlineDocVid && inlineDocCover) {
-          const startInline = () => {
-            inlineDocCover.classList.add("is-hidden");
-            inlineDocVid.muted = false;
-            inlineDocVid.play().catch(() => {});
-          };
-          inlineDocCover.addEventListener("click", startInline);
-          inlineDocBtn.addEventListener("click", (e) => { e.stopPropagation(); startInline(); });
+        if (inlineDocVid && inlineDocCover) {
+          inlineDocCover.addEventListener("click", () => setDocLang(activeDocLang, "inline"));
           inlineDocVid.addEventListener("play", () => inlineDocCover.classList.add("is-hidden"));
         }
 
@@ -2743,13 +2836,29 @@
           const out = evalMiniPython(code);
           const outEl = document.getElementById("spell-output");
           const consoleEl = document.getElementById("act4-console");
+          outEl.textContent = "";
           if (out.length) {
-            outEl.innerHTML = `<span style="color:#8cf0bd;">✨ RESONANCE ACTIVATED!</span><br/>&gt;&gt;&gt; ${out.join("<br/>&gt;&gt;&gt; ")}`;
+            const badge = document.createElement("span");
+            badge.style.color = "#8cf0bd";
+            badge.textContent = "✨ RESONANCE ACTIVATED!";
+            outEl.appendChild(badge);
+            out.forEach(line => {
+              outEl.appendChild(document.createElement("br"));
+              outEl.appendChild(document.createTextNode(">>> " + line));
+            });
             consoleEl.setAttribute("data-sc-verify-state", `cast:${out[0].slice(0, 24)}`);
             playChime(783.99);
             setTimeout(() => playChime(987.77), 120);
           } else {
-            outEl.innerHTML = `<span style="color:#ffd285;">💡 Tip:</span> Write <code>print("Hello San Jie!")</code> or click Cycle Preset.`;
+            const tip = document.createElement("span");
+            tip.style.color = "#ffd285";
+            tip.textContent = "💡 Tip:";
+            outEl.appendChild(tip);
+            outEl.appendChild(document.createTextNode(" Write "));
+            const codeEl = document.createElement("code");
+            codeEl.textContent = 'print("Hello San Jie!")';
+            outEl.appendChild(codeEl);
+            outEl.appendChild(document.createTextNode(" or click Cycle Preset."));
           }
         });
 

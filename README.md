@@ -1,12 +1,22 @@
-# Hero Kai × San Jie 17 Guardians Website (`v6.0.0`)
+# Hero Kai × San Jie 17 Guardians Website (`v6.1.0`)
 
 > 🌐 **Part of the [avescheong Unified Ecosystem Hub](https://avescheong.github.io/GitHub_Aves_Cheong/)** — explore the live interactive map, 3D Cosmos, and all connected projects.
 
-Interactive 5-Act Scrollytelling Chronicle, **Living Webtoon Studio** (`CH 00–CH 12` bilingual EN + 繁體中文 Webtoon with **71 runnable Python Grimoire spells**), Continuous 6-Frame Hyperframe Odyssey (`KF0`–`KF5`, 126 locked-camera frames), 51 Evolving Guardian Cards, 5-Wing Collector Art Hall, *Whispers in the Breeze* cross-page BGM soundtrack, and 17 Personalized Cinematic Guardian Profile Pages for **San Jie Class (July 2026)**.
+Interactive 5-Act Scrollytelling Chronicle, **Bilingual World Intro Documentary (EN + 中文)**, **Living Webtoon Studio** (`CH 00–CH 12` bilingual EN + 繁體中文 Webtoon with **71 runnable Python Grimoire spells**), Continuous 6-Frame Hyperframe Odyssey (`KF0`–`KF5`, 126 locked-camera frames), 51 Evolving Guardian Cards, 5-Wing Collector Art Hall, *Whispers in the Breeze* cross-page BGM soundtrack, and 17 Personalized Cinematic Guardian Profile Pages for **San Jie Class (July 2026)**.
 
 Licensed under the [MIT License](LICENSE).
 
-## What's New in `v6.0.0`
+## What's New in `v6.1.0`
+
+- **Bilingual World Intro Documentary ([index.html](index.html))**:
+  - Renamed the hero & navigation trigger to **`🎬 Intro World Intro`** and added seamless **English (`EN · English`)** ↔ **Chinese (`中文 · 華語配音`)** switching inside both the Cinema Modal (`#doc-modal`) and the Act III Origin Documentary card (`#world-intro-doc-card`, with dual **`▶ Play English Intro`** / **`▶ 播放中文前導片`** cover buttons).
+  - Backed by `assets/animations/san_jie_17_guardians_documentary.mp4` (EN) and `assets/animations/san_jie_17_guardians_documentary_zh.mp4` (ZH).
+- **Security, Performance & Accessibility Hardening**:
+  - **DOM XSS & HTML Escaping**: Replaced unsafe `innerHTML` output in the Act IV Kindness Spell console with safe DOM text-node rendering, and escaped all dynamic Python code (`<`, `>`, `&`), titles, and cliffhanger banners via `escHtml()` in [manga.html](manga.html).
+  - **HTTP Security & Subresource Headers**: Added defense-in-depth headers in [netlify.toml](netlify.toml) (`CSP` with `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `COOP`, `CORP`, `Permissions-Policy`, `HSTS`) plus `<meta name="referrer">` and `referrerpolicy="no-referrer"` on external font links.
+  - **LCP Priority, Focus & Media Lifecycle**: Added `fetchpriority="high"` on hero/Tile-1 LCP images, high-contrast `:focus-visible` outlines, modal/drawer scroll-lock + focus restoration, `html[lang]` syncing (`en` ↔ `zh-Hant`), and `pagehide` audio/video teardown.
+
+## Highlights from `v6.0.0`
 
 - **Living Webtoon Studio ([manga.html](manga.html))**:
   - **606 Bilingual WebP Tiles (`CH 00 – CH 12`)**: Upgraded to the latest v6.0 / v6.1 / v6.5 bilingual cuts (`302 EN` + `304 繁中` vertical `800×1460` WebP tiles) and **26 downloadable local PDFs** (`13 EN` + `13 ZH_TW`).
@@ -55,7 +65,7 @@ Licensed under the [MIT License](LICENSE).
 │   ├── sketches/               # 17/17 cropped original classroom pencil sketches (including #17 Uvincc)
 │   ├── book/                   # Collector's Book Front/Back Covers, Watercolor 4-Realms Map, 4 Realm Dividers, Foreword Vignette
 │   ├── folio_pdfs/             # 4 local Collector's Edition Realm PDFs (134pp, gitignored via *.pdf)
-│   ├── animations/             # 17 Guardian cinema MP4 loops + 69s world documentary
+│   ├── animations/             # 17 Guardian cinema MP4 loops + EN & ZH World Intro documentary MP4s
 │   ├── banners/                # 34 21:9 Evolution Bond Banners (personalised/ & textfree/)
 │   ├── cards/                  # 51 Stage 1–3 3:4 collector cards
 │   ├── manga/                  # 606 bilingual WebP tiles (ch00..ch12/{en,zh}/), 13 text-free 16:9 covers + hero_stage.webp, & 26 PDFs (gitignored)
@@ -93,12 +103,21 @@ Then open:
 - `http://localhost:8080/posters.html` — 5-Wing Collector Art Hall
 - `http://localhost:8080/guardians/guardian-15-cheah-hao-fung.html` — Individual Personalized 3-Chapter Hyperframe Profile Pages (`#01`–`#17`)
 
+## Live Hosting (GitHub Pages & Netlify)
+
+- **GitHub Pages**: Hosted directly from branch `main` (`/ (root)`, with `.nojekyll` enabled for static assets):
+  - `https://avescheong.github.io/San_Jie_Guardians_Website/`
+  - `https://avescheong.github.io/San_Jie_Guardians_Website/manga.html`
+  - `https://avescheong.github.io/San_Jie_Guardians_Website/hyperframe.html`
+  - `https://avescheong.github.io/San_Jie_Guardians_Website/posters.html`
+- **Netlify**: Includes [netlify.toml](netlify.toml) with clean route rewrites (`/manga`, `/hyperframe`, `/posters`, `/guardians/:slug`), immutable `/assets/*` caching, and production security headers.
+
 ## Packaging a Release & Netlify Deployment
 
 Run the pre-flight release packager to validate all production assets, strip archive/git directories, verify archive integrity (`testzip()`), and generate both the versioned release zip and `San_Jie_17_Guardians_Netlify_Upload.zip` + SHA-256 checksum:
 
 ```powershell
-python scripts/package_release.py --version v6.0.0
+python scripts/package_release.py --version v6.1.0
 ```
 
 ## Rebuilding & Syncing Data After Editing `data/world.json`

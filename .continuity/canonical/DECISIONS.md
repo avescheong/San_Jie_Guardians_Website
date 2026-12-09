@@ -1,5 +1,5 @@
 # 📜 Ratified Decisions & Governance Constraints — Hero Kai San Jie Guardians Website (SANJIE_WEBSITE)
-> **Seal Baseline:** `SNP-20261125-002` | **Verification SHA-256:** `SEALED`
+> **Seal Baseline:** `SNP-20261129-001` | **Verification SHA-256:** `SEALED`
 
 ## 1. Active Ratified Decisions
 - *(No ratified decisions recorded)*

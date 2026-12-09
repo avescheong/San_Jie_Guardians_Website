@@ -29,3 +29,10 @@
 | `check_links.py` | `CODE_FILE` | `check_links.py` | `LOCAL_FILE_EXISTS` | None | None |
 | `BLUEPRINT.md` | `CODE_FILE` | `BLUEPRINT.md` | `LOCAL_FILE_EXISTS` | None | None |
 | `GEMINI.md` | `CODE_FILE` | `GEMINI.md` | `LOCAL_FILE_EXISTS` | None | None |
+| `manga-companion-data.js` | `CODE_FILE` | `js/manga-companion-data.js` | `LOCAL_FILE_EXISTS` | None | None |
+| `scrollcraft.css` | `CODE_FILE` | `scrollcraft.css` | `LOCAL_FILE_EXISTS` | None | None |
+| `scrollcraft.js` | `CODE_FILE` | `scrollcraft.js` | `LOCAL_FILE_EXISTS` | None | None |
+| `CHANGELOG.md` | `CODE_FILE` | `CHANGELOG.md` | `LOCAL_FILE_EXISTS` | None | None |
+| `ANTIGRAVITY_HANDOVER.md` | `CODE_FILE` | `docs/ANTIGRAVITY_HANDOVER.md` | `LOCAL_FILE_EXISTS` | None | None |
+| `package_release.py` | `CODE_FILE` | `scripts/package_release.py` | `LOCAL_FILE_EXISTS` | None | None |
+| `reassemble_v6.0.0.py` | `CODE_FILE` | `reassemble_v6.0.0.py` | `LOCAL_FILE_EXISTS` | None | None |

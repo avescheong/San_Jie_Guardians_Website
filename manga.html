@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Hero Kai × San Jie 17 Guardians · Living Webtoon Studio (CH 00 – CH 12)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
   <style>
     :root {
       --sc-canvas: #07110d;
@@ -58,6 +59,10 @@
     .font-display { font-family: var(--font-display); }
     .font-code { font-family: var(--font-mono); }
     .hidden { display: none !important; }
+    :where(a:any-link, button, select, input):focus-visible {
+      outline: 2px solid var(--kc-gold);
+      outline-offset: 2px;
+    }
 
     #reading-progress {
       position: fixed;
@@ -1028,7 +1033,7 @@
     <section id="manga-shelf-view" style="display:grid;gap:20px;">
       <!-- Cinematic Showcase Hero -->
       <div class="showcase-hero">
-        <img src="assets/manga/covers/hero_stage.webp" alt="" class="showcase-hero__bg" aria-hidden="true" />
+        <img src="assets/manga/covers/hero_stage.webp" alt="" class="showcase-hero__bg" fetchpriority="high" aria-hidden="true" />
         <div class="showcase-hero__scrim" aria-hidden="true"></div>
 
         <div class="showcase-hero__left">
@@ -1371,6 +1376,15 @@
         return String(n).padStart(2, "0");
       }
 
+      function escHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
       function saveProgress() {
         try {
           localStorage.setItem(PROGRESS_KEY, JSON.stringify({
@@ -1404,6 +1418,7 @@
       }
 
       function applyStaticTranslations() {
+        document.documentElement.lang = state.langMode === "zh" ? "zh-Hant" : "en";
         document.getElementById("nav-scroll-btn").textContent = t("scrollWorld");
         document.getElementById("nav-realms-btn").textContent = t("realms");
         document.getElementById("nav-hall-btn").textContent = t("artHall");
@@ -1593,9 +1608,9 @@
                       </div>
                       <div class="ch-card-progress"><span style="width:${pct}%"></span></div>
                       <div class="ch-body">
-                        <h3 class="ch-title">${epTitle(ep)}</h3>
-                        <p class="ch-subtitle">${epSubtitle(ep)}</p>
-                        <div class="spell-chip">⚡ ${ep.spell}</div>
+                        <h3 class="ch-title">${escHtml(epTitle(ep))}</h3>
+                        <p class="ch-subtitle">${escHtml(epSubtitle(ep))}</p>
+                        <div class="spell-chip">⚡ ${escHtml(ep.spell)}</div>
                         <div class="cast-strip">
                           <div class="avatar-stack">${avatarsHtml}</div>
                           ${extraCount}
@@ -1634,30 +1649,40 @@
             <div class="spell-card ${isVillain ? "is-villain" : ""}">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 <span class="spell-badge">${isVillain ? t("villainTag") : t("heroTag")} · #${i + 1}</span>
-                <span class="font-code" style="font-size:0.64rem;color:var(--sc-muted);">${badge}</span>
+                <span class="font-code" style="font-size:0.64rem;color:var(--sc-muted);">${escHtml(badge)}</span>
               </div>
-              <div style="font-weight:700;font-size:0.88rem;color:#fbf7ef;">${concept}</div>
-              <pre class="code-pre" id="grim-code-${i}">${lines.join("\n")}</pre>
+              <div style="font-weight:700;font-size:0.88rem;color:#fbf7ef;">${escHtml(concept)}</div>
+              <pre class="code-pre" id="grim-code-${i}">${escHtml(lines.join("\n"))}</pre>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
                 <button type="button" class="kc-btn-gold" data-run-spell="${i}" style="padding:5px 12px;font-size:0.72rem;">${t("castSpell")}</button>
                 ${isVillain ? `<button type="button" class="kc-btn-ghost" data-patch-spell="${i}" style="padding:5px 11px;font-size:0.7rem;">${t("purifyTrap")}</button>` : ""}
               </div>
-              <div class="code-out ${isVillain ? "is-villain" : ""}" id="grim-out-${i}" data-expected="${encodeURIComponent(outText)}">>> Ready...</div>
+              <div class="code-out ${isVillain ? "is-villain" : ""}" id="grim-out-${i}" data-expected="${encodeURIComponent(outText)}">&gt;&gt; Ready...</div>
             </div>`;
         }).join("");
       }
 
+      let lastGrimoireFocus = null;
       function openGrimoire(chNum) {
+        lastGrimoireFocus = document.activeElement;
         renderGrimoire(chNum !== undefined ? chNum : (state.activeNum !== null ? state.activeNum : 0));
         state.grimoireOpen = true;
         document.getElementById("grimoire-backdrop").classList.remove("hidden");
         document.getElementById("grimoire-drawer").classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        const closeBtn = document.getElementById("close-grimoire-btn");
+        if (closeBtn) closeBtn.focus();
       }
 
       function closeGrimoire() {
         state.grimoireOpen = false;
         document.getElementById("grimoire-backdrop").classList.add("hidden");
         document.getElementById("grimoire-drawer").classList.remove("is-open");
+        document.body.style.overflow = "";
+        if (lastGrimoireFocus && typeof lastGrimoireFocus.focus === "function") {
+          lastGrimoireFocus.focus();
+          lastGrimoireFocus = null;
+        }
       }
 
       function syncReaderWidth() {
@@ -1736,9 +1761,9 @@
 
         const bannerHtml = (eb && eb.title) ? `
           <div class="cliffhanger-banner">
-            <div class="font-code" style="font-size:0.68rem;color:var(--kc-gold);font-weight:700;">${eb.kicker || t("upNextKicker")}</div>
-            <div class="font-display" style="font-size:1.35rem;font-weight:700;color:#fbf7ef;">${eb.title}</div>
-            <div style="font-size:0.82rem;color:var(--sc-ink-soft);">${eb.subtitle || ""}</div>
+            <div class="font-code" style="font-size:0.68rem;color:var(--kc-gold);font-weight:700;">${escHtml(eb.kicker || t("upNextKicker"))}</div>
+            <div class="font-display" style="font-size:1.35rem;font-weight:700;color:#fbf7ef;">${escHtml(eb.title)}</div>
+            <div style="font-size:0.82rem;color:var(--sc-ink-soft);">${escHtml(eb.subtitle || "")}</div>
           </div>` : "";
 
         if (nextEp) {
@@ -1835,7 +1860,6 @@
         const langBadge = state.langMode === "zh" ? "繁體中文" : (state.langMode === "dual" ? "EN + 繁中" : "EN");
         document.getElementById("reader-ep-badge").textContent = `${REALM_ICON[realmTag] || "🌟"} ${ep.ep} · ${ed} · ${langBadge}`;
         document.getElementById("reader-title").textContent = epTitle(ep);
-        document.getElementById("reader-spell-count");
         const spellCnt = (comp.spells || []).length;
         document.getElementById("dossier-spell-count").textContent = String(spellCnt);
         document.getElementById("dossier-grimoire-btn").innerHTML = `${t("chapterSpells")} (<span id="dossier-spell-count">${spellCnt}</span>)`;
@@ -1867,12 +1891,12 @@
           const rows = [];
           for (let i = 1; i <= total; i++) {
             const pStr = pad2(i);
-            const loading = i <= 2 ? "eager" : "lazy";
+            const imgAttrs = i === 1 ? 'fetchpriority="high"' : (i <= 2 ? '' : 'loading="lazy"');
             const leftHtml = i <= pagesEn
-              ? `<div class="dual-cell"><img src="assets/manga/${ep.slug}/en/page_${pStr}.webp" alt="${ep.ep} EN Page ${i}" width="800" height="1460" loading="${loading}" /></div>`
+              ? `<div class="dual-cell"><img src="assets/manga/${ep.slug}/en/page_${pStr}.webp" alt="${ep.ep} EN Page ${i}" width="800" height="1460" ${imgAttrs} /></div>`
               : `<div class="dual-cell dual-end-placeholder">${t("endOfStrip")}</div>`;
             const rightHtml = i <= pagesZh
-              ? `<div class="dual-cell"><img src="assets/manga/${ep.slug}/zh/page_${pStr}.webp" alt="${ep.ep} ZH Page ${i}" width="800" height="1460" loading="${loading}" /></div>`
+              ? `<div class="dual-cell"><img src="assets/manga/${ep.slug}/zh/page_${pStr}.webp" alt="${ep.ep} ZH Page ${i}" width="800" height="1460" ${imgAttrs} /></div>`
               : `<div class="dual-cell dual-end-placeholder">${t("endOfStrip")}</div>`;
             rows.push(`<div class="dual-row" data-tile-index="${i}">${leftHtml}${rightHtml}</div>`);
           }
@@ -1883,11 +1907,11 @@
           const frames = [];
           for (let i = 1; i <= total; i++) {
             const pStr = pad2(i);
-            const loading = i <= 3 ? "eager" : "lazy";
+            const imgAttrs = i === 1 ? 'fetchpriority="high"' : (i <= 3 ? '' : 'loading="lazy"');
             const canPeek = i <= maxShared;
             frames.push(`
               <div class="tile-frame" data-tile-index="${i}">
-                <img src="assets/manga/${ep.slug}/${langDir}/page_${pStr}.webp" alt="${ep.ep} (${langDir.toUpperCase()}) Page ${i} of ${total}" width="800" height="1460" loading="${loading}" />
+                <img src="assets/manga/${ep.slug}/${langDir}/page_${pStr}.webp" alt="${ep.ep} (${langDir.toUpperCase()}) Page ${i} of ${total}" width="800" height="1460" ${imgAttrs} />
                 ${canPeek ? `<button type="button" class="tile-peek-btn" data-peek-tile="${i}" data-base-lang="${langDir}" data-alt-lang="${altLang}" data-slug="${ep.slug}">${t("peekLabel")}</button>` : ""}
               </div>`);
           }
